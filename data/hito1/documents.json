@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "scope": "Corpus documental de investigación; no carga automática de eventos ni alertas",
+  "documents": [
+    {
+      "id": "senamhi-462",
+      "title": "Aviso meteorológico 462",
+      "source": "SENAMHI",
+      "format": "json",
+      "expectedId": 29359,
+      "url": "https://servicios.senamhi.gob.pe/api/risks/weather-warnings/29359",
+      "resourceType": "Documento"
+    },
+    {
+      "id": "enfen-19",
+      "title": "Comunicado ENFEN 19-2026",
+      "source": "ENFEN",
+      "format": "html",
+      "markers": [
+        "19-2026",
+        "febrero de 2027"
+      ],
+      "url": "https://enfen.imarpe.gob.pe/download/comunicado-oficial-enfen-n-19-2026/",
+      "resourceType": "Documento"
+    },
+    {
+      "id": "coen-tumbes-15633",
+      "title": "Lluvias distrito Tumbes, reporte 15633",
+      "source": "COEN",
+      "format": "html",
+      "markers": [
+        "15633",
+        "25/9/2026"
+      ],
+      "url": "https://portal.indeci.gob.pe/emergencias/reporte-complementario-n-15633-7-11-2026-coen-indeci-2240-horas-reporte-n-o-1-lluvias-intensas-en-el-distrito-de-tumbes-tumbes/",
+      "resourceType": "Documento"
+    },
+    {
+      "id": "coen-casitas-1120",
+      "title": "Huaico Casitas, reporte 1120",
+      "source": "COEN",
+      "format": "html",
+      "markers": [
+        "1120",
+        "Casitas"
+      ],
+      "url": "https://portal.indeci.gob.pe/emergencias/reporte-preliminar-n-1120-7-11-2026-coen-indeci-2300-horas-huaico-en-el-distrito-de-casitas-tumbes/",
+      "resourceType": "Documento"
+    },
+    {
+      "id": "coen-piura-15631",
+      "title": "Lluvias departamento Piura, reporte 15631",
+      "source": "COEN",
+      "format": "html",
+      "markers": [
+        "15631",
+        "Ayabaca"
+      ],
+      "url": "https://portal.indeci.gob.pe/emergencias/reporte-complementario-n-o-15631-7-11-2026-coen-indeci-2140-horas-reporte-n-o-1-lluvias-intensas-en-el-departamento-de-piura/",
+      "resourceType": "Documento"
+    },
+    {
+      "id": "coen-zorritos",
+      "title": "Lluvias Zorritos, página con actualizaciones",
+      "source": "COEN",
+      "format": "html",
+      "markers": [
+        "Zorritos",
+        "HECHOS"
+      ],
+      "url": "https://portal.indeci.gob.pe/emergencias/reporte-complementario-n-15163-28-10-2026-coen-indeci-2310-horas-reporte-n-1-lluvias-intensas-en-el-distrito-de-zorritos-tumbes/",
+      "resourceType": "Documento"
+    },
+    {
+      "id": "defensoria-hospital",
+      "title": "Hospital de campaña en Tumbes",
+      "source": "Defensoría",
+      "format": "html",
+      "markers": [
+        "05/11/2026",
+        "hospital de campaña"
+      ],
+      "url": "https://www.defensoria.gob.pe/defensoria-del-pueblo-advierte-riesgos-en-la-instalacion-de-hospital-de-campana-en-tumbes-tras-inundacion-del-terreno-por-intensas-lluvias/",
+      "resourceType": "Documento"
+    },
+    {
+      "id": "defensoria-prevencion",
+      "title": "Supervisión de prevención en Tumbes",
+      "source": "Defensoría",
+      "format": "html",
+      "markers": [
+        "23/10/2026",
+        "Cruz Blanca"
+      ],
+      "url": "https://www.defensoria.gob.pe/defensoria-del-pueblo-supervisa-medidas-de-prevencion-y-atencion-frente-a-las-lluvias-intensas-y-el-fenomeno-el-nino-en-tumbes/",
+      "resourceType": "Documento"
+    },
+    {
+      "id": "defensoria-bellavista",
+      "title": "Prevención en barrio Bellavista",
+      "source": "Defensoría",
+      "format": "html",
+      "markers": [
+        "19/10/2026",
+        "Bellavista"
+      ],
+      "url": "https://www.defensoria.gob.pe/fenomeno-el-nino-defensoria-del-pueblo-advierte-que-falta-de-labores-de-descolmatacion-en-rio-tumbes-podria-repetir-escenarios-como-los-registrados-en-anos-anteriores/",
+      "resourceType": "Documento"
+    },
+    {
+      "id": "defensoria-sares",
+      "title": "Sistemas de drenaje de Piura",
+      "source": "Defensoría",
+      "format": "html",
+      "markers": [
+        "03/09/2026",
+        "SARES"
+      ],
+      "url": "https://www.defensoria.gob.pe/defensoria-del-pueblo-alerta-deficiencias-en-los-sares-y-demanda-acciones-urgentes-en-plataforma-de-defensa-civil/",
+      "resourceType": "Documento"
+    },
+    {
+      "id": "sigrid-plan-tumbes",
+      "title": "Catálogo PPRRD Tumbes 2026–2030",
+      "source": "SIGRID",
+      "format": "html",
+      "markers": [
+        "2026-2030",
+        "21275"
+      ],
+      "url": "https://sigrid.cenepred.gob.pe/sigridv3/documento/21275",
+      "resourceType": "Catálogo"
+    },
+    {
+      "id": "sinpad-catalogo",
+      "title": "Catálogo histórico de emergencias INDECI",
+      "source": "Datos Abiertos",
+      "format": "html",
+      "markers": [
+        "SINPAD",
+        "2026"
+      ],
+      "url": "https://www.datosabiertos.gob.pe/dataset/emergencias-y-da%C3%B1os-nivel-nacional-por-departamento",
+      "resourceType": "Catálogo"
+    },
+    {
+      "id": "defensoria-zarumilla",
+      "title": "Aguas residuales en Campo Amor",
+      "source": "Defensoría",
+      "format": "html",
+      "markers": [
+        "27/10/2026",
+        "Campo Amor"
+      ],
+      "url": "https://www.defensoria.gob.pe/tumbes-defensoria-del-pueblo-exige-acciones-urgentes-ante-afloramiento-constante-de-aguas-residuales-en-sector-de-zarumilla-que-podria-agravarse-por-el-nino/",
+      "resourceType": "Documento"
+    },
+    {
+      "id": "defensoria-aguas-verdes",
+      "title": "Exposición de familias en Aguas Verdes",
+      "source": "Defensoría",
+      "format": "html",
+      "markers": [
+        "15/10/2026",
+        "Aguas Verdes"
+      ],
+      "url": "https://www.defensoria.gob.pe/tumbes-cerca-de-200-familias-de-sectores-ubicados-en-la-margen-derecha-del-rio-zarumilla-podrian-verse-afectadas-por-inundaciones-durante-el-nino/",
+      "resourceType": "Documento"
+    },
+    {
+      "id": "defensoria-rio-piura",
+      "title": "Supervisión de descolmatación río Piura",
+      "source": "Defensoría",
+      "format": "html",
+      "markers": [
+        "01/10/2026",
+        "Puente Grau"
+      ],
+      "url": "https://www.defensoria.gob.pe/defensoria-del-pueblo-supervisa-avance-de-los-trabajos-de-descolmatacion-del-rio-piura/",
+      "resourceType": "Documento"
+    },
+    {
+      "id": "defensoria-sare-agosto",
+      "title": "Operatividad de evacuación pluvial Piura",
+      "source": "Defensoría",
+      "format": "html",
+      "markers": [
+        "14/08/2026",
+        "Piura"
+      ],
+      "url": "https://www.defensoria.gob.pe/defensoria-del-pueblo-advierte-riesgos-por-falta-de-operatividad-de-sistemas-de-evacuacion-de-aguas-pluviales-en-piura/",
+      "resourceType": "Documento"
+    }
+  ]
+}

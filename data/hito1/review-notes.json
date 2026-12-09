@@ -1,0 +1,67 @@
+[
+  {
+    "documentId": "senamhi-462",
+    "publishedAt": "2026-11-07",
+    "occurredAt": null,
+    "type": "Pronóstico",
+    "scope": "Multirregional",
+    "summary": "Lluvias previstas del 9 al 11 de noviembre; mayor intensidad prevista principalmente en Tumbes.",
+    "limitation": "No asignar el nivel máximo a todo sector. Vigencia en campos propios.",
+    "evidenceRun": "2026-11-10T09-33-01-716Z",
+    "reviewedAt": "2026-11-10T09:36:05.867Z",
+    "reviewType": "Lectura inicial; requiere segunda revisión para etiquetado de evaluación",
+    "importToApp": false
+  },
+  {
+    "documentId": "enfen-19",
+    "publishedAt": "2026-10-30",
+    "occurredAt": null,
+    "type": "Contexto climático",
+    "scope": "Costa y cuencas",
+    "summary": "Mantiene alerta de El Niño Costero y perspectivas para meses siguientes.",
+    "limitation": "No confirma daño local ni fecha de inundación.",
+    "evidenceRun": "2026-11-10T09-33-01-716Z",
+    "reviewedAt": "2026-11-10T09:36:05.877Z",
+    "reviewType": "Lectura inicial; requiere segunda revisión para etiquetado de evaluación",
+    "importToApp": false
+  },
+  {
+    "documentId": "defensoria-hospital",
+    "publishedAt": "2026-11-05",
+    "occurredAt": null,
+    "type": "Supervisión",
+    "scope": "Tumbes; ubicación precisa pendiente",
+    "summary": "Inundación del terreno del hospital de campaña y evaluación de reubicación.",
+    "limitation": "Día exacto del daño no establecido. No afirma operatividad de nueva sede.",
+    "evidenceRun": "2026-11-10T09-33-01-716Z",
+    "reviewedAt": "2026-11-10T09:36:05.877Z",
+    "reviewType": "Lectura inicial; requiere segunda revisión para etiquetado de evaluación",
+    "importToApp": false
+  },
+  {
+    "documentId": "defensoria-bellavista",
+    "publishedAt": "2026-10-19",
+    "occurredAt": null,
+    "type": "Supervisión preventiva",
+    "scope": "Barrio Bellavista, Tumbes",
+    "summary": "Supervisión recoge preocupación vecinal y falta de medidas preventivas.",
+    "limitation": "No es inundación nueva; antecedentes de 2017/2023 no son daños de 2026.",
+    "evidenceRun": "2026-11-10T09-33-01-716Z",
+    "reviewedAt": "2026-11-10T09:36:05.877Z",
+    "reviewType": "Lectura inicial; requiere segunda revisión para etiquetado de evaluación",
+    "importToApp": false
+  },
+  {
+    "documentId": "defensoria-sares",
+    "publishedAt": "2026-09-03",
+    "occurredAt": null,
+    "type": "Supervisión preventiva",
+    "scope": "Piura, infraestructura municipal",
+    "summary": "Advierte deficiencias en evacuación de aguas pluviales.",
+    "limitation": "No es estado operativo comprobado al 10 de noviembre.",
+    "evidenceRun": "2026-11-10T09-33-01-716Z",
+    "reviewedAt": "2026-11-10T09:36:05.877Z",
+    "reviewType": "Lectura inicial; requiere segunda revisión para etiquetado de evaluación",
+    "importToApp": false
+  }
+]

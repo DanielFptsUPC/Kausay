@@ -1,0 +1,273 @@
+{
+  "capturedAt": "2026-11-10T09:32:02.827Z",
+  "runId": "2026-11-10T09-31-51-600Z",
+  "note": "Acceso en esta corrida, no disponibilidad de siete días ni verificación de los hechos.",
+  "total": 12,
+  "recovered": 8,
+  "results": [
+    {
+      "id": "coen-casitas-1120",
+      "url": "https://portal.indeci.gob.pe/emergencias/reporte-preliminar-n-1120-7-11-2026-coen-indeci-2300-horas-huaico-en-el-distrito-de-casitas-tumbes/",
+      "requestedAt": "2026-11-10T09:31:51.748Z",
+      "checkedAt": "2026-11-10T09:31:52.252Z",
+      "httpStatus": null,
+      "usable": false,
+      "attempts": [
+        {
+          "attempt": 1,
+          "error": "fetch failed"
+        },
+        {
+          "attempt": 2,
+          "error": "fetch failed"
+        }
+      ],
+      "reviewStatus": "Pendiente",
+      "finalUrl": null,
+      "reason": "fetch failed"
+    },
+    {
+      "id": "coen-piura-15631",
+      "url": "https://portal.indeci.gob.pe/emergencias/reporte-complementario-n-o-15631-7-11-2026-coen-indeci-2140-horas-reporte-n-o-1-lluvias-intensas-en-el-departamento-de-piura/",
+      "requestedAt": "2026-11-10T09:31:52.251Z",
+      "checkedAt": "2026-11-10T09:31:52.255Z",
+      "httpStatus": null,
+      "usable": false,
+      "attempts": [
+        {
+          "attempt": 1,
+          "error": "fetch failed"
+        },
+        {
+          "attempt": 2,
+          "error": "fetch failed"
+        }
+      ],
+      "reviewStatus": "Pendiente",
+      "finalUrl": null,
+      "reason": "fetch failed"
+    },
+    {
+      "id": "coen-tumbes-15633",
+      "url": "https://portal.indeci.gob.pe/emergencias/reporte-complementario-n-15633-7-11-2026-coen-indeci-2240-horas-reporte-n-o-1-lluvias-intensas-en-el-distrito-de-tumbes-tumbes/",
+      "requestedAt": "2026-11-10T09:31:51.645Z",
+      "checkedAt": "2026-11-10T09:31:52.251Z",
+      "httpStatus": null,
+      "usable": false,
+      "attempts": [
+        {
+          "attempt": 1,
+          "error": "fetch failed"
+        },
+        {
+          "attempt": 2,
+          "error": "fetch failed"
+        }
+      ],
+      "reviewStatus": "Pendiente",
+      "finalUrl": null,
+      "reason": "fetch failed"
+    },
+    {
+      "id": "coen-zorritos",
+      "url": "https://portal.indeci.gob.pe/emergencias/reporte-complementario-n-15163-28-10-2026-coen-indeci-2310-horas-reporte-n-1-lluvias-intensas-en-el-distrito-de-zorritos-tumbes/",
+      "requestedAt": "2026-11-10T09:31:52.252Z",
+      "checkedAt": "2026-11-10T09:31:52.276Z",
+      "httpStatus": null,
+      "usable": false,
+      "attempts": [
+        {
+          "attempt": 1,
+          "error": "fetch failed"
+        },
+        {
+          "attempt": 2,
+          "error": "fetch failed"
+        }
+      ],
+      "reviewStatus": "Pendiente",
+      "finalUrl": null,
+      "reason": "fetch failed"
+    },
+    {
+      "id": "defensoria-bellavista",
+      "url": "https://www.defensoria.gob.pe/fenomeno-el-nino-defensoria-del-pueblo-advierte-que-falta-de-labores-de-descolmatacion-en-rio-tumbes-podria-repetir-escenarios-como-los-registrados-en-anos-anteriores/",
+      "requestedAt": "2026-11-10T09:31:52.878Z",
+      "checkedAt": "2026-11-10T09:31:53.423Z",
+      "httpStatus": 200,
+      "usable": true,
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": 200,
+          "usable": true
+        }
+      ],
+      "reviewStatus": "Pendiente",
+      "finalUrl": "https://www.defensoria.gob.pe/fenomeno-el-nino-defensoria-del-pueblo-advierte-que-falta-de-labores-de-descolmatacion-en-rio-tumbes-podria-repetir-escenarios-como-los-registrados-en-anos-anteriores/",
+      "contentType": "text/html; charset=UTF-8",
+      "bytes": 101542,
+      "sha256": "f6aacc49ac32667faaf4ea9bcd78ea278978c1e7358f5046a55b27476757383c",
+      "reason": "HTML con identificadores presentes; revisión editorial pendiente",
+      "rawPath": "defensoria-bellavista.html"
+    },
+    {
+      "id": "defensoria-hospital",
+      "url": "https://www.defensoria.gob.pe/defensoria-del-pueblo-advierte-riesgos-en-la-instalacion-de-hospital-de-campana-en-tumbes-tras-inundacion-del-terreno-por-intensas-lluvias/",
+      "requestedAt": "2026-11-10T09:31:52.256Z",
+      "checkedAt": "2026-11-10T09:31:52.916Z",
+      "httpStatus": 200,
+      "usable": true,
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": 200,
+          "usable": true
+        }
+      ],
+      "reviewStatus": "Pendiente",
+      "finalUrl": "https://www.defensoria.gob.pe/defensoria-del-pueblo-advierte-riesgos-en-la-instalacion-de-hospital-de-campana-en-tumbes-tras-inundacion-del-terreno-por-intensas-lluvias/",
+      "contentType": "text/html; charset=UTF-8",
+      "bytes": 102820,
+      "sha256": "0876be1599410d87c9260a1b34fbda25c4c38d1a25525fbc40494aeaaff0eb2b",
+      "reason": "HTML con identificadores presentes; revisión editorial pendiente",
+      "rawPath": "defensoria-hospital.html"
+    },
+    {
+      "id": "defensoria-prevencion",
+      "url": "https://www.defensoria.gob.pe/defensoria-del-pueblo-supervisa-medidas-de-prevencion-y-atencion-frente-a-las-lluvias-intensas-y-el-fenomeno-el-nino-en-tumbes/",
+      "requestedAt": "2026-11-10T09:31:52.277Z",
+      "checkedAt": "2026-11-10T09:31:52.878Z",
+      "httpStatus": 200,
+      "usable": true,
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": 200,
+          "usable": true
+        }
+      ],
+      "reviewStatus": "Pendiente",
+      "finalUrl": "https://www.defensoria.gob.pe/defensoria-del-pueblo-supervisa-medidas-de-prevencion-y-atencion-frente-a-las-lluvias-intensas-y-el-fenomeno-el-nino-en-tumbes/",
+      "contentType": "text/html; charset=UTF-8",
+      "bytes": 105009,
+      "sha256": "db0e889a1ded9dd525d78157b831ad4bfdd632a0a756e1893ea9e6a80d444d16",
+      "reason": "HTML con identificadores presentes; revisión editorial pendiente",
+      "rawPath": "defensoria-prevencion.html"
+    },
+    {
+      "id": "defensoria-sares",
+      "url": "https://www.defensoria.gob.pe/defensoria-del-pueblo-alerta-deficiencias-en-los-sares-y-demanda-acciones-urgentes-en-plataforma-de-defensa-civil/",
+      "requestedAt": "2026-11-10T09:31:52.916Z",
+      "checkedAt": "2026-11-10T09:31:53.446Z",
+      "httpStatus": 200,
+      "usable": true,
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": 200,
+          "usable": true
+        }
+      ],
+      "reviewStatus": "Pendiente",
+      "finalUrl": "https://www.defensoria.gob.pe/defensoria-del-pueblo-alerta-deficiencias-en-los-sares-y-demanda-acciones-urgentes-en-plataforma-de-defensa-civil/",
+      "contentType": "text/html; charset=UTF-8",
+      "bytes": 100134,
+      "sha256": "684e8430664a29379cbd6bab4103c554e689f8746a1ac817803b230e194b2a6d",
+      "reason": "HTML con identificadores presentes; revisión editorial pendiente",
+      "rawPath": "defensoria-sares.html"
+    },
+    {
+      "id": "enfen-19",
+      "url": "https://enfen.imarpe.gob.pe/download/comunicado-oficial-enfen-n-19-2026/",
+      "requestedAt": "2026-11-10T09:31:51.645Z",
+      "checkedAt": "2026-11-10T09:32:02.810Z",
+      "httpStatus": 200,
+      "usable": true,
+      "attempts": [
+        {
+          "attempt": 1,
+          "error": "fetch failed"
+        },
+        {
+          "attempt": 2,
+          "status": 200,
+          "usable": true
+        }
+      ],
+      "reviewStatus": "Pendiente",
+      "finalUrl": "https://enfen.imarpe.gob.pe/download/comunicado-oficial-enfen-n-19-2026/",
+      "reason": "HTML con identificadores presentes; revisión editorial pendiente",
+      "contentType": "text/html; charset=UTF-8",
+      "bytes": 62744,
+      "sha256": "756ca55b3181266bf81fb3d7acebb3930cd8b12c1edefc58b344774f97524102",
+      "rawPath": "enfen-19.html"
+    },
+    {
+      "id": "senamhi-462",
+      "url": "https://servicios.senamhi.gob.pe/api/risks/weather-warnings/29359",
+      "requestedAt": "2026-11-10T09:31:51.607Z",
+      "checkedAt": "2026-11-10T09:31:51.748Z",
+      "httpStatus": 200,
+      "usable": true,
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": 200,
+          "usable": true
+        }
+      ],
+      "reviewStatus": "Pendiente",
+      "finalUrl": "https://servicios.senamhi.gob.pe/api/risks/weather-warnings/29359",
+      "contentType": "application/json",
+      "bytes": 48124,
+      "sha256": "dfc9a83f3d46d6e86194459897a60113dd65343c77c233c941c2ae9efa24ea47",
+      "reason": "JSON con identidad comprobada; revisión editorial pendiente",
+      "rawPath": "senamhi-462.json"
+    },
+    {
+      "id": "sigrid-plan-tumbes",
+      "url": "https://sigrid.cenepred.gob.pe/sigridv3/documento/21275",
+      "requestedAt": "2026-11-10T09:31:53.423Z",
+      "checkedAt": "2026-11-10T09:31:53.585Z",
+      "httpStatus": 200,
+      "usable": true,
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": 200,
+          "usable": true
+        }
+      ],
+      "reviewStatus": "Pendiente",
+      "finalUrl": "https://sigrid.cenepred.gob.pe/sigridv3/documento/21275",
+      "contentType": "text/html; charset=UTF-8",
+      "bytes": 64157,
+      "sha256": "5ab1a06a4be4ad26f11d049d868ae2d662e2616f60df60a81c270d8a21c2c9cf",
+      "reason": "HTML con identificadores presentes; revisión editorial pendiente",
+      "rawPath": "sigrid-plan-tumbes.html"
+    },
+    {
+      "id": "sinpad-catalogo",
+      "url": "https://www.datosabiertos.gob.pe/dataset/emergencias-y-da%C3%B1os-nivel-nacional-por-departamento",
+      "requestedAt": "2026-11-10T09:31:53.446Z",
+      "checkedAt": "2026-11-10T09:31:53.905Z",
+      "httpStatus": 200,
+      "usable": true,
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": 200,
+          "usable": true
+        }
+      ],
+      "reviewStatus": "Pendiente",
+      "finalUrl": "https://www.datosabiertos.gob.pe/dataset/emergencias-y-da%C3%B1os-nivel-nacional-por-departamento",
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 37225,
+      "sha256": "10c78ee8eb4b8093b8d538234d87ac9f526ed40aa9ce4a543477bf3a614b31c9",
+      "reason": "HTML con identificadores presentes; revisión editorial pendiente",
+      "rawPath": "sinpad-catalogo.html"
+    }
+  ]
+}

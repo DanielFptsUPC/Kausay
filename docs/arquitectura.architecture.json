@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Arquitectura de Kausay v0.6",
+    "quality_profile": "showcase"
+  },
+  "components": [
+    { "id": "browser", "type": "frontend", "label": "Navegador", "sublabel": "public/app.js", "pos": [40, 260], "size": [150, 64] },
+    { "id": "tiles", "type": "external", "label": "OSM + relieve", "sublabel": "teselas", "pos": [40, 90], "size": [150, 64] },
+    { "id": "server", "type": "backend", "label": "server.mjs", "sublabel": "127.0.0.1:4321", "pos": [300, 260], "size": [150, 64] },
+    { "id": "conn", "type": "backend", "label": "Conector SENAMHI", "sublabel": "senamhi.mjs", "pos": [560, 260], "size": [160, 64] },
+    { "id": "wms", "type": "backend", "label": "Proxy WMS", "sublabel": "map-wms-proxy.mjs", "pos": [560, 90], "size": [160, 64] },
+    { "id": "store", "type": "database", "label": "Archivo manual", "sublabel": "model.mjs → store.json", "pos": [290, 420], "size": [170, 64] },
+    { "id": "cache", "type": "database", "label": "Copia oficial", "sublabel": "senamhi-cache / archive", "pos": [555, 420], "size": [170, 64] },
+    { "id": "api", "type": "external", "label": "API SENAMHI", "sublabel": "weather-warnings", "pos": [840, 260], "size": [150, 64] },
+    { "id": "idesep", "type": "external", "label": "IDESEP SENAMHI", "sublabel": "mapas WMS", "pos": [840, 90], "size": [150, 64] }
+  ],
+  "boundaries": [
+    { "kind": "region", "label": "Servidor local", "wraps": ["server", "conn", "wms", "store", "cache"] }
+  ],
+  "connections": [
+    { "id": "browser-server", "from": "browser", "to": "server", "label": "HTTP local", "variant": "emphasis" },
+    { "id": "browser-tiles", "from": "browser", "to": "tiles", "label": "teselas", "variant": "dashed", "fromSide": "top", "toSide": "bottom" },
+    { "id": "server-conn", "from": "server", "to": "conn", "label": "snapshot" },
+    { "id": "conn-api", "from": "conn", "to": "api", "label": "cada 15 min", "variant": "emphasis" },
+    { "id": "conn-cache", "from": "conn", "to": "cache", "label": "escritura atómica", "fromSide": "bottom", "toSide": "top", "labelDy": 24 },
+    { "id": "server-wms", "from": "server", "to": "wms", "label": "/api/map-wms", "fromSide": "top", "toSide": "left" },
+    { "id": "wms-idesep", "from": "wms", "to": "idesep", "label": "PNG" },
+    { "id": "server-store", "from": "server", "to": "store", "label": "/api/events", "fromSide": "bottom", "toSide": "top", "labelDy": 24 }
+  ]
+}

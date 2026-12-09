@@ -1,0 +1,26 @@
+data/store.json
+data/store.json.tmp
+node_modules/
+.env
+*.log
+
+data/senamhi-cache.json
+data/senamhi-cache.json.tmp
+
+# Datos operativos oficiales, solo locales
+data/senamhi-archive.json
+data/senamhi-archive.json.tmp
+data/senamhi-requests.jsonl
+
+backups/
+
+# Ríos y exportación pública
+data/rivers-cache.json
+data/rivers-cache.json.tmp
+data/rivers-requests.jsonl
+data/*.jsonl.1
+dist/
+.playwright-mcp/
+
+# Historial ilegible apartado por el recolector
+data/*.ilegible-*

@@ -1,0 +1,71 @@
+Emergencias y daños a nivel nacional por departamento | Plataforma Nacional de Datos Abiertos 
+ Pasar al contenido principal 
+ ¡Participa en el Reconocimiento Internacional en Datos Abiertos 2025! Publica datasets de alto valor y regístrate aquí https://facilita.gob.pe/t/21956 .
+-->
+ Datos Abiertos
+ Marco de Gobernanza de Datos del Estado Peruano está constituido por instrumentos técnicos y normativos que establecen los requisitos mínimos que las entidades de la Administración Pública deben implementar conforme a su contexto legal, tecnológico y estratégico para asegurar un nivel básico y aceptable para la recopilación, procesamiento, publicación, almacenamiento y apertura de los datos que administre.
+ Datatón 2025 -->
+ Home 
+ Home 
+ Datasets 
+ Emergencias y daños a nivel nacional por departamento
+ Primary tabs
+ Ver (solapa activa) 
+ Revisiones 
+ Instituto Nacional de Defensa Civil - INDECI 
+ Instituto Nacional de Defensa Civil - INDECI
+ Licencia 
+ Open Data Commons Attribution License 
+ Otros accesos 
+ La información en esta página (los metadatos del conjunto de datos) también está disponible en formato (json) Ver Formato 
+ Social 
+ Twitter 
+ LinkedIn 
+ Google+ 
+ Facebook 
+ Emergencias y daños a nivel nacional por departamento 
+ Gobierno y gestión pública 
+ Conjunto de datos del Instituto Nacional de Defensa Civil (INDECI) que consolida los registros de emergencias y peligros a nivel nacional procesados a través del Sistema de Información Nacional para la Respuesta y Rehabilitación (SINPAD).
+ Contiene información sobre la ocurrencia de eventos de origen natural e inducidos por la acción humana, cuantificando la Evaluación de Daños y Análisis de Necesidades (EDAN) en vidas humanas (fallecidos, desaparecidos, lesionados, damnificados y afectados), infraestructura habitacional, educativa y de salud, red vial y agrícola, así como la valorización y peso de los Bienes de Ayuda Humanitaria (BAH) entregados.
+ Finalidad: 
+Promover la transparencia, el análisis geoespacial del riesgo de desastres, la investigación académica y la toma de decisiones basada en evidencia para la gestión reactiva del riesgo a nivel multisectorial.
+ Dato y Medio de Distribuci&oacute;n
+ Metadatos de emergencias .docx Documento estandarizado de gobernanza que detalla el identificador del...
+ Descargar 
+ Diccionario de Datos de Emergencias .xlsx Catálogo técnico que define cada variable del dataset, especificando nombres...
+ Descargar 
+ Dataset de Emergencias y Evaluación de Daños - SINPAD-2003-2025 .csv Tabla con los microdatos consolidados de emergencias a nivel distrital,...
+ Descargar 
+ Dataset de Emergencias y Evaluación de Daños-SINPAD-2026-Semestre I .csv Tabla con los microdatos consolidados de emergencias a nivel distrital,...
+ Descargar 
+ Emergencias 
+ daños 
+ Ayuda Social 
+ Fenómeno 
+ Dataset Info
+ These fields are compatible with DCAT , an RDF vocabulary designed to facilitate interoperability between data catalogs published on the Web. Field Value 
+ Publisher Instituto Nacional de Defensa Civil - INDECI 
+ Fecha modificada 2026-10-30
+ Fecha de lanzamiento 2026-08-26
+ Frequency Semiannual
+ Identificador 9aa47481-b0c7-4b43-b21a-8487c4e48f73
+ Spatial / Geographical Coverage Location Perú
+ License Open Data Commons Attribution License 
+ Author Instituto Nacional de Defensa Civil
+ Public Access Level Public
+ Secretaría de Gobierno y Transformación Digital Presidencia del Consejo de Ministros 
+ Dirección: Calle Schell 310, Miraflores 15074&#8203; 
+ Central Telefónica: 511 - 219 7000 Anexos 5111&#8203;&#8203; 
+Para consultas escribir al 
+ Correo: mesadeayuda@gobiernodigital.gob.pe&#8203;&#8203; 
+ Asunto: Datos&#8203;&#8203; 
+ Nos gustaría conocer tu opinión sobre qué datos públicos o privados deberían publicarse en la Plataforma Nacional de Datos Abiertos. &#8203;&#8203; 
+ Documentación 
+ Decreto de Urgencia que crea el Sistema Nacional de Transformación Digital 
+ Decreto de urgencia que aprueba el marco de confianza digital 
+ Ley de Gobierno Digital 
+ Gobernanza de Datos 
+ Alianza del Pacífico 
+ Colombia 
+ México 
+ Chile
