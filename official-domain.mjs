@@ -13,10 +13,6 @@ export function dailyWindow(day,hour) {
  if(!m||+m[1]>23||+m[2]>59) throw Error('Horario diario inválido.');
  return `${day}T${m[1]}:${m[2]}:00-05:00`;
 }
-export function selectDays(item,{department='',province='',period='today',now=Date.now()}={}) {
- const target=limaDay(new Date(now).getTime()+(period==='tomorrow'?86400000:0));
- return (item.days||[]).filter(d=>dayOpen(d,new Date(now).getTime())&&(period==='all'||d.date===target)).map(d=>({...d,areas:d.areas.filter(a=>(!department||a.name===department)&&(!province||a.provinces.some(p=>normalizedName(p.name)===normalizedName(province))))})).filter(d=>d.areas.length);
-}
 export function mapImageUrl(day,areas) {
  if(!day.map||!areas.length) return null;
  let url; try{url=new URL(day.map.url);}catch{return null;}

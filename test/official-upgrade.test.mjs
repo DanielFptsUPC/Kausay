@@ -4,21 +4,16 @@ import {mkdtemp,readFile,rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import path from 'node:path';
 import {createSenamhiConnector,normalizeWarning,SENAMHI_API} from '../senamhi.mjs';
-import {selectDays,mapImageUrl,officialCsv,limaDay} from '../official-domain.mjs';
+import {mapImageUrl,officialCsv,limaDay} from '../official-domain.mjs';
 import {summarize} from '../scripts/official-report.mjs';
 const index=id=>({id,number:id,title:'LLUVIAS',startDate:'10/11/2026 00:00 horas',endDate:'11/11/2026 23:59 horas'});
 const day=(date,province)=>({date,startHour:'00:00 horas',endHour:'23:59 horas',description:'Descripción del día',departments:[{id:'24',boundingBox:[-4,-81,-3,-80],provinces:[{id:province==='TUMBES'?'01':'03',name:province}]}]});
 const detail=id=>({legends:[],weatherWarning:{id,title:'LLUVIAS',publicationDate:'09/11/2026 12:00 horas',description:'Aviso de prueba',level:{code:4,name:'Extrema'},maps:[day('martes, 10 de noviembre de 2026','TUMBES'),day('miércoles, 11 de noviembre de 2026','ZARUMILLA')]}});
 const response=data=>({ok:true,status:200,text:async()=>JSON.stringify({status:true,data})});
 async function fixture(fn){const dir=await mkdtemp(path.join(tmpdir(),'kausay-upgrade-'));try{await fn(dir);}finally{const root=path.resolve(dir);assert.ok(root.startsWith(path.resolve(tmpdir())+path.sep)&&path.basename(root).startsWith('kausay-upgrade-'));await rm(root,{recursive:true,force:true});}}
-test('cobertura por provincia y día, medianoche Perú y periodo completo',()=>{
+test('día oficial a medianoche Perú y código de provincia',()=>{
  const w=normalizeWarning(index(1),detail(1)),now='2026-11-11T04:30:00Z'; // 10 noviembre 23:30 en Perú
  assert.equal(limaDay(now),'2026-11-10');
- assert.equal(selectDays(w,{province:'Zarumilla',now}).length,0);
- assert.equal(selectDays(w,{province:'Zarumilla',period:'tomorrow',now}).length,1);
- assert.equal(selectDays(w,{province:'Tumbes',period:'tomorrow',now}).length,0);
- assert.equal(selectDays(w,{period:'all',now}).length,2);
- assert.equal(selectDays(w,{period:'all',now:'2026-11-12T05:00:00Z'}).length,0);
  assert.equal(w.days[0].areas[0].provinces[0].code,'2401');
 });
 test('mapa usa solo host oficial y convierte orden lat/lon a WMS 1.1.1',()=>{

@@ -10,7 +10,7 @@ const upper = v => v.charAt(0).toUpperCase() + v.slice(1);
 const unique = list => [...new Set(list)];
 const DEFAULT = '200101', KEY = 'kausay.district';
 const PENDING = '<div class="skeleton-card" aria-hidden="true"><div class="skeleton-bar"></div><div class="skeleton-line wide"></div><div class="skeleton-line short"></div></div>';
-let index = [], avisos = { items: [], status: 'never' }, rios = { stations: [] }, district = null, editable = false, mapPeriod = 'today', districtMap = null, liveMap = null, shapes = null;
+let index = [], avisos = { items: [], status: 'never' }, rios = { stations: [] }, district = null, mapPeriod = 'today', districtMap = null, shapes = null;
 
 async function getJson(url) { const r = await fetch(url); if (!r.ok) throw Error('HTTP ' + r.status); return r.json(); }
 function toast(text) { const t = $('#toast'); t.textContent = text; t.hidden = false; setTimeout(() => { t.hidden = true; }, 4000); }
@@ -52,7 +52,6 @@ function card(item, days) {
     days.map(x => dayHtml(item, x.day, x.level, x.exact)).join('') +
     '<a href="' + esc(item.sourceUrl) + '" target="_blank" rel="noopener noreferrer" class="map-link">' + icon('map') + 'Abrir aviso en SENAMHI</a>' +
     '<details class="official-original"><summary>Texto de SENAMHI</summary><p>' + esc(item.description) + '</p></details>' +
-    (editable ? '<details class="warning-history" data-warning-id="' + esc(item.id) + '"><summary>Cambios del aviso</summary><div class="history-body"></div></details>' : '') +
     '<p class="official-meta">Emitido ' + esc(stamp(item.issuedAt)) + ' · Consultado ' + esc(stamp(item.retrievedAt)) + '</p></div></article>';
 }
 
@@ -89,7 +88,6 @@ function render() {
   $('#official-list').setAttribute('aria-busy', 'false');
   $('#official-list').innerHTML = cards.map(x => card(x.item, x.days)).join('');
   renderMap();
-  liveMap?.update(avisos, { department: district.department, province: district.province }, 'today');
 }
 
 async function update() {
@@ -101,18 +99,8 @@ async function update() {
   render();
 }
 
-const load = (tag, attributes) => new Promise((resolve, reject) => { const el = Object.assign(document.createElement(tag), attributes); el.onload = resolve; el.onerror = () => reject(Error('No cargó el mapa detallado.')); document.head.append(el); });
-async function openLiveMap() {
-  $('#open-live-map').hidden = true; $('#live-map-panel').hidden = false;
-  try {
-    if (!window.L) await Promise.all([load('link', { rel: 'stylesheet', href: 'vendor/leaflet/leaflet.css' }), load('link', { rel: 'stylesheet', href: 'vendor/maplibre/maplibre-gl.css' }), load('script', { src: 'vendor/leaflet/leaflet.js' })]);
-    liveMap = (await import('./live-map.js')).createLiveMap();
-    render();
-  } catch (error) { $('#live-map-state').textContent = error.message; }
-}
-
 function bindDetails() {
-  document.getElementById('official-list').addEventListener('toggle', async event => {
+  document.getElementById('official-list').addEventListener('toggle', event => {
     const details = event.target;
     if (!details.open) return;
     if (details.classList.contains('daily-map')) {
@@ -121,18 +109,8 @@ function bindDetails() {
       img.addEventListener('error', () => { img.hidden = true; details.querySelector('.map-error').hidden = false; }, { once: true });
       img.src = img.dataset.mapSrc;
     }
-    if (details.classList.contains('warning-history') && !details.dataset.loaded) {
-      const body = details.querySelector('.history-body'); body.textContent = 'Consultando archivo…';
-      try {
-        const r = await fetch('api/official-archive?id=' + encodeURIComponent(details.dataset.warningId)); if (!r.ok) throw Error();
-        const record = (await r.json()).records[0]; details.dataset.loaded = 'true';
-        body.innerHTML = record ? '<p>' + (record.presence === 'not-listed' ? 'Dejó de figurar en el listado; no confirma cancelación.' : 'Primera captura ' + esc(stamp(record.firstSeenAt))) + '</p><ol>' + record.versions.map(v => '<li>' + esc(stamp(v.receivedAt)) + ' · ' + esc(v.item.originalTitle) + '</li>').join('') + '</ol><a href="api/official-archive?id=' + encodeURIComponent(record.id) + '">Descargar versiones y originales</a>' : 'Sin versiones archivadas todavía.';
-      } catch { body.textContent = 'No pudimos abrir el historial.'; }
-    }
   }, true);
 }
-
-export function enableLocalFeatures() { editable = true; $('#open-live-map').addEventListener('click', openLiveMap, { once: true }); render(); }
 
 export async function initOfficialForecasts() {
   try { index = await getJson('data/v1/distritos.json'); }

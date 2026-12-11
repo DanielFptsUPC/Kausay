@@ -1,6 +1,6 @@
 {
   "name": "kausay",
-  "version": "4.0.0",
+  "version": "4.1.0",
   "private": true,
   "description": "Nivel oficial de aviso de lluvia por distrito y estado de los ríos en Piura y Tumbes, según SENAMHI",
   "type": "module",

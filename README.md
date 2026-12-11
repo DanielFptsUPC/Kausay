@@ -1,6 +1,6 @@
 # Kausay
 
-Nivel oficial de aviso de lluvia **por distrito** y estado de los ríos en Piura y Tumbes, con datos de SENAMHI. Incluye un archivo local de eventos con sus fuentes y versiones.
+Nivel oficial de aviso de lluvia **por distrito** y estado de los ríos en Piura y Tumbes, con datos de SENAMHI.
 
 ## Cómo abrirlo
 
@@ -21,13 +21,13 @@ También puedes hacer doble clic en `Iniciar Kausay.cmd`. Necesitas Node.js 20 o
 - **Datos abiertos:** `data/v1/avisos.csv` (un registro por distrito y día), `avisos.json`, `rios.json`, `estado.json`.
 - **Widget** para medios y municipios: `<iframe src="widget.html?d=200101">`.
 - **Sin conexión:** un service worker guarda la página y los últimos datos.
-- **Archivo** (solo versión local): registrar, revisar y exportar eventos con su fuente e historial.
+- **Archivo de avisos** (solo versión local): `/api/official-archive` descarga cada aviso con sus versiones originales, en JSON o CSV (`?format=csv`).
 
 ## Uso masivo
 
 Una sola consulta a SENAMHI cada 15 minutos, sin importar cuántas personas visiten la página. Las visitas leen archivos ya preparados.
 
-- **Servidor público:** `npm run public` (o `KAUSAY_PUBLIC=1`). Solo lectura, sin `/api`, sin mapa con teselas de OpenStreetMap (su política no permite uso masivo), con compresión y caché (`max-age=60`, `stale-if-error`). Variables: `PORT`, `HOST` (por defecto `0.0.0.0` en modo público), `KAUSAY_URL` (enlace del boletín).
+- **Servidor público:** `npm run public` (o `KAUSAY_PUBLIC=1`). Solo lectura, sin `/api`, con compresión y caché (`max-age=60`, `stale-if-error`). Variables: `PORT`, `HOST` (por defecto `0.0.0.0` en modo público), `KAUSAY_URL` (enlace del boletín).
 - **CDN o hosting estático:** `npm run build:static -- dist --refresh` genera una copia completa en `dist/`. Con `KAUSAY_DIST=dist`, el servidor reescribe `dist/data/v1/` después de cada consulta; basta sincronizar esa carpeta con el CDN. El hosting debe entregar los `.mjs` como `text/javascript`.
 - El recolector debe correr en Perú: SENAMHI no siempre responde a servidores en el extranjero.
 - **Prueba de carga:** `npm run load:test -- http://127.0.0.1:4321/data/v1/avisos.json 200 10`.
@@ -38,11 +38,12 @@ Una sola consulta a SENAMHI cada 15 minutos, sin importar cuántas personas visi
 - `data/senamhi-cache.json`, `data/senamhi-archive.json`: avisos, niveles por distrito y versiones originales.
 - `data/rivers-cache.json`: estaciones y avisos hidrológicos.
 - `data/*-requests.jsonl`: registro de consultas; rota al pasar 5 MB.
-- `data/store.json`: archivo de eventos. Para respaldarlo, detén el servidor y copia el archivo.
+- `data/sources.json`: catálogo de fuentes de la pestaña Fuentes.
+- `KAUSAY_DATA_DIR` cambia la carpeta de copias y registros (por defecto `data/`).
 
 ## Comprobaciones
 
-`npm test` ejecuta 43 pruebas: cruce de polígonos, nivel y recomendación por distrito, boletín, CSV, conector de ríos, modo público y exportación estática.
+`npm test` ejecuta 25 pruebas: cruce de polígonos, nivel y recomendación por distrito, boletín, CSV, conector de ríos, versión local, modo público y exportación estática.
 
 ## Archivos principales
 
@@ -59,5 +60,6 @@ Una sola consulta a SENAMHI cada 15 minutos, sin importar cuántas personas visi
 - 2.0: ríos y avisos hidrológicos.
 - 3.0: mapa propio de distritos, boletín y mensaje para WhatsApp.
 - 4.0: exportación estática, service worker, datos abiertos, widget y prueba de carga.
+- 4.1: sin archivo de eventos ni mapa OSM/3D; la página es la misma en local y en público.
 
 Detalle en `docs/14-Auditoria-y-alcance.md` a `docs/18-V4-resiliencia.md`.

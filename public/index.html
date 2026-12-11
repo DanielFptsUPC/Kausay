@@ -17,7 +17,6 @@
   <a class="brand" href="./" aria-label="Kausay, inicio"><span class="brand-icon"><span data-icon="waves"></span></span>kausay<span class="brand-dot">.</span></a>
   <nav aria-label="Secciones">
     <a class="nav-button active" href="#avisos" data-view="forecasts" aria-current="page">Avisos</a>
-    <a class="nav-button" href="#archivo" data-view="events" data-local hidden>Archivo</a>
     <a class="nav-button" href="#fuentes" data-view="sources">Fuentes</a>
     <a class="nav-button" href="#proyecto" data-view="about">Proyecto</a>
   </nav>
@@ -51,17 +50,9 @@
     <div id="district-map" class="district-map"></div>
     <div class="district-legend"><span><i class="legend-extreme"></i>Extrema</span><span><i class="legend-strong"></i>Fuerte</span><span><i class="legend-moderate"></i>Moderada</span><span><i class="legend-none"></i>Sin aviso</span></div>
   </details>
-  <button type="button" id="open-live-map" class="secondary live-map-open" data-local hidden><span data-icon="map"></span>Mapa detallado</button>
-  <section id="live-map-panel" class="live-map-panel" hidden aria-labelledby="live-map-heading">
-    <div class="live-map-heading"><h2 id="live-map-heading">Mapa de lluvias</h2><div class="map-actions"><button type="button" id="live-map-fit">Encuadrar</button><button type="button" id="live-map-locate">Mi ubicación</button><button type="button" id="live-map-expand">Ampliar</button></div></div>
-    <div class="map-mode-row"><div class="segmented map-mode-picker" role="group" aria-label="Vista del mapa"><button type="button" data-map-mode="2d" aria-pressed="true" class="selected">2D</button><button type="button" data-map-mode="3d" aria-pressed="false">3D</button></div><div id="map-3d-controls" class="map-3d-controls"><label>Inclinación <input id="live-map-pitch" type="range" min="0" max="75" value="60" aria-label="Inclinación del mapa 3D"><output id="live-map-pitch-value">60°</output></label><label>Relieve <input id="live-map-relief" type="range" min="1" max="3" step="0.5" value="1.5" aria-label="Exageración visual del relieve"><output id="live-map-relief-value">×1.5</output></label><button type="button" id="live-map-explore">Ver sierra</button></div></div>
-    <div class="map-toolbar"><label>Día <select id="live-map-date" aria-label="Día de la capa del mapa"><option>Cargando…</option></select></label><label class="map-check"><input type="checkbox" id="live-map-rain" checked> Lluvias</label><label>Opacidad <input id="live-map-opacity" type="range" min="0" max="100" value="48" aria-label="Opacidad de la capa de lluvia"></label></div>
-    <div id="map-canvases" class="map-canvas-wrap"><div id="territory-map" role="region" aria-label="Mapa interactivo de Piura y Tumbes" tabindex="0" hidden></div><div id="territory-map-3d" role="region" aria-label="Relieve 3D de Piura y Tumbes"></div><div id="live-map-legend" class="map-legend" hidden><span><i class="legend-moderate"></i>Moderado</span><span><i class="legend-strong"></i>Fuerte</span><span><i class="legend-extreme"></i>Extremo</span></div></div>
-    <div class="map-footer"><p id="live-map-state" role="status">Cargando mapa…</p><a id="live-map-source" href="https://observatorio.senamhi.gob.pe/gestion-riesgo-desastres/avisos-meteorologicos" target="_blank" rel="noopener noreferrer" hidden>Aviso original ↗</a><a id="live-map-source" href="https://observatorio.senamhi.gob.pe/gestion-riesgo-desastres/avisos-meteorologicos" target="_blank" rel="noopener noreferrer" hidden>Aviso original ↗</a></div>
-  </section>
   <div id="official-list" aria-busy="true"></div>
 
-  <details class="disclosure"><summary>Descargar datos</summary><div class="link-list"><a href="data/v1/avisos.csv">CSV · nivel por distrito y día</a><a href="data/v1/boletin.txt">Boletín de texto</a><a href="data/v1/avisos.json">JSON · avisos</a><a href="data/v1/rios.json">JSON · ríos</a><a href="api/official-archive?format=csv" data-local hidden>CSV · archivo por provincia</a><a href="api/official-archive" data-local hidden>JSON · originales e historial</a></div></details>
+  <details class="disclosure"><summary>Descargar datos</summary><div class="link-list"><a href="data/v1/avisos.csv">CSV · nivel por distrito y día</a><a href="data/v1/boletin.txt">Boletín de texto</a><a href="data/v1/avisos.json">JSON · avisos</a><a href="data/v1/rios.json">JSON · ríos</a></div></details>
   <section class="emergency" aria-labelledby="emergency-title">
     <h2 id="emergency-title">En una emergencia, llama</h2>
     <div class="emergency-grid">
@@ -80,49 +71,6 @@
       <a href="https://www.senamhi.gob.pe/main.php?dp=piura&amp;p=reportes-nowcasting" target="_blank" rel="noopener noreferrer">Muy corto plazo · Piura y Tumbes<span data-icon="external"></span></a>
     </div>
   </details>
-</section>
-
-<!-- Archivo: eventos y pronósticos de carga manual -->
-<section id="events-view" class="view" data-local hidden>
-  <div class="page-heading">
-    <h1 class="page-title" tabindex="-1">Archivo</h1>
-    <div class="actions">
-      <a class="text-link" href="api/export" id="download"><span data-icon="download"></span><span id="download-label">Descargar CSV</span></a>
-      <button class="primary" id="new-event"><span data-icon="plus"></span>Registrar evento</button>
-    </div>
-  </div>
-
-  <div class="toolbar">
-    <div class="segmented" role="group" aria-label="Departamento">
-      <button data-department="Tumbes" aria-pressed="false">Tumbes</button>
-      <button data-department="Piura" aria-pressed="false">Piura</button>
-      <button data-department="" class="selected" aria-pressed="true">Ambos</button>
-    </div>
-    <label class="search"><span data-icon="search"></span><input id="search" type="search" aria-label="Buscar por lugar o evento" placeholder="Buscar lugar o evento"></label>
-  </div>
-  <div class="filters-row">
-    <label>Tipo <select id="category-filter"><option value="">Todos</option><option>Impacto reportado</option><option>Observación</option><option>Pronóstico</option></select></label>
-    <label>Estado <select id="status-filter"><option value="">Todos</option><option>Pendiente de revisión</option><option>Revisado</option></select></label>
-    <button id="reset" class="subtle">Limpiar</button>
-    <span id="result-count" class="result-count" aria-live="polite"></span>
-  </div>
-  <div id="events-list" class="card-list"><p>Cargando el archivo…</p></div>
-
-  <section class="archive-forecasts" aria-labelledby="archive-forecasts-title">
-    <div class="page-heading">
-      <h2 id="archive-forecasts-title">Pronósticos registrados</h2>
-      <button id="new-forecast" class="secondary"><span data-icon="plus"></span>Registrar pronóstico</button>
-    </div>
-    <div class="filters-row">
-      <label>Departamento <select id="forecast-department"><option value="">Ambos</option><option>Tumbes</option><option>Piura</option></select></label>
-      <label>Mostrar <select id="forecast-state"><option value="ready">Revisados y no vencidos</option><option value="all">Todo</option><option value="pending">Pendientes de revisión</option><option value="expired">Vencidos</option></select></label>
-      <label>Probabilidad <select id="forecast-probability"><option value="">Todas</option><option value="high">Alta según fuente o ≥70%</option></select></label>
-      <span id="forecast-count" class="result-count" aria-live="polite"></span>
-    </div>
-    <div id="forecast-list" class="card-list"></div>
-
-
-  </section>
 </section>
 
 <!-- Fuentes -->
@@ -150,68 +98,6 @@
   <a href="https://www.senamhi.gob.pe/" target="_blank" rel="noopener noreferrer">Datos: SENAMHI</a>
 </footer>
 </main>
-
-<dialog id="detail-dialog" aria-labelledby="detail-title">
-  <div id="detail-content"></div>
-  <div class="dialog-actions">
-    <button class="secondary" id="edit-event">Editar</button>
-    <button class="primary" data-close="detail-dialog">Cerrar</button>
-  </div>
-</dialog>
-
-<dialog id="editor-dialog" aria-labelledby="editor-title">
-  <form id="event-form">
-    <div class="dialog-heading">
-      <h2 id="editor-title">Registrar un evento</h2>
-      <button type="button" class="icon-button" data-close="editor-dialog" aria-label="Cerrar formulario"><span data-icon="close"></span></button>
-    </div>
-    <p id="form-error" class="error" role="alert" tabindex="-1" hidden></p>
-    <input type="hidden" name="id">
-    <label>Título<input name="title" required minlength="8" maxlength="160" placeholder="¿Qué ocurrió?"></label>
-    <div class="form-grid">
-      <label>Departamento<select name="department" required><option>Tumbes</option><option>Piura</option></select></label>
-      <label>Fecha del evento<input name="occurredAt" type="date" required></label>
-      <label>Provincia<input name="province" maxlength="120"></label>
-      <label>Distrito<input name="district" maxlength="120"></label>
-    </div>
-    <label>Lugar o estación<input name="locality" required maxlength="160" placeholder="Quebrada, centro poblado o estación"></label>
-    <div class="form-grid">
-      <label>Tipo<select name="category"><option>Impacto reportado</option><option>Observación</option><option>Pronóstico</option></select></label>
-      <label>Fenómeno<select name="hazard"><option>Lluvias intensas</option><option>Inundación</option><option>Activación de quebrada</option><option>Crecida de río</option></select></label>
-    </div>
-    <fieldset id="forecast-fields" hidden disabled>
-      <legend>Pronóstico</legend>
-      <div class="form-grid">
-        <label>Origen<select name="forecastOrigin"><option>Oficial</option><option>Modelo meteorológico</option><option>Interpretación de terceros</option></select></label>
-        <label>Emisor o autor<input name="forecastIssuer" required maxlength="200" placeholder="Institución o persona"></label>
-      </div>
-      <label>Modelo o producto<input name="forecastModel" maxlength="200" placeholder="Ej.: ECMWF ENS, inicialización 00 UTC"></label>
-      <label>Emisión (hora de Perú)<input type="datetime-local" name="forecastIssuedAt" required></label>
-      <div class="form-grid">
-        <label>Desde (hora de Perú)<input type="datetime-local" name="forecastStart" required></label>
-        <label>Hasta (hora de Perú)<input type="datetime-local" name="forecastEnd" required></label>
-      </div>
-      <label>Intensidad según la fuente<input name="forecastIntensity" required maxlength="200" placeholder="Fuerte, moderada o no especificada"></label>
-      <div class="form-grid">
-        <label>Probabilidad publicada<select name="probabilityKind"><option>No especificada</option><option>Alta según la fuente</option><option>Porcentaje publicado</option></select></label>
-        <label id="percentage-field" hidden>Porcentaje (%)<input type="number" name="probabilityPercent" min="0" max="100" step="0.1" disabled></label>
-      </div>
-      <label>Fundamento de la probabilidad<textarea name="probabilityBasis" rows="3" maxlength="2000" placeholder="Fenómeno, cantidad, zona y periodo, tal como lo publica la fuente"></textarea></label>
-    </fieldset>
-    <label>Descripción<textarea name="summary" required minlength="20" maxlength="4000" rows="4" placeholder="Periodo, unidades y dudas pendientes. Sin datos personales de afectados."></textarea></label>
-    <label>Fuente<select name="sourceId" required></select></label>
-    <label>Enlace al reporte original<input name="evidenceUrl" type="url" required placeholder="https://…"></label>
-    <div class="form-grid">
-      <label>Fecha de publicación<input name="publishedAt" type="date" required></label>
-      <label>Estado<select name="status"><option>Pendiente de revisión</option><option>Revisado</option></select></label>
-    </div>
-    <label>Nota de esta actualización<textarea name="note" maxlength="4000" rows="2" placeholder="¿Qué cambió? Si lo revisaste, qué comprobaste."></textarea></label>
-    <div class="dialog-actions">
-      <button type="button" class="secondary" data-close="editor-dialog">Cancelar</button>
-      <button type="submit" class="primary" id="save-event">Guardar</button>
-    </div>
-  </form>
-</dialog>
 
 <div id="toast" role="status" hidden></div>
 </body>
