@@ -27,9 +27,9 @@ También puedes hacer doble clic en `Iniciar Kausay.cmd`. Necesitas Node.js 20 o
 
 Una sola consulta a SENAMHI cada 15 minutos, sin importar cuántas personas visiten la página. Las visitas leen archivos ya preparados.
 
-- **Servidor público:** `npm run public` (o `KAUSAY_PUBLIC=1`). Solo lectura, sin `/api`, con compresión y caché (`max-age=60`, `stale-if-error`). Variables: `PORT`, `HOST` (por defecto `0.0.0.0` en modo público), `KAUSAY_URL` (enlace del boletín).
-- **CDN o hosting estático:** `npm run build:static -- dist --refresh` genera una copia completa en `dist/`. Con `KAUSAY_DIST=dist`, el servidor reescribe `dist/data/v1/` después de cada consulta; basta sincronizar esa carpeta con el CDN. El hosting debe entregar los `.mjs` como `text/javascript`.
-- El recolector debe correr en Perú: SENAMHI no siempre responde a servidores en el extranjero.
+- **Publicación para uso masivo:** el recolector genera una edición privada y una persona aprueba su publicación. Cloudflare Workers Static Assets sirve la edición aprobada por HTTPS sin ejecutar Node.js ni consultar SENAMHI por cada visita. [Flujo de publicación](docs/19-Publicacion-revisada.md).
+- **Servidor directo:** `npm run public` (o `KAUSAY_PUBLIC=1`) conserva el modo anterior para pruebas. Es de solo lectura y combina la recolección y la entrega. `npm run build:static -- dist --refresh` conserva la exportación directa para pruebas.
+- Ejecuta el recolector en una red probada, preferentemente en Perú. SENAMHI no siempre responde a servidores en el extranjero.
 - **Prueba de carga:** `npm run load:test -- http://127.0.0.1:4321/data/v1/avisos.json 200 10`.
 
 ## Dónde se guardan los datos
@@ -39,11 +39,12 @@ Una sola consulta a SENAMHI cada 15 minutos, sin importar cuántas personas visi
 - `data/rivers-cache.json`: estaciones y avisos hidrológicos.
 - `data/*-requests.jsonl`: registro de consultas; rota al pasar 5 MB.
 - `data/sources.json`: catálogo de fuentes de la pestaña Fuentes.
+- `.kausay/`: datos privados del recolector, candidatos y aprobaciones. Solo el subdirectorio `site/` de una edición aprobada se entrega al CDN.
 - `KAUSAY_DATA_DIR` cambia la carpeta de copias y registros (por defecto `data/`).
 
 ## Comprobaciones
 
-`npm test` ejecuta 25 pruebas: cruce de polígonos, nivel y recomendación por distrito, boletín, CSV, conector de ríos, versión local, modo público y exportación estática.
+`npm test` comprueba el dominio de avisos y ríos, los formatos públicos, la exportación, la aprobación de ediciones y la recuperación de la caché.
 
 ## Archivos principales
 

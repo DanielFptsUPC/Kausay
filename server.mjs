@@ -51,7 +51,7 @@ function send(req, res, file, cache) {
   res.end(req.method === 'HEAD' ? undefined : gzip ? file.gz : file.body);
 }
 const json = (res, code, body) => { res.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }); res.end(JSON.stringify(body)); };
-const csp = frames => `default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data: https://idesep.senamhi.gob.pe; worker-src 'self'; frame-ancestors ${frames}; base-uri 'none'; form-action 'self'`;
+const csp = frames => `default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data: https://idesep.senamhi.gob.pe https://espacialg.geoperu.gob.pe; worker-src 'self'; frame-ancestors ${frames}; base-uri 'none'; form-action 'self'`;
 
 async function localApi(req, res, url) {
   if (req.method === 'GET' && url.pathname === '/api/official-archive') {

@@ -2,7 +2,7 @@
 import { readFile, writeFile, mkdir, rename } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { prepare } from './geo.mjs';
+import { prepare, regionBox } from './geo.mjs';
 import { bulletinText, districtCsv, isOutdated } from './official-domain.mjs';
 
 export const root = path.dirname(fileURLToPath(import.meta.url));
@@ -24,25 +24,33 @@ export async function loadSources(file = path.join(root, 'data', 'sources.json')
   return sources;
 }
 
-export async function loadDistricts(file = path.join(root, 'data', 'districts.json')) {
+// Límites y antecedentes (npm run datasets) cambian por temporada, no en cada consulta.
+export async function loadDistricts(file = path.join(root, 'data', 'districts.json'), background = path.join(root, 'data', 'antecedentes.json')) {
   const data = JSON.parse(await readFile(file, 'utf8'));
   if (!Array.isArray(data.districts) || !data.districts.length) throw Error('Límites distritales ausentes.');
+  const history = JSON.parse(await readFile(background, 'utf8'));
+  if (!history?.emergencias || !history.decretos || !history.dengue?.casos) throw Error('Antecedentes inválidos; ejecuta npm run datasets.');
+  const districts = data.districts.map(d => ({ ...d, shape: prepare(d.polygons) }));
   return {
-    districts: data.districts.map(d => ({ ...d, shape: prepare(d.polygons) })),
+    districts,
     files: {
-      'distritos.json': JSON.stringify(data.districts.map(({ polygons, ...d }) => d)),
-      'limites.json': JSON.stringify(data.districts.map(({ id, polygons }) => ({ id, polygons })))
+      // box: recuadro [oeste, sur, este, norte] para pedir mapas del distrito sin descargar sus límites.
+      'distritos.json': JSON.stringify(districts.map(({ polygons, shape, ...d }) => ({ ...d, box: regionBox([{ shape }]).map(n => Math.round(n * 1e4) / 1e4) }))),
+      'limites.json': JSON.stringify(data.districts.map(({ id, polygons }) => ({ id, polygons }))),
+      'antecedentes.json': JSON.stringify(history)
     }
   };
 }
 
 const health = s => ({ status: s.status, stale: s.stale, lastSuccessAt: s.lastSuccessAt, lastAttemptAt: s.lastAttemptAt, error: s.error });
 export function buildPublicFiles({ official, rivers, districts, sources = [], mode, now = Date.now(), siteUrl = '' }) {
+  const state = { version: VERSION, mode, generatedAt: new Date(now).toISOString(), avisos: health(official), rios: health(rivers) };
   return {
+    'edicion.json': JSON.stringify({ avisos: official, rios: rivers, estado: state }),
     'avisos.json': JSON.stringify(official),
     'rios.json': JSON.stringify(rivers),
     'fuentes.json': JSON.stringify(sources),
-    'estado.json': JSON.stringify({ version: VERSION, mode, generatedAt: new Date(now).toISOString(), avisos: health(official), rios: health(rivers) }),
+    'estado.json': JSON.stringify(state),
     'boletin.txt': bulletinText({ items: official.items, districts, stations: rivers.stations, now, url: siteUrl, updatedAt: official.lastSuccessAt, stale: isOutdated(official, now) }),
     'avisos.csv': districtCsv({ items: official.items, districts, now, stale: isOutdated(official, now) })
   };

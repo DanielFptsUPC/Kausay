@@ -315,6 +315,15 @@ dd { margin: 0; text-align: right; }
 .rivers { margin-bottom: var(--space-4); }
 .rivers h2 { margin-bottom: var(--space-3); }
 .river-list { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.background { margin-bottom: var(--space-4); }
+.background h2 { margin-bottom: var(--space-3); }
+.background-list { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; font-size: 15px; }
+.background-list .alert { font-weight: 700; }
+.flood-map { position: relative; width: min(100%, 640px); margin-top: 16px; }
+.disclosure .flood-map img { width: 100%; margin: 0; }
+.flood-map svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.flood-map path { fill: none; stroke: #10233f; stroke-width: 3; vector-effect: non-scaling-stroke; }
+.legend-risk-4 { background: #ff2600; }.legend-risk-3 { background: #ffbb00; }.legend-risk-2 { background: #ffff73; }.legend-risk-1 { background: #38a800; }
 .river { display: flex; align-items: baseline; gap: var(--space-2); padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); font-size: 15px; }
 .river-dot { flex-shrink: 0; width: 10px; height: 10px; border-radius: 50%; background: var(--danger-1); }
 .river.level-2 .river-dot { background: var(--danger-2); }

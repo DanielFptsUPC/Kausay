@@ -44,6 +44,17 @@
     <ul id="rivers-near" class="river-list"></ul>
     <details class="disclosure"><summary>Todas las estaciones</summary><ul id="rivers-all" class="river-list"></ul></details>
   </section>
+  <section id="background-section" class="background" aria-labelledby="background-title" hidden>
+    <h2 id="background-title">Antecedentes</h2>
+    <ul id="background" class="background-list"></ul>
+  </section>
+  <details id="flood-panel" class="disclosure">
+    <summary>Riesgo de inundación con El Niño</summary>
+    <div id="flood-wrap" class="flood-map" hidden><img id="flood-map" alt=""><svg id="flood-outline" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+    <p id="flood-error" class="map-error" role="status" hidden>El mapa no respondió.</p>
+    <div class="district-legend"><span><i class="legend-risk-4"></i>Muy alto</span><span><i class="legend-risk-3"></i>Alto</span><span><i class="legend-risk-2"></i>Medio</span><span><i class="legend-risk-1"></i>Bajo</span></div>
+    <a class="text-link" href="https://visor.geoperu.gob.pe/" target="_blank" rel="noopener noreferrer">CENEPRED · Geo Perú<span data-icon="external"></span></a>
+  </details>
   <details id="district-map-panel" class="disclosure map-panel">
     <summary>Mapa de distritos</summary>
     <div class="segmented map-period" role="group" aria-label="Día del mapa"><button type="button" data-map-period="today" class="selected" aria-pressed="true">Hoy</button><button type="button" data-map-period="tomorrow" aria-pressed="false">Mañana</button></div>

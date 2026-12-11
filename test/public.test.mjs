@@ -31,6 +31,10 @@ test('modo público: solo lectura, cualquier dominio, caché y compresión', asy
     const avisos = await fetch(origin + '/data/v1/avisos.json');
     assert.match(avisos.headers.get('cache-control'), /stale-if-error/);
     assert.equal((await avisos.json()).status, 'disabled');
+    const edition = await (await fetch(origin + '/data/v1/edicion.json')).json();
+    assert.equal(edition.avisos.status, 'disabled');
+    assert.equal(edition.rios.status, 'disabled');
+    assert.equal(edition.estado.mode, 'public');
     assert.equal((await (await fetch(origin + '/data/v1/distritos.json')).json()).length, 78);
     assert.match((await fetch(origin + '/data/v1/boletin.txt')).headers.get('content-type'), /text\/plain/);
     assert.equal(JSON.parse(await (await fetch(origin + '/data/v1/estado.json')).text()).mode, 'public');
@@ -46,7 +50,7 @@ test('exportación estática: página, service worker y datos públicos en una c
   const folder = await mkdtemp(path.join(tmpdir(), 'kausay-static-'));
   try {
     await promisify(execFile)(process.execPath, [path.join(root, 'scripts', 'build-static.mjs'), folder], { windowsHide: true });
-    for (const file of ['index.html', 'sw.js', 'widget.html', 'official-domain.mjs', 'geo.mjs', 'data/v1/avisos.json', 'data/v1/distritos.json', 'data/v1/limites.json', 'data/v1/boletin.txt', 'data/v1/avisos.csv']) assert.ok(existsSync(path.join(folder, file)), file);
+    for (const file of ['index.html', 'sw.js', 'widget.html', 'official-domain.mjs', 'geo.mjs', 'data/v1/edicion.json', 'data/v1/avisos.json', 'data/v1/distritos.json', 'data/v1/limites.json', 'data/v1/boletin.txt', 'data/v1/avisos.csv']) assert.ok(existsSync(path.join(folder, file)), file);
     assert.equal(JSON.parse(await readFile(path.join(folder, 'data/v1/estado.json'), 'utf8')).mode, 'static');
     assert.ok(!existsSync(path.join(folder, 'server.mjs')));
     const html = await readFile(path.join(folder, 'index.html'), 'utf8');

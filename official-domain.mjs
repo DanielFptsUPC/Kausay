@@ -105,3 +105,32 @@ export function districtCsv({items,districts,now=Date.now(),stale=false}){
  const rows=dates.flatMap(date=>districts.map(d=>{const o=districtOutlook(items,d,{date,now}),unknown=stale&&!o.level;return[date,d.id,d.name,d.province,d.department,unknown?'':o.level,unknown?'Sin datos recientes':o.name,o.exact?'si':'no',[...new Set(o.warnings.map(w=>w.number))].join(' ')];}));
  return '\uFEFF'+[keys,...rows].map(r=>r.map(csvCell).join(',')).join('\r\n');
 }
+// Antecedentes de la PNDA para un distrito: emergencia declarada vigente, peor año por lluvias, último año con daños y dengue.
+const count=v=>new Intl.NumberFormat('es-PE').format(v);
+const longDate=d=>fmt(d+'T12:00:00-05:00',{day:'numeric',month:'long',year:'numeric'});
+const many=(n,one,more)=>n&&count(n)+' '+(n===1?one:more);
+const damage=y=>[many(y.damnificados,'damnificado','damnificados'),many(y.afectados,'afectado','afectados'),many(y.viviendasDestruidas,'vivienda destruida','viviendas destruidas'),many(y.fallecidos,'fallecido','fallecidos')].filter(Boolean).slice(0,3).join(' · ');
+export function districtHistory(history,id,now=Date.now()){
+ if(!history)return[];
+ const lines=[],today=limaDay(now);
+ const decree=(history.decretos?.[id]||[]).find(d=>d.inicio<=today&&d.fin>=today);
+ if(decree)lines.push({alert:true,text:'En estado de emergencia hasta el '+longDate(decree.fin)+' ('+decree.decreto+')'});
+ const years=Object.entries(history.emergencias?.[id]||{}).filter(([,y])=>damage(y));
+ const worst=[...years].sort((a,b)=>b[1].damnificados-a[1].damnificados||b[1].afectados-a[1].afectados)[0],last=years.sort((a,b)=>b[0].localeCompare(a[0]))[0];
+ if(worst)lines.push({text:'Peor año por lluvias, '+worst[0]+': '+damage(worst[1])});
+ if(last&&last[0]!==worst[0])lines.push({text:'Último registro, '+last[0]+': '+damage(last[1])});
+ const dengue=Object.entries(history.dengue?.casos?.[id]||{}).sort((a,b)=>b[0].localeCompare(a[0]))[0];
+ if(dengue)lines.push({text:'Dengue '+dengue[0]+': '+many(dengue[1],'caso','casos')+(history.dengue.corte?' hasta el '+longDate(history.dengue.corte):'')});
+ return lines;
+}
+// Riesgo de inundación por lluvias asociadas a El Niño (CENEPRED, publicado en Geo Perú) para el recuadro de un distrito.
+export const FLOOD_WMS='https://espacialg.geoperu.gob.pe/geoserver/geoperu/wms';
+export function floodMapUrl(box,width=640){
+ if(!Array.isArray(box)||box.length!==4||!box.every(Number.isFinite))return null;
+ let[w,s,e,n]=box;if(!(w<e&&s<n&&s>=-90&&n<=90&&w>=-180&&e<=180))return null;
+ const pad=Math.max(e-w,n-s)*0.08;w-=pad;e+=pad;s-=pad;n+=pad;
+ const k=Math.cos((s+n)/2*Math.PI/180),height=Math.min(1280,Math.max(1,Math.round(width*(n-s)/((e-w)*k))));
+ const url=new URL(FLOOD_WMS);
+ for(const[key,v]of Object.entries({service:'WMS',request:'GetMap',version:'1.1.1',layers:'peru_inundacion_elnino_group_',styles:'',format:'image/png',transparent:'false',bgcolor:'0xFFFFFF',srs:'EPSG:4326',bbox:[w,s,e,n].map(x=>x.toFixed(4)).join(','),width:String(width),height:String(height)}))url.searchParams.set(key,v);
+ return url.href;
+}

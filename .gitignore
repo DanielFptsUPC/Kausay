@@ -20,7 +20,9 @@ data/rivers-cache.json.tmp
 data/rivers-requests.jsonl
 data/*.jsonl.1
 dist/
+.kausay/
 .playwright-mcp/
 
 # Historial ilegible apartado por el recolector
 data/*.ilegible-*
+.wrangler/

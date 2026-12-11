@@ -1,5 +1,5 @@
 import { icon } from './icons.js';
-import { districtOutlook, dayLevel, mapImageUrl, nearestStations, districtMessage, riverLine, hourRange, dayName, normalizedName, LEVELS, isOutdated, levelLabel, dayOpen, riverLevel } from './official-domain.mjs';
+import { districtOutlook, dayLevel, mapImageUrl, nearestStations, districtMessage, riverLine, hourRange, dayName, normalizedName, LEVELS, isOutdated, levelLabel, dayOpen, riverLevel, districtHistory, floodMapUrl } from './official-domain.mjs';
 import { prepare, districtAt } from './geo.mjs';
 import { createDistrictMap } from './district-map.js';
 
@@ -10,7 +10,7 @@ const upper = v => v.charAt(0).toUpperCase() + v.slice(1);
 const unique = list => [...new Set(list)];
 const DEFAULT = '200101', KEY = 'kausay.district';
 const PENDING = '<div class="skeleton-card" aria-hidden="true"><div class="skeleton-bar"></div><div class="skeleton-line wide"></div><div class="skeleton-line short"></div></div>';
-let index = [], avisos = { items: [], status: 'never' }, rios = { stations: [] }, district = null, mapPeriod = 'today', districtMap = null, shapes = null;
+let index = [], avisos = { items: [], status: 'never' }, rios = { stations: [] }, district = null, mapPeriod = 'today', districtMap = null, shapes = null, past = null;
 
 async function getJson(url) { const r = await fetch(url); if (!r.ok) throw Error('HTTP ' + r.status); return r.json(); }
 function toast(text) { const t = $('#toast'); t.textContent = text; t.hidden = false; setTimeout(() => { t.hidden = true; }, 4000); }
@@ -79,10 +79,15 @@ function render() {
   const near = nearestStations(rios.stations, district);
   // Sin una consulta completa o reciente no se afirma «Sin aviso».
   const ready = Boolean(avisos.lastSuccessAt), old = isOutdated(avisos);
-  $('#outlook').innerHTML = ready ? outlookCard(today, 'Hoy', old) + outlookCard(tomorrow, 'Mañana', old) : PENDING;
+  $('#outlook').innerHTML = ready ? outlookCard(today, 'Hoy', old) + outlookCard(tomorrow, 'Mañana', old) :
+    avisos.status === 'never' ? PENDING : '<p class="error">Sin datos recientes.</p>';
   $('#share-whatsapp').href = 'https://wa.me/?text=' + encodeURIComponent(ready && !old ? districtMessage({ district, today, tomorrow, stations: near.slice(0, 2), url: shareUrl() }) : shareUrl());
   $('#rivers-near').innerHTML = near.length ? near.map(riverItem).join('') : '<li class="river stale">Sin datos de ríos</li>';
   $('#rivers-all').innerHTML = (rios.stations || []).map(riverItem).join('');
+  const lines = districtHistory(past, district.id);
+  $('#background-section').hidden = !lines.length;
+  $('#background').innerHTML = lines.map(l => '<li' + (l.alert ? ' class="alert"' : '') + '>' + esc(l.text) + '</li>').join('');
+  showFlood();
   const time = Date.now();
   const cards = avisos.items.map(item => ({ item, days: (item.days || []).filter(day => dayOpen(day, time)).map(day => ({ day, ...dayLevel(item, day, district) })).filter(x => x.level >= 2) })).filter(x => x.days.length);
   $('#official-list').setAttribute('aria-busy', 'false');
@@ -91,12 +96,38 @@ function render() {
 }
 
 async function update() {
-  const [a, r] = await Promise.allSettled([getJson('data/v1/avisos.json'), getJson('data/v1/rios.json')]);
-  if (a.status === 'fulfilled' && Array.isArray(a.value.items)) avisos = a.value;
-  else avisos = { ...avisos, status: 'error', stale: true, items: avisos.items.map(i => ({ ...i, stale: true })) };
-  if (r.status === 'fulfilled' && Array.isArray(r.value.stations)) rios = r.value;
-  else rios = { ...rios, stations: (rios.stations || []).map(s => ({ ...s, stale: true })) };
+  try {
+    const edition = await getJson('data/v1/edicion.json');
+    if (!Array.isArray(edition.avisos?.items) || !Array.isArray(edition.rios?.stations)) throw Error('Edición inválida');
+    avisos = edition.avisos;
+    rios = isOutdated(edition.rios) ? markRiversStale(edition.rios) : edition.rios;
+  } catch {
+    avisos = { ...avisos, status: 'error', stale: true, items: avisos.items.map(i => ({ ...i, stale: true })) };
+    rios = markRiversStale(rios);
+  }
   render();
+}
+
+// La imagen de Geo Perú se pide solo con el panel abierto y se cambia con el distrito.
+function showFlood() {
+  const img = $('#flood-map'), url = floodMapUrl(district?.box);
+  if (!$('#flood-panel').open || !url || img.getAttribute('src') === url) return;
+  $('#flood-error').hidden = true;
+  $('#flood-outline').innerHTML = '';
+  img.alt = 'Riesgo de inundación con El Niño en ' + district.name;
+  img.src = url;
+  $('#flood-wrap').hidden = false;
+  // Contorno del distrito sobre la imagen, con el mismo recuadro que se pidió a Geo Perú.
+  const [w, s, e, n] = new URL(url).searchParams.get('bbox').split(',').map(Number), id = district.id;
+  const xy = ([x, y]) => ((x - w) / (e - w) * 100).toFixed(2) + ' ' + ((n - y) / (n - s) * 100).toFixed(2);
+  limits().then(list => {
+    const shape = list.find(item => item.id === id);
+    if (shape && img.getAttribute('src') === url) $('#flood-outline').innerHTML = '<path d="' + shape.polygons.map(p => p.map(r => 'M' + r.map(xy).join('L') + 'Z').join('')).join('') + '"/>';
+  }, () => {});
+}
+
+function markRiversStale(snapshot) {
+  return { ...snapshot, stations: snapshot.stations.map(station => ({ ...station, stale: true })) };
 }
 
 function bindDetails() {
@@ -138,6 +169,10 @@ export async function initOfficialForecasts() {
     renderMap();
   }));
   bindDetails();
+  $('#flood-map').addEventListener('error', () => { $('#flood-wrap').hidden = true; $('#flood-error').hidden = false; });
+  $('#flood-panel').addEventListener('toggle', showFlood);
+  // Sin antecedentes la página funciona igual: solo no muestra esa sección.
+  getJson('data/v1/antecedentes.json').then(data => { past = data; render(); }, () => {});
   await update();
   setInterval(update, 60000);
 }

@@ -130,5 +130,29 @@
     "description": "Cobertura periodística de eventos y reportes. Revisar la fuente original antes de marcar una cifra como revisada.",
     "access": "Artículos",
     "integration": "Consulta manual; automatización sin validar"
+  },
+  {
+    "id": "pnda",
+    "name": "Plataforma Nacional de Datos Abiertos",
+    "role": "Antecedentes por distrito",
+    "kind": "Oficial",
+    "priority": "Apoyo",
+    "coverage": "Nacional",
+    "url": "https://www.datosabiertos.gob.pe/dataset/emergencias-y-da%C3%B1os-nivel-nacional-por-departamento",
+    "description": "Daños por lluvias (INDECI/SINPAD), estados de emergencia por recursos hídricos (SUNASS) y casos de dengue (Gobierno Regional de Piura). Licencia ODC-BY.",
+    "access": "CSV",
+    "integration": "npm run datasets, por temporada"
+  },
+  {
+    "id": "geoperu",
+    "name": "Geo Perú · CENEPRED",
+    "role": "Zonas inundables",
+    "kind": "Oficial",
+    "priority": "Apoyo",
+    "coverage": "Nacional",
+    "url": "https://visor.geoperu.gob.pe/",
+    "description": "Riesgo de inundación por lluvias asociadas a El Niño, elaborado por CENEPRED y publicado en Geo Perú como servicio de mapas.",
+    "access": "Imagen WMS",
+    "integration": "Mapa por distrito al abrir el panel"
   }
 ]

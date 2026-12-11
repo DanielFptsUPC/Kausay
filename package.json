@@ -10,11 +10,14 @@
   "scripts": {
     "start": "node server.mjs",
     "public": "node server.mjs --public",
+    "collect": "node scripts/collect-edition.mjs",
+    "release": "node scripts/release-edition.mjs",
     "test": "node --test test/*.test.mjs",
     "build:static": "node scripts/build-static.mjs",
     "load:test": "node scripts/load-test.mjs",
     "districts:fetch": "node scripts/fetch-districts.mjs",
     "hito1:collect": "node scripts/collect-hito1.mjs",
-    "official:report": "node scripts/official-report.mjs"
+    "official:report": "node scripts/official-report.mjs",
+    "datasets": "node scripts/import-datasets.mjs"
   }
 }

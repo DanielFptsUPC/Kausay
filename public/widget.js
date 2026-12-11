@@ -9,7 +9,7 @@ const banner = (o, label, old) => `<article class="official-card outlook-card le
 
 async function render() {
   try {
-    const [index, avisos] = await Promise.all([getJson('data/v1/distritos.json'), getJson('data/v1/avisos.json')]);
+    const [index, { avisos }] = await Promise.all([getJson('data/v1/distritos.json'), getJson('data/v1/edicion.json')]);
     const district = index.find(d => d.id === id) || index[0];
     if (!avisos.lastSuccessAt) throw Error('Sin consulta completa a SENAMHI');
     const old = isOutdated(avisos);
