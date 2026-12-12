@@ -19,9 +19,9 @@ interface Banner { label: string; level: CardLevel; badge: string }
         @for (banner of banners(); track banner.label) {
           <kausay-level-card [level]="banner.level" [title]="banner.label" [badge]="banner.badge" />
         }
-        @if (failed()) { <p class="error">Sin conexión con Kausay.</p> }
+        @if (failed()) { <p class="error">Sin conexión con Kawsay.</p> }
       </div>
-      <a matButton [href]="link()" target="_blank" rel="noopener">kausay · datos de SENAMHI<mat-icon iconPositionEnd>open_in_new</mat-icon></a>
+      <a matButton [href]="link()" target="_blank" rel="noopener">kawsay · datos de SENAMHI<mat-icon iconPositionEnd>open_in_new</mat-icon></a>
     </main>
   `,
   styles: `
@@ -32,7 +32,7 @@ interface Banner { label: string; level: CardLevel; badge: string }
 })
 export class WidgetRoot {
   private readonly id = new URLSearchParams(location.search).get('d') || '200101';
-  protected readonly title = signal('Kausay');
+  protected readonly title = signal('Kawsay');
   protected readonly link = signal('./');
   protected readonly banners = signal<Banner[]>([]);
   protected readonly failed = signal(false);

@@ -58,7 +58,7 @@ function rainScope(claim, { avisos, districts, now, today }) {
   const where = resolvePlace(claim.lugar, districts);
   if (!where) return { stop: result('no_verificable', 'No reconozco el lugar entre los distritos de Piura y Tumbes.') };
   const date = claim.fecha || today;
-  if (date < today) return { stop: result('no_verificable', 'Kausay solo tiene los avisos vigentes, no los pasados.') };
+  if (date < today) return { stop: result('no_verificable', 'Kawsay solo tiene los avisos vigentes, no los pasados.') };
   if (!fresh(avisos, now)) return { stop: result('no_verificable', 'No hay una consulta reciente a SENAMHI.') };
   return { where, date, day: dayName(date), looks: where.districts.map(d => ({ d, o: districtOutlook(avisos.items, d, { date, now }) })) };
 }
@@ -117,7 +117,7 @@ function flow(claim, ctx) {
   if (scope.stop) return scope.stop;
   const usable = scope.stations.filter(s => s.value != null && !s.stale && (!claim.unidad || s.unit === claim.unidad));
   if (!usable.length) return result('no_verificable', 'Sin medición reciente de SENAMHI en ese río.');
-  if (claim.fecha && usable.every(s => limaDay(s.time) !== claim.fecha)) return result('no_verificable', 'Kausay solo tiene la última medición de SENAMHI.');
+  if (claim.fecha && usable.every(s => limaDay(s.time) !== claim.fecha)) return result('no_verificable', 'Kawsay solo tiene la última medición de SENAMHI.');
   const line = s => riverLine(s, ctx.now) + (s.time ? ' (' + stamp.format(new Date(s.time)) + ')' : '');
   // Caudal: ±5 %. Nivel: ±0,10 m. Solo se contradice una cifra fuera del rango de todas las estaciones del río.
   const margin = s => s.unit === 'm' ? 0.1 : Math.max(1, s.value * 0.05);
@@ -144,7 +144,7 @@ function riverAlert(claim, ctx) {
   return result('contradice', known.filter(s => level(s) === top).map(line).join('; ') + '.');
 }
 
-const JUDGES = { aviso_lluvia: rainLevel, lluvia: rainAmount, caudal: flow, alerta_rio: riverAlert, otro: () => result('no_verificable', 'Kausay solo contrasta avisos de lluvia y ríos de SENAMHI.') };
+const JUDGES = { aviso_lluvia: rainLevel, lluvia: rainAmount, caudal: flow, alerta_rio: riverAlert, otro: () => result('no_verificable', 'Kawsay solo contrasta avisos de lluvia y ríos de SENAMHI.') };
 const upper = v => v.charAt(0).toUpperCase() + v.slice(1);
 
 // «Coincide» solo si coinciden todas las afirmaciones; si no, gana el veredicto más grave.
@@ -156,7 +156,7 @@ export function judgeClaims(claims, { edition, districts = [], now = Date.now() 
 }
 
 export function shareText({ label, claims = [], reason }, siteUrl = '') {
-  return ['Kausay revisó este mensaje: ' + label + '.', ...(reason ? [reason] : []),
+  return ['Kawsay revisó este mensaje: ' + label + '.', ...(reason ? [reason] : []),
     ...claims.map(c => '• ' + (c.texto ? '«' + c.texto + '»: ' : '') + VERDICTS[c.verdict] + '. ' + c.detail),
     'Fuente: SENAMHI' + (siteUrl ? ' · ' + siteUrl : '')].join('\n');
 }

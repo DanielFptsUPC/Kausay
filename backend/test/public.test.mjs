@@ -23,7 +23,7 @@ test('modo público: solo lectura, cualquier dominio, caché y compresión', asy
     const home = await raw(port, '/', { Host: 'kausay.example', 'Accept-Encoding': 'gzip' });
     assert.equal(home.status, 200);
     assert.equal(home.headers['content-encoding'], 'gzip');
-    assert.match(gunzipSync(home.body).toString(), /El servicio backend de Kausay está disponible\./, 'la raíz es solo una HTML simple');
+    assert.match(gunzipSync(home.body).toString(), /El servicio backend de Kawsay está disponible\./, 'la raíz es solo una HTML simple');
     assert.match(home.headers['content-security-policy'], /frame-ancestors 'none'/);
     for (const page of ['/index.html', '/widget.html', '/sw.js', '/main.js']) assert.equal((await fetch(origin + page)).status, 404, page + ': el backend ya no sirve la página');
     const avisos = await fetch(origin + '/data/v1/avisos.json');

@@ -1,13 +1,5 @@
 :host { display: block; }
 
-.hero {
-  margin: 16px 0 20px; padding: 22px 18px 16px; border-radius: 24px; color: #fff;
-  background: radial-gradient(circle at 105% -10%, rgba(217, 237, 186, .32), transparent 55%), linear-gradient(135deg, #17332f, #245a49);
-  .page-title { margin-bottom: 14px; padding-top: 0; color: #fff; }
-  .error { margin: 0; }
-}
-@media (min-width: 640px) { .hero { padding: 32px 32px 22px; } }
-
 .district-picker { display: flex; align-items: center; gap: 8px; }
 .district-field {
   flex: 1; min-width: 0; font-size: 1.1rem; font-weight: 600; border-radius: 12px; background: var(--mat-sys-surface);
