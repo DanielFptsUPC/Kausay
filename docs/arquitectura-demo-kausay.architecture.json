@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Kausay · Arquitectura de la demo",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/DanielFptsUPC/Kausay",
+      "revision": "604671196764a30c734c6f3b0741643f3e9dc96c"
+    },
+    "viewBox": [1256, 605]
+  },
+  "components": [
+    { "id": "fuentes", "type": "external", "label": "SENAMHI y CercaPerú", "sublabel": "Avisos, ríos, pronóstico y acopios", "pos": [34, 232], "size": [224, 76], "sources": [{ "path": "backend/server.mjs", "line": 130, "end_line": 139, "label": "Actualización de fuentes" }] },
+    { "id": "backend", "type": "backend", "label": "Backend Node.js", "sublabel": "Conectores, reglas y API · :4321", "pos": [344, 232], "size": [224, 76], "sources": [{ "path": "backend/server.mjs", "line": 67, "end_line": 94, "label": "Chat y verificador" }, { "path": "shared/official-domain.mjs", "line": 56, "end_line": 69, "label": "Nivel distrital" }] },
+    { "id": "web", "type": "frontend", "label": "Portal Angular 21", "sublabel": "Avisos, mapa y asistente de voz", "pos": [688, 232], "size": [224, 76], "sources": [{ "path": "frontend/proxy.conf.json", "line": 1, "end_line": 4, "label": "Proxy local" }, { "path": "frontend/src/app/core/chat.service.ts", "line": 57, "end_line": 88, "label": "Chat de texto y audio" }] },
+    { "id": "cache", "type": "database", "label": "Caché del navegador", "sublabel": "Última edición descargada", "pos": [998, 232], "size": [224, 76], "sources": [{ "path": "frontend/public/sw.js", "line": 40, "end_line": 64, "label": "Respaldo sin conexión" }] },
+    { "id": "gemini", "type": "external", "label": "Gemini API", "sublabel": "Extracción, redacción, voz y búsqueda", "pos": [344, 42], "size": [224, 76], "sources": [{ "path": "backend/chat.mjs", "line": 134, "end_line": 158, "label": "Integración del modelo" }, { "path": "docs/25-Chat-conversacion-internet-voz.md", "line": 3, "end_line": 18, "label": "Funciones y respaldo" }] },
+    { "id": "datos", "type": "database", "label": "Archivos JSON", "sublabel": "Cachés y catálogo territorial", "pos": [344, 421], "size": [224, 76], "sources": [{ "path": "backend/server.mjs", "line": 27, "end_line": 36, "label": "Datos leídos por el servidor" }] },
+    { "id": "postgres", "type": "database", "label": "PostgreSQL 16", "sublabel": "Copia local · Docker Compose", "pos": [34, 421], "size": [224, 76], "sources": [{ "path": "docs/23-Base-de-datos.md", "line": 28, "end_line": 34, "label": "Sincronización opcional" }] },
+    { "id": "edicion", "type": "backend", "label": "Edición aprobada", "sublabel": "Recolector y revisión humana", "pos": [688, 421], "size": [224, 76], "sources": [{ "path": "backend/scripts/collect-edition.mjs", "line": 23, "end_line": 37, "label": "Edición candidata" }, { "path": "backend/scripts/release-edition.mjs", "line": 66, "end_line": 89, "label": "Paquete aprobado" }] },
+    { "id": "hosting", "type": "cloud", "label": "Alojamiento estático", "sublabel": "Firebase Hosting o Cloudflare", "pos": [998, 421], "size": [224, 76], "sources": [{ "path": "backend/scripts/release-edition.mjs", "line": 24, "end_line": 39, "label": "Configuración de Firebase" }, { "path": "backend/scripts/release-edition.mjs", "line": 83, "end_line": 87, "label": "Configuración de Cloudflare" }] },
+    { "id": "cloudrun", "type": "cloud", "label": "Cloud Run", "sublabel": "Chat y verificador en contenedor", "pos": [998, 42], "size": [224, 76], "sources": [{ "path": "Dockerfile", "line": 1, "end_line": 8, "label": "Imagen del servicio" }, { "path": "backend/verifier-server.mjs", "line": 97, "end_line": 114, "label": "Edición y rutas en nube" }] }
+  ],
+  "connections": [
+    { "id": "recoleccion", "from": "fuentes", "to": "backend", "label": "Consulta", "variant": "emphasis" },
+    { "id": "consulta-local", "from": "web", "to": "backend", "label": "Proxy HTTP", "variant": "emphasis" },
+    { "id": "respaldo", "from": "web", "to": "cache", "label": "Guarda", "variant": "dashed" },
+    { "id": "ia-local", "from": "backend", "to": "gemini", "label": "Con clave" },
+    { "id": "archivos-operativos", "from": "backend", "to": "datos", "label": "Lee y escribe", "labelAt": [456, 355] },
+    { "id": "replica", "from": "datos", "to": "postgres", "label": "Copia SQL", "variant": "dashed" },
+    { "id": "candidato", "from": "datos", "to": "edicion", "label": "JSON y CSV" },
+    { "id": "publicacion", "from": "edicion", "to": "hosting", "label": "Publica" },
+    { "id": "firebase-api", "from": "hosting", "to": "cloudrun", "label": "Firebase → API", "variant": "dashed", "fromSide": "right", "toSide": "right", "labelAt": [1194, 356] },
+    { "id": "ia-nube", "from": "cloudrun", "to": "gemini", "label": "Invoca el modelo" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Consulta local", "items": ["Angular :4200 consulta /data/v1 y /api en Node.js.", "Sin conexión: avisos y chat de texto con datos guardados."] },
+    { "dot": "violet", "title": "Asistente y verificador", "items": ["Gemini interpreta y redacta; las reglas fijan el nivel y el veredicto.", "El chat local puede refrescar SENAMHI; Cloud Run lee la edición publicada."] },
+    { "dot": "emerald", "title": "Publicación configurada", "items": ["Se aprueba la edición antes de publicar.", "Firebase redirige /api/chat y /api/verificar; Cloudflare sirve archivos estáticos."] }
+  ]
+}
