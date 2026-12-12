@@ -75,7 +75,8 @@ async function refreshLive() {
   await Promise.race([Promise.allSettled([official.refresh(), rivers.refresh(), nowcast.refresh()]), new Promise(done => setTimeout(done, 15000))]);
   live = null;
 }
-const chat = createChatHandler({ loadEdition: async () => ({ edition: JSON.parse(liveData().raw['edicion.json']), districts }), refresh: refreshLive, siteUrl: process.env.KAUSAY_URL || '' });
+const background = JSON.parse(districtFiles['antecedentes.json']);
+const chat = createChatHandler({ loadEdition: async () => ({ edition: JSON.parse(liveData().raw['edicion.json']), districts, background }), refresh: refreshLive, siteUrl: process.env.KAUSAY_URL || '' });
 
 async function localApi(req, res, url) {
   if (url.pathname === '/api/verificar') return verify(req, res);

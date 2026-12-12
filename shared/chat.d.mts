@@ -5,8 +5,8 @@ export interface ChatEdition {
   rios?: { stations: Station[]; lastSuccessAt?: string | null };
   ahora?: unknown;
 }
-export type ChatTopic = 'lluvia' | 'rios' | 'emergencia' | 'consejo' | 'verificar' | 'saludo' | 'otro';
-export interface ChatAnswer { text: string; district: { id: string; name: string } | null; topic: ChatTopic }
+export type ChatTopic = 'lluvia' | 'rios' | 'emergencia' | 'consejo' | 'reporte' | 'verificar' | 'saludo' | 'otro';
+export interface ChatAnswer { text: string; headline?: string; district: { id: string; name: string } | null; topic: ChatTopic }
 export interface ChatTurn { role: 'user' | 'bot'; text: string }
 
 export const EMERGENCY_CONTACTS: { number: string; name: string }[];
@@ -21,5 +21,5 @@ export function isGreeting(text: string): boolean;
 export function smallTalk(text: string, history?: ChatTurn[]): string | null;
 export function isFollowUp(text: string, history?: ChatTurn[]): boolean;
 export function intentOf(text: string): ChatTopic;
-export function answerFromEdition(input: { text?: string; districts: District[]; edition: ChatEdition; districtId?: string | null; now?: number; history?: ChatTurn[] }): ChatAnswer;
+export function answerFromEdition(input: { text?: string; districts: District[]; edition: ChatEdition; districtId?: string | null; now?: number; history?: ChatTurn[]; background?: unknown }): ChatAnswer;
 export type { Nowcast };

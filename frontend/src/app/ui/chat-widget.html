@@ -16,7 +16,7 @@
               <span class="typing" role="status" aria-label="Consultando"><i></i><i></i><i></i></span>
             } @else {
               @if (message.audio) { <mat-icon aria-hidden="true">mic</mat-icon> }
-              <span class="text">{{ message.text }}</span>
+              <span class="text">@if (message.headline) {<strong class="headline">{{ message.headline }}</strong>}{{ message.text }}</span>
               @if (message.role === 'bot' && message.id) {
                 <button matIconButton type="button" class="listen" [attr.aria-label]="chat.speaking() === message.id ? 'Detener' : 'Escuchar'" [attr.aria-pressed]="chat.speaking() === message.id" (click)="chat.speak(message.id)">
                   <mat-icon>{{ chat.speaking() === message.id ? 'stop_circle' : 'volume_up' }}</mat-icon>

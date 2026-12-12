@@ -226,4 +226,15 @@ describe('ChatService', () => {
       chat.stopSpeaking();
       expect(chat.speaking()).toBeNull();
     });
-  });});
+  });
+  it('un reporte trae titular y fuentes de internet, y sin conexión avisa si faltan los datos', async () => {
+    online(true);
+    stubFetch(() => new Response(JSON.stringify({ respuesta: 'Piura suma 710 personas.', titular: 'Piura, lo más golpeado', origen: 'guardado', fuentes: [{ titulo: 'rpp.pe', url: 'https://rpp.pe/x' }], modelo: 'm' })));
+    const chat = await start();
+    await chat.ask('zona más afectada');
+    expect(last(chat)).toMatchObject({ text: 'Piura suma 710 personas.', headline: 'Piura, lo más golpeado', sources: [{ titulo: 'rpp.pe', url: 'https://rpp.pe/x' }] });
+    online(false);
+    await chat.ask('cuál es la ciudad más afectada hasta la fecha');
+    expect(last(chat).text).toContain('Todavía no tengo el balance');
+  });
+});

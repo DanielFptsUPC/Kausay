@@ -78,7 +78,7 @@ test('un saludo solo responde la frase exacta y ofrece los botones', () => {
     assert.equal(answer.text, 'Hola, ¿cómo estás? ¿Qué necesitas saber el día de hoy?', text);
     assert.equal(offersOptions(answer.text), true);
   }
-  assert.deepEqual(OPTIONS, ['Revisar un mensaje', 'Pronóstico de hoy', 'Estado de los ríos', 'Teléfonos de emergencia']);
+  assert.deepEqual(OPTIONS, ['Revisar un mensaje', 'Pronóstico de hoy', 'Estado de los ríos', 'Zona más afectada', 'Teléfonos de emergencia']);
   // Un segundo «hola» seguido no repite la misma frase.
   const first = ask('hola');
   const second = ask('hola', talk([], 'hola', first));
@@ -408,4 +408,62 @@ test('la charla (saludo, gracias, quién eres) se contesta al instante y siempre
     }
     assert.equal(calls, 0, 'no gasta una consulta al modelo');
   } finally { server.close(); }
+});
+// Balance de daños por lluvias: antecedentes mínimos con la forma de antecedentes.json.
+const BACKGROUND = {
+  emergenciasCorte: '2026-06',
+  emergencias: {
+    200101: { 2025: { eventos: 9, fallecidos: 0, damnificados: 0, afectados: 9000, carreteraKm: 0, puentes: 0 }, 2026: { eventos: 3, fallecidos: 1, damnificados: 10, afectados: 500, carreteraKm: 12.5, puentes: 0 } },
+    200104: { 2026: { eventos: 2, fallecidos: 0, damnificados: 0, afectados: 200, carreteraKm: 0.4, puentes: 0 } },
+    240101: { 2026: { eventos: 2, fallecidos: 0, damnificados: 0, afectados: 300, carreteraKm: 30, puentes: 1 } }
+  },
+  decretos: {},
+  dengue: { corte: '2026-07-02', casos: { 200101: { 2026: 100 }, 200114: { 2026: 300 } } }
+};
+
+test('el reporte de afectación nombra lo más golpeado con datos del año y la fecha de corte', () => {
+  for (const text of ['¿cuál es la ciudad más afectada por las lluvias hasta la fecha?', 'reporte de las lluvias', 'cuántos casos de dengue hay', 'pistas malogradas e inundadas', 'Zona más afectada']) assert.equal(intentOf(text), 'reporte', text);
+  for (const text of ['qué es el dengue', 'pronóstico de piura hoy', 'cómo está el río Chira']) assert.notEqual(intentOf(text), 'reporte', text);
+  const answer = answerFromEdition({ text: '¿Cuál es el distrito más afectado hasta la fecha?', districts: DISTRICTS, edition: EDITION, now: NOW, background: BACKGROUND });
+  assert.equal(answer.topic, 'reporte');
+  assert.equal(answer.headline, 'Piura, lo más golpeado por las lluvias de 2026');
+  assert.match(answer.text, /^Piura suma 710 personas afectadas y damnificadas por lluvias hasta junio de 2026, en 5 emergencias; Tumbes registra 300\. Entre ambas se reportan 1 fallecido\./);
+  assert.match(answer.text, /Piura \(Piura\) es el más golpeado, con 510 personas; le siguen Tumbes \(Tumbes\), con 300 y Castilla \(Piura\), con 200\./);
+  assert.match(answer.text, /Tumbes \(Tumbes\) reporta 30 km y Piura \(Piura\) 12\.5 km de carretera dañada o destruida/);
+  assert.match(answer.text, /400 casos de dengue en 2026 hasta el 2 de julio\. Tambo Grande \(Piura\) encabeza con 300, seguido de Piura \(Piura\) con 100/);
+  assert.match(answer.text, /Hoy: SENAMHI mantiene aviso de lluvia extrema en 1 distrito y fuerte en 2 distritos; hay 2 estaciones de ríos en alerta/);
+  assert.match(answer.text, /Fuentes: INDECI \(SINPAD\), GORE Piura y SENAMHI\.$/);
+  // Pregunta por un lugar concreto: se agrega su puesto; sin datos de ese año lo dice.
+  assert.match(answerFromEdition({ text: 'reporte hasta la fecha de Castilla', districts: DISTRICTS, edition: EDITION, now: NOW, background: BACKGROUND }).text, /Castilla \(Piura\) ocupa el puesto 3 de 3 con 200 personas\./);
+  assert.match(answerFromEdition({ text: 'reporte hasta la fecha de Tambo Grande', districts: DISTRICTS, edition: EDITION, now: NOW, background: BACKGROUND }).text, /En Tambo Grande \(Piura\) no hay daños por lluvias registrados hasta junio de 2026\./);
+  assert.match(answerFromEdition({ text: 'zona más afectada', districts: DISTRICTS, edition: EDITION, now: NOW }).text, /Todavía no tengo el balance/);
+});
+
+test('el reporte se completa con internet y entrega titular, fuentes y modelo', async () => {
+  let searched = null, asked = 0;
+  const found = { text: 'Según internet: **RPP** y el COEN informan que el río Piura se desbordó en febrero y que varias pistas quedaron inundadas.', fuentes: [{ titulo: 'rpp.pe', url: 'https://rpp.pe/x' }], modelo: 'buscador' };
+  const options = { loadEdition: async () => ({ edition: EDITION, districts: DISTRICTS, background: BACKGROUND }), ask: async () => { asked++; return {}; } };
+  const { server, post } = await serve({ ...options, search: async input => { searched = input; return found; } });
+  const alone = await serve({ ...options, hasModel: () => false });
+  const nothing = await serve({ ...options, search: async () => ({ text: 'Sin información adicional', fuentes: found.fuentes, modelo: 'b' }) });
+  const down = await serve({ ...options, search: async () => { throw Error('HTTP 503'); } });
+  try {
+    const body = await (await post({ texto: '¿Cuál es la ciudad más afectada por las lluvias hasta la fecha?' })).json();
+    assert.equal(body.titular, 'Piura, lo más golpeado por las lluvias de 2026');
+    assert.match(body.respuesta, /^Piura suma 710 personas[\s\S]*Fuentes: INDECI \(SINPAD\), GORE Piura y SENAMHI\.\n\nSegún internet: RPP y el COEN informan que el río Piura se desbordó/);
+    assert.deepEqual(body.fuentes, found.fuentes);
+    assert.equal(body.modelo, 'buscador');
+    assert.match(searched.system, /desborde de ríos[\s\S]*pistas/);
+    assert.match(searched.prompt, /REPORTE DEL PORTAL:\nPiura suma 710/);
+    assert.equal(asked, 0, 'el reporte no pasa por el chat del modelo');
+    // El botón recibe el mismo reporte.
+    assert.match((await (await post({ texto: 'Zona más afectada' })).json()).respuesta, /Según internet:/);
+    // Sin modelo, o si internet no aporta nada, queda solo el reporte del portal.
+    for (const other of [alone, nothing, down]) {
+      const solo = await (await other.post({ texto: 'zona más afectada' })).json();
+      assert.match(solo.respuesta, /Fuentes: INDECI \(SINPAD\), GORE Piura y SENAMHI\.$/);
+      assert.equal(solo.fuentes, undefined);
+      assert.equal(solo.modelo, null);
+    }
+  } finally { server.close(); alone.server.close(); nothing.server.close(); down.server.close(); }
 });

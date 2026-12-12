@@ -41,6 +41,13 @@ Prefiere fuentes oficiales (SENAMHI, INDECI, ENFEN, ANA, Ministerio de Salud, go
 Los DATOS DEL PORTAL son los avisos oficiales de ahora: si algo de internet los contradice, prevalecen los del portal.
 No inventes cifras, lugares ni horarios. No des órdenes de evacuación. Si preguntan por algo que no tenga que ver con el Fenómeno El Niño y sus efectos (lluvias, ríos, inundaciones, huaicos, salud o preparación ante emergencias en el Perú), responde exactamente: «${OFF_TOPIC}» y no busques nada.`;
 
+// Para completar el reporte de afectación: lo que medios y fuentes oficiales cuentan de lo que los datos del portal no traen.
+export const REPORT_SEARCH_SYSTEM = `Eres el asistente de Kausay, una página para vecinos de Piura y Tumbes que consultan en el celular las lluvias y los ríos.
+Busca en internet lo que han publicado medios reconocidos y fuentes oficiales (INDECI, COEN, SENAMHI, ANA, Ministerio de Salud, gobiernos regionales) sobre los efectos de las lluvias en Piura y Tumbes en lo que va del año: desborde de ríos, inundaciones, huaicos, pistas o carreteras dañadas o inundadas, dengue.
+Escribe un solo párrafo con estilo de noticia, en español sencillo, máximo 80 palabras, sin formato, sin listas con símbolos y sin enlaces.
+Empieza con «Según internet:» y nombra las instituciones o medios. No repitas las cifras del REPORTE DEL PORTAL: agrega lo que ese reporte no dice.
+Si las fuentes no coinciden o no son confiables, dilo. No inventes cifras, lugares ni fechas. No des órdenes de evacuación. Si no encuentras nada confiable, responde solo «Sin información adicional».`;
+
 async function readJson(req) {
   const chunks = [];
   let size = 0;
@@ -151,12 +158,19 @@ export function createChatHandler({ loadEdition, refresh = async () => {}, ask =
     }
     try {
       await refresh().catch(error => log('Consulta en vivo: ' + error.message));
-      const { edition, districts } = await loadEdition(), time = now();
+      const { edition, districts, background = null } = await loadEdition(), time = now();
       const text = scrub(input.text);
       const meta = originOf(edition, time);
       const fixed = (question, extra = {}) => {
-        const answer = answerFromEdition({ text: question, districts, edition, districtId: input.districtId, now: time, history: input.history });
-        return { respuesta: answer.text, distrito: answer.district, ...extra };
+        const answer = answerFromEdition({ text: question, districts, edition, districtId: input.districtId, now: time, history: input.history, background });
+        return { respuesta: answer.text, distrito: answer.district, ...(answer.headline && { titular: answer.headline }), ...extra };
+      };
+      // Balance de daños con los datos del portal; lo que no traen (desbordes recientes, pistas inundadas) se completa con internet.
+      const report = async question => {
+        const out = fixed(question);
+        if (!hasModel()) return out;
+        const more = await searchReport({ question, context: out.respuesta, search, log });
+        return more ? { ...out, respuesta: out.respuesta + '\n\n' + more.respuesta, fuentes: more.fuentes, modelo: more.modelo } : out;
       };
       if (input.audio && !hasModel()) return reply(res, 200, { respuesta: 'Ahora no puedo escuchar audios. Escribe tu pregunta.', ...meta, sinAudio: true });
       let out;
@@ -172,6 +186,7 @@ export function createChatHandler({ loadEdition, refresh = async () => {}, ask =
         if (checked.claims?.length) out = { respuesta: checked.message, veredicto: checked.verdict, modelo: checked.model ?? null };
       }
       // Saludo, gracias o despedida: se contesta al instante, sin consultar al modelo.
+      if (!out && !input.audio && !input.check && background && intentOf(text) === 'reporte') out = await report(text);
       if (!out && !input.audio && !input.check && (smallTalk(text, input.history) || isFollowUp(text, input.history) || isShortcut(text))) out = fixed(text);
       if (!out && hasModel()) {
         const context = chatContext({ edition, districts, districtId: input.districtId, now: time });
@@ -184,6 +199,9 @@ export function createChatHandler({ loadEdition, refresh = async () => {}, ask =
           // Saludo, «sí/no» o un botón dicho por voz: se contesta con el mismo texto fijo que por escrito (saludo exacto y opciones).
           if (input.audio && transcripcion && (smallTalk(transcripcion, input.history) || isFollowUp(transcripcion, input.history) || isShortcut(transcripcion))) {
             out = { ...fixed(transcripcion), transcripcion, modelo: model.modelo };
+          } else if (input.audio && transcripcion && background && intentOf(transcripcion) === 'reporte') {
+            out = { ...await report(transcripcion), transcripcion };
+            out.modelo ??= model.modelo;
           } else if (model.suficiente === false && heard) {
             // El portal no trae la respuesta: se busca en internet y se sintetiza.
             out = await searchInternet({ query: scrub(String(model.consulta || heard)).slice(0, MAX_TEXT), context, previous, search, log });
@@ -200,7 +218,7 @@ export function createChatHandler({ loadEdition, refresh = async () => {}, ask =
       out ??= fixed(text);
       // Conversación por voz: quien habló por audio, o lo pidió, recibe también la respuesta en audio.
       if ((input.audio || input.voice) && hasModel() && out.respuesta) {
-        try { out.audio = await say({ text: spokenText(out.respuesta) }); } catch (error) { log('Voz: ' + error.message); }
+        try { out.audio = await say({ text: spokenText((out.titular ? out.titular + '. ' : '') + out.respuesta) }); } catch (error) { log('Voz: ' + error.message); }
       }
       reply(res, 200, { transcripcion: null, modelo: null, ...out, ...meta });
     } catch (error) {
@@ -208,6 +226,19 @@ export function createChatHandler({ loadEdition, refresh = async () => {}, ask =
       reply(res, 503, { error: 'El asistente no está disponible.' });
     }
   };
+}
+
+// El párrafo de internet que acompaña al reporte. Sin fuentes o sin nada nuevo no se agrega: el reporte del portal ya se sostiene solo.
+async function searchReport({ question, context, search, log }) {
+  try {
+    const found = await search({ system: REPORT_SEARCH_SYSTEM, prompt: 'REPORTE DEL PORTAL:\n' + context + '\n\nPregunta de la persona: ' + question });
+    const answer = webAnswer(found.text);
+    if (!answer || !found.fuentes?.length || /^sin informaci[oó]n adicional/i.test(answer)) return null;
+    return { respuesta: answer, fuentes: found.fuentes, modelo: found.modelo };
+  } catch (error) {
+    log('Asistente (reporte en internet): ' + error.message);
+    return null;
+  }
 }
 
 // Respuesta sintetizada de internet. Si la búsqueda falla o no encuentra fuentes, lo dice en vez de inventar.

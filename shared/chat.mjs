@@ -4,6 +4,7 @@
 // La conversación importa: «¿y mañana?» o «¿y los ríos?» heredan el distrito y el tema anteriores, y una respuesta
 // idéntica a la anterior no se repite. Todo lo que no tenga que ver con el Fenómeno El Niño recibe el aviso de alcance.
 import { districtOutlook, levelLabel, dayName, hourRange, nearestStations, riverLine, districtNowcast, isOutdated, normalizedName } from './official-domain.mjs';
+import { affectedReport } from './report.mjs';
 
 export const EMERGENCY_CONTACTS = [
   { number: '115', name: 'Defensa Civil' },
@@ -17,7 +18,7 @@ const GREETING_AGAIN = 'Aquí sigo. ¿Qué necesitas saber?';
 export const NOT_UNDERSTOOD = 'No te entiendo tu pregunta, recuerda nosotros respondemos a preguntas relacionadas al Fenómeno del Niño. En el Norte del Perú.\n\n¿Qué necesitas saber el día de hoy?';
 const ASK_WHAT = '¿Qué necesitas saber el día de hoy?';
 // Botones que acompañan al saludo y al «no te entendí»; los tres últimos se contestan con los datos, sin modelo.
-export const OPTIONS = ['Revisar un mensaje', 'Pronóstico de hoy', 'Estado de los ríos', 'Teléfonos de emergencia'];
+export const OPTIONS = ['Revisar un mensaje', 'Pronóstico de hoy', 'Estado de los ríos', 'Zona más afectada', 'Teléfonos de emergencia'];
 // Lo que no se entiende y lo que no tiene que ver con el Fenómeno El Niño reciben la misma respuesta, con el menú.
 export const OFF_TOPIC = NOT_UNDERSTOOD;
 const oneLine = text => String(text ?? '').replace(/\s+/g, ' ').trim();
@@ -102,9 +103,13 @@ export function isFollowUp(text, history = []) {
   return Boolean(pendingCloser(history)) && (YES.test(t) || NO.test(t));
 }
 
+// «¿Cuál es el distrito más afectado?», «reporte de las lluvias», «hasta la fecha»: balance de daños de la temporada.
+const REPORT = / (?:(?:MAS|MAYOR|MAYORES|PEOR|PEORES) (?:AFECTAD|AFECTACION|DANO|DANOS|GOLPEAD|CASTIGAD|DAMNIFICAD)|(?:REPORTE|RESUMEN|BALANCE|INFORME|NOTICIA|NOTICIAS|PANORAMA) |HASTA LA FECHA|HASTA AHORA|EN LO QUE VA|(?:CUANTOS|CUANTAS) (?:DAMNIFICAD|AFECTAD|FALLECID|CASOS DE DENGUE|PERSONAS)|(?:PISTAS|CARRETERAS|VIAS|CALLES) (?:MALOGRAD|DANAD|INUNDAD|DESTRUID|AFECTAD)|CASOS DE DENGUE)/;
+
 const topicOf = text => {
   const t = plain(text);
   if (/ (ES CIERTO|ES VERDAD|ES FALSO|ES FALSA|SERA CIERTO|SERA VERDAD|ES REAL|CIRCULA|ME LLEGO|ME MANDARON|REENVI|CADENA|RUMOR|DICEN QUE|VERIFIC)/.test(t)) return 'verificar';
+  if (REPORT.test(t)) return 'reporte';
   if (/ (RIO|RIOS|CAUDAL|CRECIDA|DESBORD|ESTACION|ESTACIONES|HUAICO|INUNDA)/.test(t)) return 'rios';
   if (/ (EMERGENCIA|TELEFONO|NUMERO|NUMEROS|LLAMAR|LLAMO|DEFENSA CIVIL|BOMBERO|BOMBEROS|SAMU|POLICIA)/.test(t)) return 'emergencia';
   if (ADVICE_WORDS.test(t)) return 'consejo';
@@ -183,7 +188,8 @@ function riverLines({ district, edition, now }) {
 
 // Respuesta fija a partir de los datos: sirve de respaldo del modelo y es la única que funciona sin conexión.
 // history = lo último que se habló, como [{ role: 'user' | 'bot', text }], sin el mensaje actual.
-export function answerFromEdition({ text = '', districts, edition, districtId = null, now = Date.now(), history = [] }) {
+// background = antecedentes publicados (daños, dengue) para el reporte de afectación.
+export function answerFromEdition({ text = '', districts, edition, districtId = null, now = Date.now(), history = [], background = null }) {
   const closer = pendingCloser(history);
   // «Sí» a una pregunta pendiente se convierte en lo que se ofreció; «no» cierra la charla.
   if (closer && isFollowUp(text, history)) {
@@ -198,6 +204,14 @@ export function answerFromEdition({ text = '', districts, edition, districtId = 
   const district = named || contextDistrict(history, districts) || districts.find(d => d.id === districtId) || districts.find(d => d.id === DEFAULT_DISTRICT) || districts[0];
   if (!district) return { text: 'No tengo la lista de distritos en este momento.', district: null, topic: 'lluvia' };
   if (text && !named && !explicit) return { text: NOT_UNDERSTOOD, district: null, topic: 'otro' };
+  if (explicit === 'reporte') {
+    // «¿Cuál es el más afectado?» no es sobre un distrito en particular; «¿y Sullana?» sí.
+    const superlative = / (MAS|MAYOR|MAYORES|PEOR|PEORES) /.test(plain(text));
+    const report = affectedReport({ history: background, districts, edition, focus: superlative ? null : named, now });
+    return report
+      ? { text: report.text, headline: report.headline, district: named ? { id: named.id, name: named.name } : null, topic: 'reporte' }
+      : { text: 'Todavía no tengo el balance de daños por lluvias. Conéctate a internet y vuelve a preguntar.', district: null, topic: 'reporte' };
+  }
   const topic = explicit ?? contextTopic(history) ?? 'lluvia', period = periodOf(text);
   const head = upper(district.name) + ' (' + district.province + ', ' + district.department + ')';
   const body = topic === 'emergencia'

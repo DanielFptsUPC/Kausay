@@ -83,9 +83,10 @@ export function editionFromSite(base, { ttl = 60e3, fetchImpl = fetch } = {}) {
       return response.json();
     };
     try {
-      const [edition, districts] = await Promise.all([get('edicion.json'), get('distritos.json')]);
+      // Los antecedentes solo alimentan el reporte de afectación: si no llegan, el resto del asistente funciona igual.
+      const [edition, districts, background] = await Promise.all([get('edicion.json'), get('distritos.json'), get('antecedentes.json').catch(() => saved?.value.background ?? null)]);
       if (!Array.isArray(edition?.avisos?.items) || !Array.isArray(edition?.rios?.stations) || !Array.isArray(districts)) throw Error('Edición inválida.');
-      saved = { at: Date.now(), value: { edition, districts } };
+      saved = { at: Date.now(), value: { edition, districts, background } };
     } catch (error) {
       if (!saved) throw error;
       console.error('No se pudo renovar la edición: ' + error.message);

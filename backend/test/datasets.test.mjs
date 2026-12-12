@@ -1,10 +1,13 @@
-import test from 'node:test';
+﻿import test from 'node:test';
 import assert from 'node:assert/strict';
 import { parseCsv, summarizeEmergencies, summarizeDecrees, summarizeDengue } from '../scripts/import-datasets.mjs';
 
 test('importa antecedentes solo de Piura y Tumbes', () => {
-  const sinpad = parseCsv('AÑO;COD. DISTRITO;PELIGRO;FALLECIDOS;DAMNIFICADOS;AFECTADOS;VIVIENDAS DESTRUIDAS;VIVIENDAS AFECTADAS\r\n2017;200101;LLUVIA INTENSA;1;10;5;2;3\r\n2017;200101;INCENDIO URBANO;0;9;0;0;0\r\n2017;150101;LLUVIA INTENSA;0;9;0;0;0\r\n');
-  assert.deepEqual(summarizeEmergencies(sinpad), { 200101: { 2017: { eventos: 1, fallecidos: 1, damnificados: 10, afectados: 5, viviendasDestruidas: 2, viviendasAfectadas: 3 } } });
+  const sinpad = parseCsv('AÑO;COD. DISTRITO;PELIGRO;FALLECIDOS;DAMNIFICADOS;AFECTADOS;VIVIENDAS DESTRUIDAS;VIVIENDAS AFECTADAS;CARRETERA DESTRUIDA KM ;CARRETERA AFECTADA KM;PUENTE DESTRUIDO;PUENTE AFECTADO\r\n2017;200101;LLUVIA INTENSA;1;10;5;2;3;1,5;2;1;0\r\n2017;200101;INCENDIO URBANO;0;9;0;0;0;0;0;0;0\r\n2017;150101;LLUVIA INTENSA;0;9;0;0;0;0;0;0;0\r\n');
+  assert.deepEqual(summarizeEmergencies(sinpad), { 200101: { 2017: { eventos: 1, fallecidos: 1, damnificados: 10, afectados: 5, viviendasDestruidas: 2, viviendasAfectadas: 3, carreteraKm: 3.5, puentes: 1 } } });
+  // El archivo 2026 nombra la columna del distrito COD_UBIGEO.
+  const s2026 = parseCsv('AÑO;COD_UBIGEO;PELIGRO;FALLECIDOS;DAMNIFICADOS;AFECTADOS;VIVIENDAS DESTRUIDAS;VIVIENDAS AFECTADAS\r\n2026;240101;LLUVIAS INTENSAS;0;0;40;0;2\r\n');
+  assert.equal(summarizeEmergencies(s2026)[240101][2026].afectados, 40);
   const ds = parseCsv('UBIGEO,DS_EMERG,FECHA_INICIO,FECHA_FINAL,DESC_BREVE\n240101,DS 001-2023-PCM,20230110,20230310,"Lluvias, ""intensas"""\n');
   assert.deepEqual(summarizeDecrees(ds)['240101'][0], { decreto: 'DS 001-2023-PCM', inicio: '2023-01-10', fin: '2023-03-10', motivo: 'Lluvias, "intensas"' });
   const dengue = summarizeDengue(parseCsv('FECHA_CORTE,UBIGEO,ANO\n20260702,200114,2026\n20260702,200114,2026\n'));
@@ -37,3 +40,4 @@ test('arma el mapa de inundación de Geo Perú para un distrito', async () => {
   assert.equal(floodMapUrl(undefined), null);
   assert.equal(floodMapUrl([-80, -5, -81, -6]), null);
 });
+

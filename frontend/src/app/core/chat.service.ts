@@ -8,6 +8,8 @@ export interface ChatMessage {
   id: number;
   role: 'user' | 'bot';
   text: string;
+  /** Titular de un reporte tipo noticia; el cuerpo va en text. */
+  headline?: string;
   audio?: boolean;
   pending?: boolean;
   origin?: ChatOrigin;
@@ -21,7 +23,7 @@ export interface ChatMessage {
 }
 interface ChatAudio { tipo: string; datos: string }
 interface ChatReply {
-  respuesta: string; transcripcion?: string | null; origen?: 'en_vivo' | 'guardado'; actualizado?: string | null; modelo?: string | null;
+  respuesta: string; titular?: string; transcripcion?: string | null; origen?: 'en_vivo' | 'guardado'; actualizado?: string | null; modelo?: string | null;
   veredicto?: string; sinAudio?: boolean; fuente?: 'internet'; fuentes?: ChatSource[]; audio?: ChatAudio;
 }
 
@@ -94,15 +96,16 @@ export class ChatService {
     this.stopSpeaking();
     const message = this.messages().find(m => m.id === id);
     if (!message?.text || message.pending) return;
+    const said = (message.headline ? message.headline + '. ' : '') + message.text;
     this.speaking.set(id);
     let url: string | null = message.sound ?? null;
     if (!url && navigator.onLine) {
-      url = await this.synthesize(message.text);
+      url = await this.synthesize(said);
       if (url) this.patch(id, { sound: url });
     }
     if (this.speaking() !== id) return; // la persona la detuvo o pidió otra mientras se preparaba
     if (url && (await this.play(id, url))) return;
-    this.speakWithBrowser(id, message.text);
+    this.speakWithBrowser(id, said);
   }
 
   stopSpeaking(): void {
@@ -144,10 +147,11 @@ export class ChatService {
     const web = reply.fuente === 'internet';
     return {
       text: reply.respuesta,
+      ...(reply.titular && { headline: reply.titular }),
       origin: web ? 'internet' : reply.origen ?? 'guardado',
       updated: reply.actualizado ?? null,
       ai: Boolean(reply.modelo) && !reply.veredicto && !reply.sinAudio,
-      ...(web && reply.fuentes?.length && { sources: reply.fuentes }),
+      ...(reply.fuentes?.length && { sources: reply.fuentes }),
       ...(reply.audio && { sound: soundUrl(reply.audio) })
     };
   }
@@ -159,10 +163,10 @@ export class ChatService {
     const origin: ChatOrigin = navigator.onLine ? 'guardado' : 'sin_conexion';
     if (!districts.length) return { text: 'Todavía no tengo datos guardados. Conéctate a internet y vuelve a preguntar.', origin };
     const answer = answerFromEdition({
-      text, districts, districtId: this.data.districtId(), now: Date.now(), history,
+      text, districts, districtId: this.data.districtId(), now: Date.now(), history, background: this.data.past(),
       edition: { avisos: this.data.avisos(), rios: this.data.rios(), ahora: this.data.ahora() }
     });
-    return { text: answer.text, origin, updated };
+    return { text: answer.text, ...(answer.headline && { headline: answer.headline }), origin, updated };
   }
 
   // null = sin respuesta útil del servidor (sin red, caído, sin asistente): se responde con los datos guardados.

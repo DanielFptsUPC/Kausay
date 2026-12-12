@@ -1,4 +1,4 @@
-// Antecedentes por distrito desde la PNDA: daños por lluvias (INDECI/SINPAD), estados de emergencia (SUNASS) y dengue (GORE Piura).
+﻿// Antecedentes por distrito desde la PNDA: daños por lluvias (INDECI/SINPAD), estados de emergencia (SUNASS) y dengue (GORE Piura).
 // Se ejecuta a mano antes de cada temporada: npm run datasets. Escribe data/antecedentes.json.
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -36,17 +36,38 @@ const decode = buf => { try { return new TextDecoder('utf-8', { fatal: true }).d
 const num = v => { const n = Number(String(v).replace(',', '.')); return Number.isFinite(n) ? n : 0; };
 const ymd = v => /^\d{8}$/.test(v) ? v.slice(0, 4) + '-' + v.slice(4, 6) + '-' + v.slice(6) : null;
 
-// Daños por lluvias, sumados por distrito y año.
+const round1 = n => Math.round(n * 10) / 10;
+const MAX_ROAD_KM = 150;
+
+// Daños por lluvias, sumados por distrito y año. El archivo 2026 llama al distrito COD_UBIGEO, no COD. DISTRITO:
+// sin leer las dos columnas, todo lo ocurrido en 2026 quedaba fuera. carreteraKm suma tramos destruidos y afectados (pistas malogradas).
 export function summarizeEmergencies(rows) {
   const out = {};
   for (const r of rows) {
-    const id = r['COD. DISTRITO']?.padStart(6, '0'), year = r['AÑO'];
+    const id = (r['COD. DISTRITO'] || r.COD_UBIGEO)?.padStart(6, '0'), year = r['AÑO'];
     if (!OURS.test(id || '') || !RAIN.test(r.PELIGRO || '') || !/^\d{4}$/.test(year || '')) continue;
-    const y = ((out[id] ??= {})[year] ??= { eventos: 0, fallecidos: 0, damnificados: 0, afectados: 0, viviendasDestruidas: 0, viviendasAfectadas: 0 });
+    const y = ((out[id] ??= {})[year] ??= { eventos: 0, fallecidos: 0, damnificados: 0, afectados: 0, viviendasDestruidas: 0, viviendasAfectadas: 0, carreteraKm: 0, puentes: 0 });
     y.eventos++; y.fallecidos += num(r.FALLECIDOS); y.damnificados += num(r.DAMNIFICADOS); y.afectados += num(r.AFECTADOS);
     y.viviendasDestruidas += num(r['VIVIENDAS DESTRUIDAS']); y.viviendasAfectadas += num(r['VIVIENDAS AFECTADAS']);
+    // Un solo reporte con más de 150 km de carretera en un distrito es un error de digitación (Corrales 2026: 264,9 km): no se suma.
+    const road = num(r['CARRETERA DESTRUIDA KM']) + num(r['CARRETERA AFECTADA KM']);
+    if (road <= MAX_ROAD_KM) y.carreteraKm = round1(y.carreteraKm + road);
+    y.puentes += num(r['PUENTE DESTRUIDO']) + num(r['PUENTE AFECTADO']);
   }
   return out;
+}
+
+// Último mes con registros en los archivos de emergencias (AAAA-MM): hasta cuándo llega el balance de daños.
+const MONTHS = ['ENERO', 'FEBRERO', 'MARZO', 'ABRIL', 'MAYO', 'JUNIO', 'JULIO', 'AGOSTO', 'SETIEMBRE', 'OCTUBRE', 'NOVIEMBRE', 'DICIEMBRE'];
+export function latestMonth(rows) {
+  let best = null;
+  for (const r of rows) {
+    const year = r['AÑO'], month = MONTHS.indexOf(String(r.MES || '').toUpperCase().replace('SEPTIEMBRE', 'SETIEMBRE')) + 1;
+    if (!/^\d{4}$/.test(year || '') || !month) continue;
+    const key = year + '-' + String(month).padStart(2, '0');
+    if (!best || key > best) best = key;
+  }
+  return best;
 }
 
 // Decretos de emergencia por recursos hídricos; los 5 más recientes de cada distrito.
@@ -92,14 +113,15 @@ async function load(name, dir) {
 async function main() {
   const dir = process.argv[2]; // carpeta opcional con los CSV ya descargados
   const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
-  const emergencias = summarizeEmergencies((await Promise.all(FILES.emergencias.map(f => load(f, dir)))).flatMap(parseCsv));
+  const damageRows = (await Promise.all(FILES.emergencias.map(f => load(f, dir)))).flatMap(parseCsv);
+  const emergencias = summarizeEmergencies(damageRows);
   const decretos = summarizeDecrees(parseCsv(await load(FILES.decretos, dir)));
   const dengue = summarizeDengue(parseCsv(await load(FILES.dengue, dir)));
   await atomicJson(path.join(root, 'data', 'antecedentes.json'), {
     generadoEn: new Date().toISOString(),
     fuentes: Object.values(FILES).flat().map(f => BASE + f),
     licencia: 'ODC-BY · Plataforma Nacional de Datos Abiertos',
-    emergencias, decretos, dengue
+    emergenciasCorte: latestMonth(damageRows), emergencias, decretos, dengue
   });
   console.log('Distritos con daños por lluvia: ' + Object.keys(emergencias).length + ' · con decretos: ' + Object.keys(decretos).length + ' · con dengue: ' + Object.keys(dengue.casos).length + ' (corte ' + dengue.corte + ')');
 }
@@ -107,3 +129,4 @@ async function main() {
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
   try { await main(); } catch (e) { console.error(e.message); process.exitCode = 1; }
 }
+
