@@ -1,0 +1,58 @@
+<section class="hero">
+  <h1 class="page-title" tabindex="-1">¿Por qué Kawsay?</h1>
+  <p class="purpose">En quechua, <em lang="qu">kawsay</em> significa vida. Somos un equipo de cuatro personas y creemos que un aviso a tiempo puede protegerla. Por eso reunimos en un solo lugar los avisos oficiales de lluvia, el estado de los ríos y los contactos de emergencia de Piura y Tumbes.</p>
+</section>
+
+<section class="origin" aria-labelledby="origin-title">
+  <h2 id="origin-title">Por qué lo hacemos</h2>
+  <div class="origin-grid">
+    <div>
+      <p>El 5 de diciembre de 2026, la Defensoría del Pueblo recomendó al Gobierno Regional de Piura</p>
+      <blockquote>«fortalecer la difusión de alertas sobre lluvias y caudal del río Piura».</blockquote>
+    </div>
+    <div>
+      <p>La información oficial ya existía, pero no llegaba bien a las personas. Nos propusimos reunirla y acercarla a cada distrito.</p>
+      <a matButton="outlined" href="https://www.defensoria.gob.pe/defensoria-del-pueblo-recomienda-al-gobierno-regional-de-piura-fortalecer-la-difusion-de-alertas-sobre-lluvias-y-caudal-del-rio-piura/" target="_blank" rel="noopener noreferrer">
+        Leer la recomendación<mat-icon iconPositionEnd>open_in_new</mat-icon>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="people" aria-labelledby="team-title">
+  <h2 id="team-title">Equipo</h2>
+  <ul class="team">
+    @for (person of team; track person.name) {
+      <li>{{ person.name }} <span>{{ person.surname }}</span></li>
+    }
+  </ul>
+</section>
+
+<section aria-labelledby="how-title">
+  <h2 id="how-title">Cómo funciona</h2>
+  <mat-expansion-panel class="panel">
+    <mat-expansion-panel-header><mat-panel-title>Nivel por distrito</mat-panel-title></mat-expansion-panel-header>
+    <p>El más alto de los polígonos de aviso de SENAMHI que tocan el distrito. Sin polígonos, se usa la lista de provincias del aviso y el nivel se muestra como «hasta».</p>
+  </mat-expansion-panel>
+  <mat-expansion-panel class="panel">
+    <mat-expansion-panel-header><mat-panel-title>Ríos</mat-panel-title></mat-expansion-panel-header>
+    <p>Último dato horario de las estaciones de SENAMHI en Piura y Tumbes, con sus umbrales y avisos hidrológicos. La tendencia compara con seis horas antes.</p>
+  </mat-expansion-panel>
+  <mat-expansion-panel class="panel">
+    <mat-expansion-panel-header><mat-panel-title>Asistente</mat-panel-title></mat-expansion-panel-header>
+    <p>Contesta por texto o audio con los avisos y ríos de SENAMHI. Sin internet, usa los últimos datos guardados en tu celular.</p>
+  </mat-expansion-panel>
+  <mat-expansion-panel class="panel">
+    <mat-expansion-panel-header><mat-panel-title>Datos abiertos</mat-panel-title></mat-expansion-panel-header>
+    <p>Fuente: SENAMHI. Licencia CC BY 4.0, citando a SENAMHI y Kawsay.</p>
+    <nav class="files" aria-label="Datos abiertos">
+      @for (file of downloads; track file) {
+        <a matButton [href]="'data/v1/' + file"><mat-icon>download</mat-icon>{{ file }}</a>
+      }
+    </nav>
+  </mat-expansion-panel>
+  <mat-expansion-panel class="panel">
+    <mat-expansion-panel-header><mat-panel-title>Kawsay en tu web</mat-panel-title></mat-expansion-panel-header>
+    <code>{{ embed }}</code>
+  </mat-expansion-panel>
+</section>

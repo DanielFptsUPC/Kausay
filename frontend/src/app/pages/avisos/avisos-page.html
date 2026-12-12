@@ -1,0 +1,150 @@
+<section class="hero">
+  <h1 class="page-title" tabindex="-1">Lluvias en tu distrito</h1>
+
+@if (data.loadError()) {
+  <p class="error" role="alert">No pudimos cargar los distritos. Revisa tu conexión.</p>
+} @else {
+  <div class="district-picker">
+    <mat-form-field appearance="outline" subscriptSizing="dynamic" class="district-field">
+      <mat-select aria-label="Distrito" placeholder="Cargando distritos…" panelClass="district-panel" [value]="data.districtId()" (selectionChange)="data.pick($event.value)">
+        @for (group of data.groups(); track group.label) {
+          <mat-optgroup [label]="group.label">
+            @for (district of group.districts; track district.id) {
+              <mat-option [value]="district.id">{{ district.name }}</mat-option>
+            }
+          </mat-optgroup>
+        }
+      </mat-select>
+    </mat-form-field>
+    <button matIconButton type="button" class="locate" aria-label="Usar mi ubicación" (click)="data.locate()">
+      <mat-icon>my_location</mat-icon>
+    </button>
+  </div>
+
+  <p class="connection-status" [class.stale]="data.uncertain()" role="status">
+    <mat-icon aria-hidden="true">{{ data.uncertain() ? 'sync_problem' : 'check_circle' }}</mat-icon>{{ data.statusText() }}
+  </p>
+}
+</section>
+
+@if (!data.loadError()) {
+  <div aria-live="polite">
+    @if (nowcast(); as n) {
+      <kausay-level-card class="spaced" [level]="n.level" title="Próximas 2 horas" [badge]="n.name">
+        <p class="when">{{ n.hitsText }}</p>
+        @if (n.advice) { <p>{{ n.advice }}</p> }
+        <a matButton [href]="n.sourceUrl" target="_blank" rel="noopener noreferrer">
+          SENAMHI · {{ n.time }}<mat-icon iconPositionEnd>open_in_new</mat-icon>
+        </a>
+      </kausay-level-card>
+    }
+
+    @if (data.ready()) {
+      <div class="outlook">
+        @for (card of outlooks(); track card.label) {
+          <kausay-level-card [level]="card.level" [title]="card.label" [badge]="card.badge">
+            <p class="when">{{ card.when }}</p>
+            @if (card.advice) { <p>{{ card.advice }}</p> }
+            @if (card.href) {
+              <a matButton [href]="card.href" target="_blank" rel="noopener noreferrer">
+                Aviso {{ card.numbers }}<mat-icon iconPositionEnd>open_in_new</mat-icon>
+              </a>
+            }
+          </kausay-level-card>
+        }
+      </div>
+    } @else if (data.avisos().status === 'never') {
+      <div class="skeleton" aria-hidden="true"><span class="bar"></span><span class="line wide"></span><span class="line short"></span></div>
+    } @else {
+      <p class="error">Sin datos recientes.</p>
+    }
+  </div>
+
+  <div class="share-row">
+    <a matButton="filled" [href]="whatsapp()" target="_blank" rel="noopener noreferrer"><mat-icon>share</mat-icon>WhatsApp</a>
+    <button matButton="outlined" type="button" (click)="data.copyLink()"><mat-icon>content_copy</mat-icon>Copiar enlace</button>
+  </div>
+
+  <section class="block" aria-labelledby="rivers-title">
+    <h2 id="rivers-title">Ríos cercanos</h2>
+    <ul class="river-list">
+      @for (river of nearRivers(); track $index) {
+        <li class="river" [attr.data-level]="river.level" [class.stale]="river.stale">
+          <mat-icon aria-hidden="true">water_drop</mat-icon><span>{{ river.text }}</span>
+        </li>
+      } @empty {
+        <li class="river stale"><mat-icon aria-hidden="true">water_drop</mat-icon><span>Sin datos de ríos</span></li>
+      }
+    </ul>
+    <mat-expansion-panel class="panel">
+      <mat-expansion-panel-header><mat-panel-title>Todas las estaciones</mat-panel-title></mat-expansion-panel-header>
+      <ul class="river-list">
+        @for (river of allRivers(); track $index) {
+          <li class="river" [attr.data-level]="river.level" [class.stale]="river.stale">
+            <mat-icon aria-hidden="true">water_drop</mat-icon><span>{{ river.text }}</span>
+          </li>
+        }
+      </ul>
+    </mat-expansion-panel>
+  </section>
+
+  @if (data.history().length) {
+    <section class="block" aria-labelledby="background-title">
+      <h2 id="background-title">Antecedentes</h2>
+      <ul class="plain-list">
+        @for (line of data.history(); track line.text) {
+          <li [class.alert]="line.alert">
+            @if (line.alert) { <mat-icon aria-hidden="true">warning</mat-icon> }{{ line.text }}
+          </li>
+        }
+      </ul>
+    </section>
+  }
+
+  @if (aidView().length) {
+    <section class="block" aria-labelledby="aid-title">
+      <h2 id="aid-title">Puntos de acopio</h2>
+      <ul class="aid-list">
+        @for (point of aidView(); track point.nombre) {
+          <li>
+            <p class="aid-name">
+              <strong>{{ point.nombre }}</strong>
+              <span class="chip" [class.chip-ok]="point.verificado">{{ point.verificado ? 'Verificado por CercaPerú' : 'Sin verificar' }}</span>
+            </p>
+            @if (point.address) { <p>{{ point.address }}</p> }
+            @if (point.when) { <p>{{ point.when }}</p> }
+            @if (point.recibe?.length) { <p>Recibe: {{ point.recibe!.join(', ') }}</p> }
+          </li>
+        }
+      </ul>
+      <a matButton [href]="aidLink()" target="_blank" rel="noopener noreferrer">CercaPerú<mat-icon iconPositionEnd>open_in_new</mat-icon></a>
+    </section>
+  }
+
+  <kausay-flood-panel />
+  <kausay-district-map-panel />
+
+  <div aria-live="polite">
+    @for (row of data.warnings(); track row.item.id) {
+      <kausay-warning-card [item]="row.item" [days]="row.days" />
+    }
+  </div>
+
+  <mat-expansion-panel class="panel">
+    <mat-expansion-panel-header><mat-panel-title>Descargar datos</mat-panel-title></mat-expansion-panel-header>
+    <nav class="link-list">
+      @for (file of downloads; track file.href) {
+        <a matButton [href]="file.href"><mat-icon>download</mat-icon>{{ file.label }}</a>
+      }
+    </nav>
+  </mat-expansion-panel>
+
+  <mat-expansion-panel class="panel">
+    <mat-expansion-panel-header><mat-panel-title>Más productos de SENAMHI</mat-panel-title></mat-expansion-panel-header>
+    <nav class="link-list">
+      @for (link of senamhi; track link.href) {
+        <a matButton [href]="link.href" target="_blank" rel="noopener noreferrer">{{ link.label }}<mat-icon iconPositionEnd>open_in_new</mat-icon></a>
+      }
+    </nav>
+  </mat-expansion-panel>
+}

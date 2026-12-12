@@ -4,7 +4,7 @@
     {
       "name": "kausay",
       "runtimeExecutable": "node",
-      "runtimeArgs": ["server.mjs"],
+      "runtimeArgs": ["backend/server.mjs", "--db"],
       "port": 4321
     }
   ]

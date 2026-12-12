@@ -1,6 +1,8 @@
-# Verificador «¿Es cierto?» para Cloud Run: solo los módulos que usa, sin dependencias.
+# Verificador y asistente de chat para Cloud Run: solo los módulos que usa, sin dependencias.
 FROM node:22-slim
 WORKDIR /app
-COPY package.json official-domain.mjs gemini.mjs verifier.mjs verifier-server.mjs ./
+COPY shared/official-domain.mjs shared/chat.mjs ./shared/
+COPY backend/package.json backend/gemini.mjs backend/validator.mjs backend/verifier.mjs backend/verifier-server.mjs backend/chat.mjs ./backend/
 USER node
+WORKDIR /app/backend
 CMD ["node", "verifier-server.mjs"]
