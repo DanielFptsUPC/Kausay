@@ -1,9 +1,10 @@
 @if (open()) {
   <section class="panel" role="dialog" aria-label="¿Es cierto?" (keydown.escape)="close()">
     <header class="head">
-      <mat-icon aria-hidden="true">fact_check</mat-icon>
+      <mat-icon aria-hidden="true">forum</mat-icon>
       <h2>¿Es cierto?</h2>
       @if (!online()) { <span class="offline"><mat-icon aria-hidden="true">cloud_off</mat-icon>Sin conexión</span> }
+      <button matIconButton type="button" class="verify" aria-label="Revisar un mensaje" [attr.aria-pressed]="verifying()" (click)="toggleVerify()"><mat-icon>fact_check</mat-icon></button>
       <button matIconButton type="button" class="close" aria-label="Cerrar" (click)="close()"><mat-icon>close</mat-icon></button>
     </header>
 
@@ -40,13 +41,10 @@
       }
     </ol>
 
-    @if (!chat.busy() && !recording()) {
+    @if (chat.showOptions() && !chat.busy() && !recording() && !verifying()) {
       <div class="suggestions">
-        <button type="button" class="chip check" [attr.aria-pressed]="verifying()" (click)="toggleVerify()">
-          <mat-icon aria-hidden="true">fact_check</mat-icon>Revisar un mensaje
-        </button>
         @for (text of suggestions; track text) {
-          <button type="button" class="chip" (click)="suggest(text)">{{ text }}</button>
+          <button type="button" class="chip" (click)="choose(text)">{{ text }}</button>
         }
       </div>
     }

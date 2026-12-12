@@ -6,7 +6,7 @@ import { ChatService, type ChatMessage } from '../core/chat.service';
 import { EditionService } from '../core/edition.service';
 import { clock, stamp } from '../core/format';
 
-const SUGGESTIONS = ['Pronóstico de hoy', 'Estado de los ríos', 'Teléfonos de emergencia'];
+import { OPTIONS } from '@shared/chat.mjs';
 const ORIGIN_ICONS = { en_vivo: 'bolt', guardado: 'history', sin_conexion: 'cloud_off', internet: 'public' } as const;
 
 // Asistente flotante (abajo a la derecha): preguntas por texto o audio sobre lluvias y ríos.
@@ -27,7 +27,7 @@ export class ChatWidget {
   protected readonly draft = signal('');
   protected readonly verifying = signal(false);
   protected readonly micAvailable = canRecord();
-  protected readonly suggestions = SUGGESTIONS;
+  protected readonly suggestions = OPTIONS;
   protected readonly icons = ORIGIN_ICONS;
 
   private readonly log = viewChild<ElementRef<HTMLElement>>('log');
@@ -81,9 +81,9 @@ export class ChatWidget {
     this.field()?.nativeElement.focus();
   }
 
-  protected suggest(text: string): void {
-    this.verifying.set(false);
-    void this.chat.ask(text);
+  protected choose(label: string): void {
+    if (label === OPTIONS[0]) return this.toggleVerify();
+    void this.chat.ask(label);
   }
 
   protected async startRecording(): Promise<void> {

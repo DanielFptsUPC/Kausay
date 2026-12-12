@@ -1,0 +1,27 @@
+# Base de datos PostgreSQL de Kausay. npm start la levanta y la mantiene al día sola.
+# El healthcheck usa 127.0.0.1: durante la carga inicial el servidor temporal solo escucha por socket.
+#   npm run db:seed   genera backend/db/init/02-seed.sql desde backend/data/
+#   npm run db:up     levanta la base (la primera vez crea el esquema y carga la semilla)
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: kausay-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${KAUSAY_DB_NAME:-kausay}
+      POSTGRES_USER: ${KAUSAY_DB_USER:-kausay}
+      POSTGRES_PASSWORD: ${KAUSAY_DB_PASSWORD:-kausay_dev}
+      TZ: America/Lima
+    ports:
+      - "127.0.0.1:${KAUSAY_DB_PORT:-5432}:5432"   # solo accesible desde esta máquina
+    volumes:
+      - kausay-pgdata:/var/lib/postgresql/data
+      - ./backend/db/init:/docker-entrypoint-initdb.d:ro   # 01-schema.sql y 02-seed.sql, en orden
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  kausay-pgdata:

@@ -45,7 +45,7 @@ describe('ChatService', () => {
     const chat = await start();
     await chat.ask('cual es el pronostico de piura hoy');
     const call = fetchMock.mock.calls.find(([url]) => url === 'api/chat')!;
-    expect(JSON.parse(String(call[1]?.body))).toEqual({ texto: 'cual es el pronostico de piura hoy', distrito: '200101' });
+    expect(JSON.parse(String(call[1]?.body))).toMatchObject({ texto: 'cual es el pronostico de piura hoy', distrito: '200101' });
     expect(last(chat)).toMatchObject({ role: 'bot', text: 'Lluvia extrema en Piura.', origin: 'en_vivo', ai: true });
     expect(chat.busy()).toBe(false);
   });
@@ -90,8 +90,21 @@ describe('ChatService', () => {
     const chat = await start();
     await chat.ask('pronóstico de piura hoy');
     await chat.ask('y mañana?');
-    expect(bodies[0]['historial']).toBeUndefined();
-    expect(bodies[1]['historial']).toEqual([{ rol: 'user', texto: 'pronóstico de piura hoy' }, { rol: 'bot', texto: 'Piura: lluvia extrema.' }]);
+    const welcome = { rol: 'bot', texto: 'Hola, ¿cómo estás? ¿Qué necesitas saber el día de hoy?' };
+    expect(bodies[0]['historial']).toEqual([welcome]);
+    expect(bodies[1]['historial']).toEqual([welcome, { rol: 'user', texto: 'pronóstico de piura hoy' }, { rol: 'bot', texto: 'Piura: lluvia extrema.' }]);
+  });
+
+  it('el historial conserva entera la respuesta anterior, con su pregunta final', async () => {
+    online(true);
+    const bodies: Record<string, unknown>[] = [];
+    const long = 'Piura: lluvia extrema. '.repeat(30) + '¿Quieres ver los ríos cerca?';
+    stubFetch(body => { bodies.push(body as Record<string, unknown>); return new Response(JSON.stringify({ respuesta: long, origen: 'en_vivo', actualizado: null })); });
+    const chat = await start();
+    await chat.ask('pronóstico de piura');
+    await chat.ask('sí');
+    const turns = bodies[1]['historial'] as { texto: string }[];
+    expect(turns.at(-1)!.texto.endsWith('¿Quieres ver los ríos cerca?')).toBe(true);
   });
 
   it('muestra las respuestas de internet con sus fuentes', async () => {
@@ -102,13 +115,55 @@ describe('ChatService', () => {
     expect(last(chat)).toMatchObject({ origin: 'internet', sources: [{ titulo: 'enfen.imarpe.gob.pe', url: 'https://enfen.imarpe.gob.pe/x' }] });
   });
 
-  it('un saludo se contesta sin llamar al servidor y vuelve a ofrecer opciones', async () => {
-    online(true);
+  const GREETING = 'Hola, ¿cómo estás? ¿Qué necesitas saber el día de hoy?';
+
+  it('abre con el saludo y los botones; un saludo sin conexión y sin servidor no repite la misma frase', async () => {
+    online(false);
     const fetchMock = stubFetch(() => { throw Error('no debe llamarse'); });
     const chat = await start();
+    expect(chat.messages()[0]).toMatchObject({ text: GREETING, options: true });
+    expect(chat.showOptions()).toBe(true);
     await chat.ask('Hola, ¿cómo estás?');
     expect(fetchMock.mock.calls.some(([url]) => url === 'api/chat')).toBe(false);
-    expect(last(chat)).toMatchObject({ text: 'Hola, ¿cómo estás? ¿Qué necesitas saber el día de hoy?', options: true });
+    expect(last(chat).text).not.toBe(GREETING); // acaba de decirlo
+    expect(last(chat).options).toBe(true);
+    expect(chat.showOptions()).toBe(true);
+  });
+
+  it('un saludo con pregunta se contesta con los datos y quita los botones', async () => {
+    online(false);
+    stubFetch(() => { throw Error('no debe llamarse'); });
+    const chat = await start();
+    await chat.ask('hola, ¿va a llover?');
+    expect(last(chat).text).toContain('lluvia extrema');
+    expect(last(chat).options).toBe(false);
+    expect(chat.showOptions()).toBe(false);
+  });
+
+  it('si no entiende, responde la frase exacta y vuelve a mostrar los botones; sin conexión y sin IA', async () => {
+    online(false);
+    stubFetch(() => { throw Error('no debe llamarse'); });
+    const chat = await start();
+    await chat.ask('pronóstico de piura hoy');
+    expect(chat.showOptions()).toBe(false);
+    await chat.ask('dame una receta de ceviche');
+    expect(last(chat).text).toMatch(/^No te entiendo tu pregunta, recuerda, nosotros solo respondemos a preguntas relacionadas al Fenómeno del Niño\.\s+¿Qué necesitas saber el día de hoy\?$/);
+    expect(last(chat).options).toBe(true);
+    expect(chat.showOptions()).toBe(true);
+  });
+
+  it('los botones Pronóstico de hoy, Estado de los ríos y Teléfonos de emergencia se contestan sin conexión', async () => {
+    online(false);
+    stubFetch(() => { throw Error('no debe llamarse'); });
+    const chat = await start();
+    await chat.ask('Pronóstico de hoy');
+    expect(last(chat).text).toContain('lluvia extrema');
+    await chat.ask('Estado de los ríos');
+    expect(last(chat).text).toMatch(/ríos cerca de Piura/i); // este escenario no trae estaciones: lo dice sin inventar
+    await chat.ask('Teléfonos de emergencia');
+    expect(last(chat).text).toContain('115 · Defensa Civil');
+    await chat.ask('Teléfonos de emergencia');
+    expect(last(chat).text).not.toContain('115 · Defensa Civil'); // no repite la misma lista seguida
   });
 
   it('gracias y quién eres también se contestan al instante y no repiten el pronóstico', async () => {
@@ -116,13 +171,27 @@ describe('ChatService', () => {
     const fetchMock = stubFetch(() => { throw Error('no debe llamarse'); });
     const chat = await start();
     await chat.ask('gracias');
-    expect(last(chat)).toMatchObject({ text: 'Con gusto. ¿Qué más necesitas saber?', options: true });
+    expect(last(chat).text).toMatch(/Con gusto/);
     await chat.ask('quién eres');
     expect(last(chat).text).toMatch(/asistente de Kausay/);
     expect(chat.busy()).toBe(false);
     expect(fetchMock.mock.calls.some(([url]) => url === 'api/chat')).toBe(false);
   });
 
+  it('al abrir el chat de cero muestra el saludo y los botones, aunque ya se haya usado antes; después se quitan', async () => {
+    online(true);
+    stubFetch(() => new Response(JSON.stringify({ respuesta: 'Piura: lluvia extrema.', origen: 'en_vivo', actualizado: null })));
+    const chat = await start();
+    expect(chat.messages()).toHaveLength(1);
+    expect(chat.showOptions()).toBe(true);
+    await chat.ask('pronóstico de piura');
+    expect(chat.showOptions()).toBe(false);
+
+    TestBed.resetTestingModule();
+    const again = await start();
+    expect(again.messages()).toMatchObject([{ text: GREETING, options: true }]);
+    expect(again.showOptions()).toBe(true);
+  });
   describe('voz', () => {
     const played: string[] = [];
     beforeEach(() => {

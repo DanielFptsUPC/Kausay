@@ -1,5 +1,5 @@
 import { computed, inject, Injectable, signal } from '@angular/core';
-import { answerFromEdition, offersOptions, smallTalk } from '@shared/chat.mjs';
+import { answerFromEdition, GREETING, offersOptions, smallTalk, type ChatTurn } from '@shared/chat.mjs';
 import { EditionService } from './edition.service';
 
 export type ChatOrigin = 'en_vivo' | 'guardado' | 'sin_conexion' | 'internet';
@@ -13,11 +13,11 @@ export interface ChatMessage {
   origin?: ChatOrigin;
   updated?: string | null;
   ai?: boolean;
-  /** Tras esta respuesta se vuelven a mostrar las opciones. */
-  options?: boolean;
   sources?: ChatSource[];
   /** Voz de Gemini ya descargada (URL local), para repetirla sin volver a pedirla. */
   sound?: string;
+  /** Botones de consulta bajo este mensaje (saludo o «no te entendí»). */
+  options?: boolean;
 }
 interface ChatAudio { tipo: string; datos: string }
 interface ChatReply {
@@ -28,7 +28,8 @@ interface ChatReply {
 const REQUEST_MS = 30000;
 const VOICE_MS = 40000;
 const HISTORY_TURNS = 6;
-const WELCOME = 'Hola. Pregúntame por la lluvia o los ríos de tu distrito.';
+// Completo: el asistente reconoce su pregunta final y si repite una respuesta mirando el texto entero.
+const HISTORY_CHARS = 1200;
 const clockText = (seconds: number) => Math.floor(seconds / 60) + ':' + String(Math.round(seconds % 60)).padStart(2, '0');
 
 export function soundUrl(audio: ChatAudio): string {
@@ -44,9 +45,12 @@ export class ChatService {
   private readonly data = inject(EditionService);
   private seq = 0;
   private player: HTMLAudioElement | null = null;
-  readonly messages = signal<ChatMessage[]>([{ id: 0, role: 'bot', text: WELCOME }]);
+  // Cada vez que se abre el chat desde cero (página nueva) arranca con el saludo y las opciones; después ya no se repiten.
+  readonly messages = signal<ChatMessage[]>([{ id: 0, role: 'bot', text: GREETING, options: true }]);
   readonly busy = signal(false);
   readonly started = computed(() => this.messages().some(m => m.role === 'user'));
+  /** Los botones salen solo bajo el último mensaje, si es un saludo o un «no te entendí». */
+  readonly showOptions = computed(() => { const last = this.messages().at(-1); return Boolean(last?.options && !last.pending); });
   /** Mensaje que se está leyendo en voz alta. */
   readonly speaking = signal<number | null>(null);
 
@@ -56,12 +60,12 @@ export class ChatService {
     const historial = this.history();
     const bot = this.begin({ role: 'user', text });
     // Saludo, gracias o despedida se contestan al instante, con o sin internet.
-    const talk = verify ? null : smallTalk(text);
-    if (talk) return this.finish(bot, { text: talk, options: offersOptions(talk) });
+    const talk = verify ? null : smallTalk(text, this.turns(historial));
+    if (talk) return this.finish(bot, { text: talk });
     const reply = await this.remote({ texto: text, distrito: this.data.districtId(), ...(historial.length && { historial }), ...(verify && { verificar: true }) });
     if (reply && 'error' in reply) return this.finish(bot, { text: reply.error });
     if (reply) return this.finish(bot, this.fromServer(reply));
-    const saved = this.local(text);
+    const saved = this.local(text, this.turns(historial));
     this.finish(bot, verify ? { ...saved, text: 'Ahora no puedo revisar mensajes. Estos son los datos guardados:\n\n' + saved.text } : saved);
   }
 
@@ -111,9 +115,13 @@ export class ChatService {
   // Lo último que se habló, para que el servidor entienda preguntas como «¿y mañana?».
   private history(): { rol: 'user' | 'bot'; texto: string }[] {
     return this.messages()
-      .filter(m => m.id !== 0 && !m.pending && m.text && !(m.role === 'user' && m.audio && m.text.startsWith('Audio ·')))
+      .filter(m => !m.pending && m.text && !(m.role === 'user' && m.audio && m.text.startsWith('Audio ·')))
       .slice(-HISTORY_TURNS)
-      .map(m => ({ rol: m.role, texto: m.text.slice(0, 300) }));
+      .map(m => ({ rol: m.role, texto: m.text.slice(0, HISTORY_CHARS) }));
+  }
+
+  private turns(history: { rol: 'user' | 'bot'; texto: string }[]): ChatTurn[] {
+    return history.map(turn => ({ role: turn.rol, text: turn.texto }));
   }
 
   private begin(user: Omit<ChatMessage, 'id'>): number {
@@ -124,7 +132,7 @@ export class ChatService {
   }
 
   private finish(id: number, reply: Partial<ChatMessage>): void {
-    this.patch(id, { pending: false, ...reply });
+    this.patch(id, { pending: false, options: offersOptions(reply.text ?? ''), ...reply });
     this.busy.set(false);
   }
 
@@ -136,7 +144,6 @@ export class ChatService {
     const web = reply.fuente === 'internet';
     return {
       text: reply.respuesta,
-      options: offersOptions(reply.respuesta),
       origin: web ? 'internet' : reply.origen ?? 'guardado',
       updated: reply.actualizado ?? null,
       ai: Boolean(reply.modelo) && !reply.veredicto && !reply.sinAudio,
@@ -146,16 +153,15 @@ export class ChatService {
   }
 
   // Los mismos datos de la página, sin red: lo que ve la persona en Inicio es lo que responde el asistente.
-  private local(text: string): Partial<ChatMessage> {
+  private local(text: string, history: ChatTurn[]): Partial<ChatMessage> {
     const districts = this.data.districts();
     const updated = this.data.avisos().lastSuccessAt;
     const origin: ChatOrigin = navigator.onLine ? 'guardado' : 'sin_conexion';
     if (!districts.length) return { text: 'Todavía no tengo datos guardados. Conéctate a internet y vuelve a preguntar.', origin };
     const answer = answerFromEdition({
-      text, districts, districtId: this.data.districtId(), now: Date.now(),
+      text, districts, districtId: this.data.districtId(), now: Date.now(), history,
       edition: { avisos: this.data.avisos(), rios: this.data.rios(), ahora: this.data.ahora() }
     });
-    if (offersOptions(answer.text)) return { text: answer.text, options: true };
     return { text: answer.text, origin, updated };
   }
 

@@ -5,11 +5,14 @@ Nivel oficial de aviso de lluvia **por distrito** y estado de los ríos en Piura
 ## Cómo abrirlo
 
 1. Abre una terminal en esta carpeta.
-2. Escribe `npm start` y presiona Enter.
-3. Abre **http://127.0.0.1:4321** en tu navegador.
-4. Mantén la terminal abierta mientras lo uses. Para detenerlo, presiona **Ctrl+C**.
+2. La primera vez, escribe `npm run setup` (instala la página, que es Angular 21 con Angular Material).
+3. Backend: `npm start`. En **http://127.0.0.1:4321** solo muestra «El servicio backend de Kausay está disponible.» y sirve los datos (`/data/v1/…`) y la API (`/api/…`).
+4. Página: en otra terminal, `npm run dev` y abre **http://localhost:4200**. Pide los datos al backend por el proxy de `frontend/proxy.conf.json`.
+5. Mantén las terminales abiertas mientras lo uses. Para detenerlas, presiona **Ctrl+C**.
 
-También puedes hacer doble clic en `Iniciar Kausay.cmd`. Necesitas Node.js 20 o superior. No hace falta `npm install`: no hay dependencias externas.
+`Iniciar Kausay.cmd` hace los pasos 2 a 4: abre el backend en una ventana y la página en otra. Necesitas Node.js 20.19 o superior (22.12+ recomendado). El backend no tiene dependencias externas; solo la página las usa.
+
+Un solo servidor: `npm run build` y luego `npm run public` (o `node backend/server.mjs --web`) sirven la página compilada de `frontend/dist` junto con los datos.
 
 ## Qué hace
 
@@ -21,6 +24,7 @@ También puedes hacer doble clic en `Iniciar Kausay.cmd`. Necesitas Node.js 20 o
 - **Datos abiertos:** `data/v1/avisos.csv` (un registro por distrito y día), `avisos.json`, `rios.json`, `estado.json`.
 - **Widget** para medios y municipios: `<iframe src="widget.html?d=200101">`.
 - **Sin conexión:** un service worker guarda la página y los últimos datos.
+- **Asistente «¿Es cierto?»** (botón abajo a la derecha): pregunta por texto o audio. Con internet consulta a SENAMHI en el momento (POST /api/chat, como mucho una vez por minuto) y Gemini redacta solo con esos datos; sin internet contesta con los últimos datos guardados en la página. El audio requiere GEMINI_API_KEY.
 - **Archivo de avisos** (solo versión local): `/api/official-archive` descarga cada aviso con sus versiones originales, en JSON o CSV (`?format=csv`).
 
 ## Uso masivo
@@ -34,26 +38,51 @@ Una sola consulta a SENAMHI cada 15 minutos, sin importar cuántas personas visi
 
 ## Dónde se guardan los datos
 
-- `data/districts.json`: límites distritales oficiales simplificados (SENAMHI/INEI). Se regeneran con `npm run districts:fetch`.
-- `data/senamhi-cache.json`, `data/senamhi-archive.json`: avisos, niveles por distrito y versiones originales.
-- `data/rivers-cache.json`: estaciones y avisos hidrológicos.
-- `data/*-requests.jsonl`: registro de consultas; rota al pasar 5 MB.
-- `data/sources.json`: catálogo de fuentes de la pestaña Fuentes.
-- `.kausay/`: datos privados del recolector, candidatos y aprobaciones. Solo el subdirectorio `site/` de una edición aprobada se entrega al CDN.
-- `KAUSAY_DATA_DIR` cambia la carpeta de copias y registros (por defecto `data/`).
+- `backend/data/districts.json`: límites distritales oficiales simplificados (SENAMHI/INEI). Se regeneran con `npm run districts:fetch`.
+- `backend/data/senamhi-cache.json`, `backend/data/senamhi-archive.json`: avisos, niveles por distrito y versiones originales.
+- `backend/data/rivers-cache.json`: estaciones y avisos hidrológicos.
+- `backend/data/*-requests.jsonl`: registro de consultas; rota al pasar 5 MB.
+- `backend/data/sources.json`: catálogo de fuentes de la pestaña Fuentes.
+- `backend/.kausay/`: datos privados del recolector, candidatos y aprobaciones. Solo el subdirectorio `site/` de una edición aprobada se entrega al CDN.
+- `KAUSAY_DATA_DIR` cambia la carpeta de copias y registros (por defecto `backend/data/`).
 
 ## Comprobaciones
 
-`npm test` comprueba el dominio de avisos y ríos, los formatos públicos, la exportación, la aprobación de ediciones y la recuperación de la caché.
+`npm test` compila la página y comprueba el dominio de avisos y ríos, los formatos públicos, la exportación, la aprobación de ediciones y la recuperación de la caché. `npm run test:frontend` ejecuta las pruebas de la página (Vitest).
 
-## Archivos principales
+## Base de datos (PostgreSQL con Docker Compose)
 
-- `server.mjs`: servidor local y público.
-- `senamhi.mjs`, `rivers.mjs`, `fetch-json.mjs`: conectores con reintentos, caché y registro.
-- `geo.mjs`, `official-domain.mjs`: reglas compartidas entre servidor y navegador.
-- `public-data.mjs`: archivos públicos y lista de lo que se publica.
-- `public/`: la página. `scripts/`: exportación, prueba de carga y límites. `docs/`: decisiones.
+Los datos que alimentan la página también están en PostgreSQL. Necesitas Docker Desktop abierto.
 
+**`npm start` (o `Iniciar Kausay.cmd`) se encarga de todo:** levanta el contenedor `kausay-db` si no está corriendo y carga los datos al arrancar. Después los recarga cada 15 minutos, al terminar cada consulta a SENAMHI, así que la base refleja siempre lo último. Si Docker no está disponible, la página funciona igual y la terminal avisa con `[db]`.
+
+Para trabajar sin la base, arranca con `node backend/server.mjs` (sin `--db`) o con `npm run public`.
+
+```powershell
+npm run db:psql    # abre psql dentro del contenedor
+npm run db:seed    # solo regenera backend/db/init/02-seed.sql, sin tocar la base
+npm run db:up      # levanta la base sin arrancar la página
+npm run db:reset   # borra el volumen y la vuelve a crear
+npm run db:down    # detiene la base (los datos se conservan en el volumen)
+```
+
+- Conexión: `postgresql://kausay:kausay_dev@127.0.0.1:5432/kausay`. Se cambia con las variables de `.env.example`.
+- Cada carga vacía y reescribe las tablas dentro de una transacción: no se duplican datos y nadie ve una carga a medias.
+- Qué tabla sale de qué archivo: [docs/23-Base-de-datos.md](docs/23-Base-de-datos.md). La página y los conectores siguen leyendo los archivos de `backend/data/`; la base es la copia consultable.
+## Estructura
+
+```
+Kausay/
+├── frontend/   La página: Angular 21 + Angular Material (compila a frontend/dist).
+├── backend/    Servidor Node, conectores (SENAMHI, ríos, nowcast), verificador, scripts, tests y data/.
+├── shared/     Reglas de dominio que usan ambos lados: official-domain.mjs, geo.mjs y chat.mjs, las respuestas del asistente (con sus tipos .d.mts).
+└── docs/       Decisiones y documentación.
+```
+
+- `frontend/`: `src/app/core` (datos y formato), `src/app/pages` (Avisos, ¿Es cierto?, Fuentes, Proyecto), `src/app/ui` (tarjeta de nivel y leyenda), `src/app/widget` (`widget.html`) y `public/sw.js` (service worker). `npm run build` genera `frontend/dist`, que el backend sirve o `npm run build:static` copia a un CDN.
+- `backend/`: `server.mjs` (servidor local y público), `senamhi.mjs`, `rivers.mjs`, `nowcasting.mjs`, `fetch-json.mjs` (conectores con reintentos, caché y registro), `public-data.mjs` (archivos públicos y lista de lo que se publica), `verifier*.mjs`, `scripts/` (exportación, prueba de carga, límites) y `test/`.
+- `shared/`: el backend la importa directamente y la página la incluye en su paquete (alias `@shared/…`).
+- Los comandos `npm` se pueden ejecutar desde la raíz o desde `backend/`. `.env` va en `backend/`.
 ## Versiones
 
 - 0.3–0.6: conexión a SENAMHI, avisos por día, mapa interactivo y relieve 3D.
@@ -62,5 +91,6 @@ Una sola consulta a SENAMHI cada 15 minutos, sin importar cuántas personas visi
 - 3.0: mapa propio de distritos, boletín y mensaje para WhatsApp.
 - 4.0: exportación estática, service worker, datos abiertos, widget y prueba de carga.
 - 4.1: sin archivo de eventos ni mapa OSM/3D; la página es la misma en local y en público.
+- 5.0: la página migra a Angular 21 con Angular Material (ver `docs/23-Migracion-angular-21.md`).
 
 Detalle en `docs/14-Auditoria-y-alcance.md` a `docs/18-V4-resiliencia.md`.

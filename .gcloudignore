@@ -1,8 +1,13 @@
 # Solo se sube lo que necesita el contenedor del verificador.
 *
 !Dockerfile
-!package.json
-!official-domain.mjs
-!gemini.mjs
-!verifier.mjs
-!verifier-server.mjs
+!shared/
+!shared/official-domain.mjs
+!shared/chat.mjs
+!backend/
+!backend/package.json
+!backend/gemini.mjs
+!backend/verifier.mjs
+!backend/verifier-server.mjs
+!backend/validator.mjs
+!backend/chat.mjs

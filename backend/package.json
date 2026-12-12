@@ -1,0 +1,26 @@
+{
+  "name": "kausay-backend",
+  "version": "4.1.0",
+  "private": true,
+  "description": "Nivel oficial de aviso de lluvia por distrito y estado de los ríos en Piura y Tumbes, según SENAMHI",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.mjs --db",
+    "verifier": "node verifier-server.mjs",
+    "eval": "node scripts/eval-verifier.mjs",
+    "public": "node server.mjs --public --web",
+    "collect": "node scripts/collect-edition.mjs",
+    "release": "node scripts/release-edition.mjs",
+    "test": "node --test test/*.test.mjs",
+    "build:static": "node scripts/build-static.mjs",
+    "load:test": "node scripts/load-test.mjs",
+    "districts:fetch": "node scripts/fetch-districts.mjs",
+    "hito1:collect": "node scripts/collect-hito1.mjs",
+    "official:report": "node scripts/official-report.mjs",
+    "datasets": "node scripts/import-datasets.mjs",
+    "db:seed": "node db/generate-seed.mjs"
+  }
+}

@@ -1,34 +1,40 @@
-data/store.json
-data/store.json.tmp
+backend/data/store.json
+backend/data/store.json.tmp
 node_modules/
 .env
 *.log
 
-data/senamhi-cache.json
-data/senamhi-cache.json.tmp
+backend/data/senamhi-cache.json
+backend/data/senamhi-cache.json.tmp
 
 # Datos operativos oficiales, solo locales
-data/senamhi-archive.json
-data/senamhi-archive.json.tmp
-data/senamhi-requests.jsonl
+backend/data/senamhi-archive.json
+backend/data/senamhi-archive.json.tmp
+backend/data/senamhi-requests.jsonl
 
 backups/
 
 # RÃ­os y exportaciÃ³n pÃºblica
-data/rivers-cache.json
-data/rivers-cache.json.tmp
-data/rivers-requests.jsonl
-data/explicaciones.json
-data/cercaperu-cache.json
-data/cercaperu-cache.json.tmp
-data/nowcast-cache.json
-data/nowcast-cache.json.tmp
-data/explicaciones.json.tmp
-data/*.jsonl.1
+backend/data/rivers-cache.json
+backend/data/rivers-cache.json.tmp
+backend/data/rivers-requests.jsonl
+backend/data/explicaciones.json
+backend/data/cercaperu-cache.json
+backend/data/cercaperu-cache.json.tmp
+backend/data/nowcast-cache.json
+backend/data/nowcast-cache.json.tmp
+backend/data/explicaciones.json.tmp
+backend/data/*.jsonl.1
 dist/
 .kausay/
 .playwright-mcp/
 
 # Historial ilegible apartado por el recolector
-data/*.ilegible-*
+backend/data/*.ilegible-*
 .wrangler/
+
+# Semilla de PostgreSQL: se genera desde backend/data con npm run db:seed
+backend/db/init/02-seed.sql
+
+# Cachés que un servidor lanzado desde otra carpeta pueda dejar en la raíz
+/data/
