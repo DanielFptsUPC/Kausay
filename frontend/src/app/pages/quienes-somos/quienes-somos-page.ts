@@ -18,6 +18,4 @@ export class QuienesSomosPage {
     { name: 'Kleider', surname: 'Abregu' }
   ];
   protected readonly downloads = ['avisos.csv', 'avisos.json', 'rios.json', 'boletin.txt', 'estado.json'];
-  // Dirección completa: el código se pega en otra web.
-  protected readonly embed = `<iframe src="${new URL('widget.html?d=200101', document.baseURI).href}" width="320" height="200" title="Kawsay"></iframe>`;
 }

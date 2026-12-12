@@ -1,0 +1,39 @@
+@if (open()) {
+  <div class="backdrop" role="presentation">
+    <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="signup-title" (keydown.escape)="close()">
+      <button matIconButton type="button" class="close" aria-label="Cerrar" (click)="close()"><mat-icon>close</mat-icon></button>
+      <h2 id="signup-title">{{ title }}</h2>
+      <form class="form" (submit)="submit($event)">
+        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+          <mat-label>Nombre</mat-label>
+          <input matInput name="nombre" autocomplete="name" maxlength="80" required [ngModel]="nombre()" (ngModelChange)="nombre.set($event)" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+          <mat-label>Provincia</mat-label>
+          <mat-select name="provincia" required [value]="provincia()" (selectionChange)="pickProvince($event.value)" panelClass="district-panel">
+            @for (name of provinces(); track name) {
+              <mat-option [value]="name">{{ name }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+          <mat-label>Distrito</mat-label>
+          <mat-select name="distrito" required [value]="distritoId()" (selectionChange)="distritoId.set($event.value)" [disabled]="!provincia()" panelClass="district-panel">
+            @for (district of districts(); track district.id) {
+              <mat-option [value]="district.id">{{ district.name }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+          <mat-label>Celular</mat-label>
+          <input matInput name="celular" type="tel" inputmode="numeric" autocomplete="tel" maxlength="15" required [ngModel]="celular()" (ngModelChange)="celular.set($event)" />
+        </mat-form-field>
+
+        <button matButton="filled" type="submit" class="send" [disabled]="busy()">Enviar</button>
+      </form>
+    </section>
+  </div>
+}

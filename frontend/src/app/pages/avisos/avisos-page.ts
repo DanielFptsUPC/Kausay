@@ -7,6 +7,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { dayName, hourRange, LEVELS, levelLabel, riverLevel, riverLine, type Station } from '@shared/official-domain.mjs';
 import { EditionService, type AidPoint } from '../../core/edition.service';
 import { clock, shortDay, stamp, unique, upper } from '../../core/format';
+import { AlertSignup } from '../../ui/alert-signup';
 import { LevelCard, type CardLevel } from '../../ui/level-card';
 import { DistrictMapPanel } from './district-map';
 import { FloodPanel } from './flood-panel';
@@ -26,7 +27,7 @@ const SENAMHI = [
 
 @Component({
   selector: 'kausay-avisos-page',
-  imports: [MatButtonModule, MatExpansionModule, MatFormFieldModule, MatIconModule, MatSelectModule, LevelCard, DistrictMapPanel, FloodPanel, WarningCard],
+  imports: [MatButtonModule, MatExpansionModule, MatFormFieldModule, MatIconModule, MatSelectModule, AlertSignup, LevelCard, DistrictMapPanel, FloodPanel, WarningCard],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './avisos-page.html',
   styleUrl: './avisos-page.scss'

@@ -12,6 +12,8 @@ import { createChatHandler } from './chat.mjs';
 import { createExplainer } from './explain.mjs';
 import { fetchCollectionPoints } from './cercaperu.mjs';
 import { createDatabaseSync } from './db/sync.mjs';
+import { createRegistroHandler } from './registro.mjs';
+import { createSmsBatcher } from './sms-batch.mjs';
 
 try { process.loadEnvFile(path.join(root, '.env')); } catch { /* sin .env: se usan las variables del sistema (GEMINI_API_KEY) */ }
 
@@ -77,10 +79,12 @@ async function refreshLive() {
 }
 const background = JSON.parse(districtFiles['antecedentes.json']);
 const chat = createChatHandler({ loadEdition: async () => ({ edition: JSON.parse(liveData().raw['edicion.json']), districts, background }), refresh: refreshLive, siteUrl: process.env.KAUSAY_URL || '' });
+const registro = createRegistroHandler({ dataDir, districts });
 
 async function localApi(req, res, url) {
   if (url.pathname === '/api/verificar') return verify(req, res);
   if (url.pathname === '/api/chat') return chat(req, res);
+  if (url.pathname === '/api/registro') return registro(req, res);
   if (req.method === 'GET' && url.pathname === '/api/official-archive') {
     const archive = official ? official.exportArchive() : { schema: 1, records: {} };
     let records = Object.values(archive.records);
@@ -128,6 +132,14 @@ server.listen(port, host, () => {
 });
 server.on('error', error => { console.error(error.code === 'EADDRINUSE' ? `El puerto ${port} ya está ocupado. Cierra la otra instancia o cambia PORT.` : error.message); process.exitCode = 1; });
 
+// SMS del clima de hoy: un mensaje al día por celular, solo cuando SENAMHI actualiza con éxito.
+const sms = !isPublic ? createSmsBatcher({
+  dataDir,
+  districts,
+  loadEdition: async () => ({ edition: JSON.parse(liveData().raw['edicion.json']), districts })
+}).start() : null;
+let lastSmsSuccessAt = null;
+
 // Una sola consulta a SENAMHI cada 15 minutos, sin importar cuántas personas visiten la página.
 async function refreshAll() {
   const [, , , found] = await Promise.allSettled([official.refresh(), rivers.refresh(), nowcast.refresh(), fetchCollectionPoints({ districts, cachePath: path.join(dataDir, 'cercaperu-cache.json') })]);
@@ -136,5 +148,10 @@ async function refreshAll() {
   live = null;
   if (dist) await writeDataFiles(dist, { ...liveData().raw, ...districtFiles }).catch(error => console.error('No se pudo actualizar la exportación: ' + error.message));
   void database?.sync();
+  const successAt = official?.snapshot()?.lastSuccessAt;
+  if (successAt && successAt !== lastSmsSuccessAt) {
+    lastSmsSuccessAt = successAt;
+    void sms?.onUpdate();
+  }
 }
 if (collect) { void refreshAll(); setInterval(refreshAll, REFRESH_MS).unref(); }

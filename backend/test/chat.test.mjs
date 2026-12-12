@@ -78,7 +78,7 @@ test('un saludo solo responde la frase exacta y ofrece los botones', () => {
     assert.equal(answer.text, 'Hola, ¿cómo estás? ¿Qué necesitas saber el día de hoy?', text);
     assert.equal(offersOptions(answer.text), true);
   }
-  assert.deepEqual(OPTIONS, ['Revisar un mensaje', 'Pronóstico de hoy', 'Estado de los ríos', 'Zona más afectada', 'Teléfonos de emergencia']);
+  assert.deepEqual(OPTIONS, ['Revisar un mensaje', 'Pronóstico de hoy', 'Estado de los ríos', 'Teléfonos de emergencia']);
   // Un segundo «hola» seguido no repite la misma frase.
   const first = ask('hola');
   const second = ask('hola', talk([], 'hola', first));
