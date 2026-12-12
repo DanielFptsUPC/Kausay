@@ -18,6 +18,12 @@ backups/
 data/rivers-cache.json
 data/rivers-cache.json.tmp
 data/rivers-requests.jsonl
+data/explicaciones.json
+data/cercaperu-cache.json
+data/cercaperu-cache.json.tmp
+data/nowcast-cache.json
+data/nowcast-cache.json.tmp
+data/explicaciones.json.tmp
 data/*.jsonl.1
 dist/
 .kausay/

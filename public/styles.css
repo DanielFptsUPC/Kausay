@@ -347,3 +347,24 @@ dd { margin: 0; text-align: right; }
 .widget h1 { margin-bottom: var(--space-2); font-size: 18px; }
 .widget .outlook { margin-bottom: var(--space-2); }
 @media (min-width: 720px) { .outlook { grid-template-columns: 1fr 1fr; } }
+
+/* ---------- Verificador ---------- */
+.check-form { display: grid; gap: var(--space-2); margin-bottom: var(--space-4); }
+.check-form label { font-size: 15px; font-weight: 650; }
+.check-form textarea { width: 100%; padding: 12px; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--surface); font: inherit; font-size: 16px; resize: vertical; }
+.check-form input[type=file] { min-height: 44px; font-size: 15px; }
+.check-form .primary { justify-self: start; }
+.primary:disabled { opacity: .6; }
+.claim-list { display: grid; gap: var(--space-2); margin: 0 0 var(--space-3); padding-left: 18px; }
+.claim-verdict { font-weight: 650; }
+.verdict-coincide .level-banner { background: var(--danger-1); }
+.verdict-contradice .level-banner { background: var(--danger-4); }
+.verdict-sin_respaldo .level-banner { background: var(--danger-3); }
+.verdict-no_verificable .level-banner { background: var(--surface-soft); color: var(--ink); }
+.plain-text { padding: 10px 12px; border-radius: var(--radius-sm); background: var(--surface-soft); }
+.ai-tag { display: inline-block; margin-right: 8px; padding: 0 6px; border-radius: 4px; background: var(--ink); color: var(--surface); font-size: 12px; font-weight: 700; vertical-align: 1px; }
+.nowcast-card { margin-bottom: var(--space-3); }
+.aid-list { display: grid; gap: var(--space-2); margin: 0 0 var(--space-2); padding: 0; list-style: none; font-size: 15px; }
+.aid-list li { padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); }
+.aid-list p { margin: 2px 0; }
+.aid-name { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }

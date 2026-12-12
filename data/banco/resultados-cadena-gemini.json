@@ -1,0 +1,821 @@
+{
+  "fecha": "2026-12-11T03:18:33.200Z",
+  "modelo": "cadena-gemini",
+  "edicion": "2026-12-11T03:07:24.413Z",
+  "resumen": {
+    "mensajes": 30,
+    "aciertos": 30,
+    "porcentaje": 100,
+    "coincide_falsos": 0,
+    "errores": 0,
+    "mediana_ms": 1018
+  },
+  "filas": [
+    {
+      "id": 1,
+      "esperado": "contradice",
+      "obtenido": "contradice",
+      "acierto": true,
+      "ms": 1945,
+      "modelo": "gemini-3.5-flash-lite",
+      "error": null,
+      "afirmaciones": [
+        {
+          "tipo": "caudal",
+          "texto": "El caudal del río Piura llegó a 1 267 metros cúbicos por segundo",
+          "lugar": "Piura",
+          "rio": "Piura",
+          "estacion": null,
+          "cifra": 1267,
+          "unidad": "m3/s",
+          "nivel": null,
+          "fecha": null,
+          "fuente": "Andina",
+          "verdict": "contradice",
+          "detail": "Última medición: Puente Eguiguren (Río Piura): 753 m³/s, bajando (10 de diciembre, 22:00); Puente Ñacara (Río Piura): 299 m³/s, subiendo (10 de diciembre, 21:00); Tambogrande (Río Piura): 626 m³/s, bajando (10 de diciembre, 21:00)."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "esperado": "no_verificable",
+      "obtenido": "no_verificable",
+      "acierto": true,
+      "ms": 1881,
+      "modelo": "gemini-3.5-flash-lite",
+      "error": null,
+      "afirmaciones": [
+        {
+          "tipo": "lluvia",
+          "texto": "SENAMHI anuncia 50 mm de lluvia para Piura este sábado",
+          "lugar": "Piura",
+          "rio": null,
+          "estacion": null,
+          "cifra": 50,
+          "unidad": "mm",
+          "nivel": null,
+          "fecha": "2026-12-12",
+          "fuente": "SENAMHI",
+          "verdict": "no_verificable",
+          "detail": "Aviso 510: «El sábado 12 de diciembre, se prevén acumulados de lluvia entre 20 y 90 mm/día en la costa norte, entre 10 y 50 mm/día en la sierra norte y valores entre 5 y 30 mm/día en la sierra centro.»"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "esperado": "contradice",
+      "obtenido": "contradice",
+      "acierto": true,
+      "ms": 1232,
+      "modelo": "gemini-3.5-flash-lite",
+      "error": null,
+      "afirmaciones": [
+        {
+          "tipo": "lluvia",
+          "texto": "Senamhi pronostica 300 mm de lluvia hoy en Piura",
+          "lugar": "Piura",
+          "rio": null,
+          "estacion": null,
+          "cifra": 300,
+          "unidad": "mm",
+          "nivel": null,
+          "fecha": "2026-12-10",
+          "fuente": "Senamhi",
+          "verdict": "contradice",
+          "detail": "SENAMHI prevé como máximo 100 mm por día. Aviso 506: «El jueves 10 de diciembre, se prevén acumulados de lluvia entre 12 y 100 mm/día en la costa norte, entre 5 y 50 mm/día en la sierra norte, y valores entre 5 y 30 mm/día en la sierra centro.»"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "esperado": "coincide",
+      "obtenido": "coincide",
+      "acierto": true,
+      "ms": 1072,
+      "modelo": "gemini-3.5-flash-lite",
+      "error": null,
+      "afirmaciones": [
+        {
+          "tipo": "aviso_lluvia",
+          "texto": "Alerta roja por lluvias hoy en Castilla según SENAMHI",
+          "lugar": "Castilla",
+          "rio": null,
+          "estacion": null,
+          "cifra": null,
+          "unidad": null,
+          "nivel": 4,
+          "fecha": "2026-12-10",
+          "fuente": "SENAMHI",
+          "verdict": "coincide",
+          "detail": "Jueves, 10 de diciembre: Castilla, extrema (aviso 506)."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "esperado": "contradice",
+      "obtenido": "contradice",
+      "acierto": true,
+      "ms": 981,
+      "modelo": "gemini-3.5-flash-lite",
+      "error": null,
+      "afirmaciones": [
+        {
+          "tipo": "aviso_lluvia",
+          "texto": "Alerta roja en Piura según SENAMHI",
+          "lugar": "Piura",
+          "rio": null,
+          "estacion": null,
+          "cifra": null,
+          "unidad": null,
+          "nivel": 4,
+          "fecha": "2026-12-11",
+          "fuente": "SENAMHI",
+          "verdict": "contradice",
+          "detail": "Viernes, 11 de diciembre: Piura, fuerte (aviso 506)."
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "esperado": "coincide",
+      "obtenido": "coincide",
+      "acierto": true,
+      "ms": 913,
+      "modelo": "gemini-3.5-flash-lite",
+      "error": null,
+      "afirmaciones": [
+        {
+          "tipo": "aviso_lluvia",
+          "texto": "Alerta naranja en Tumbes",
+          "lugar": "Tumbes",
+          "rio": null,
+          "estacion": null,
+          "cifra": null,
+          "unidad": null,
+          "nivel": 3,
+          "fecha": "2026-12-10",
+          "fuente": "Senamhi",
+          "verdict": "coincide",
+          "detail": "Jueves, 10 de diciembre: Tumbes, fuerte (aviso 506)."
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "esperado": "contradice",
+      "obtenido": "contradice",
+      "acierto": true,
+      "ms": 910,
+      "modelo": "gemini-3.5-flash-lite",
+      "error": null,
+      "afirmaciones": [
+        {
+          "tipo": "aviso_lluvia",
+          "texto": "Senamhi declara alerta roja en Huancabamba hoy",
+          "lugar": "Huancabamba",
+          "rio": null,
+          "estacion": null,
+          "cifra": null,
+          "unidad": null,
+          "nivel": 4,
+          "fecha": "2026-12-10",
+          "fuente": "Senamhi",
+          "verdict": "contradice",
+          "detail": "Jueves, 10 de diciembre: Huancabamba, fuerte (aviso 506)."
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "esperado": "coincide",
+      "obtenido": "coincide",
+      "acierto": true,
+      "ms": 900,
+      "modelo": "gemini-3.5-flash-lite",
+      "error": null,
+      "afirmaciones": [
+        {
+          "tipo": "aviso_lluvia",
+          "texto": "Alerta amarilla en Sóndor hoy por lluvias",
+          "lugar": "Sóndor",
+          "rio": null,
+          "estacion": null,
+          "cifra": null,
+          "unidad": null,
+          "nivel": 2,
+          "fecha": "2026-12-10",
+          "fuente": null,
+          "verdict": "coincide",
+          "detail": "Jueves, 10 de diciembre: Sóndor, moderada (aviso 506)."
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "esperado": "coincide",
+      "obtenido": "coincide",
+      "acierto": true,
+      "ms": 1351,
+      "modelo": "gemini-3.5-flash-lite",
+      "error": null,
+      "afirmaciones": [
+        {
+          "tipo": "alerta_rio",
+          "texto": "El Chira está en alerta roja en el puente Simón Rodríguez",
+          "lugar": null,
+          "rio": "Chira",
+          "estacion": "puente Simón Rodríguez",
+          "cifra": null,
+          "unidad": null,
+          "nivel": 4,
+          "fecha": "2026-12-10",
+          "fuente": null,
+          "verdict": "coincide",
+          "detail": "Pte. Simón Rodríguez (Río Chira): 1,430 m³/s, estable · alerta roja."
+        },
+        {
+          "tipo": "caudal",
+          "texto": "El Chira pasa los 1400 m3/s en el puente Simón Rodríguez",
+          "lugar": null,
+          "rio": "Chira",
+          "estacion": "puente Simón Rodríguez",
+          "cifra": 1400,
+          "unidad": "m3/s",
+          "nivel": null,
+          "fecha": "2026-12-10",
+          "fuente": null,
+          "verdict": "coincide",
+          "detail": "Pte. Simón Rodríguez (Río Chira): 1,430 m³/s, estable · alerta roja (10 de diciembre, 21:00)."
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "esperado": "sin_respaldo",
+      "obtenido": "sin_respaldo",
+      "acierto": true,
+      "ms": 1081,
+      "modelo": "gemini-3.5-flash-lite",
+      "error": null,
+      "afirmaciones": [
+        {
+          "tipo": "alerta_rio",
+          "texto": "El río Tumbes se encuentra en alerta roja",
+          "lugar": "Tumbes",
+          "rio": "Tumbes",
+          "estacion": null,
+          "cifra": null,
+          "unidad": null,
+          "nivel": 4,
+          "fecha": null,
+          "fuente": "Senamhi",
+          "verdict": "sin_respaldo",
+          "detail": "Ninguna estación de ese río está en alerta: El Tigre (Río Tumbes): 459 m³/s, estable."
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "esperado": "sin_respaldo",
+      "obtenido": "sin_respaldo",
+      "acierto": true,
+      "ms": 945,
+      "modelo": "gemini-3.5-flash-lite",
+      "error": null,
+      "afirmaciones": [
+        {
+          "tipo": "alerta_rio",
+          "texto": "El río Piura en alerta roja en Tambogrande",
+          "lugar": "Tambogrande",
+          "rio": "Piura",
+          "estacion": null,
+          "cifra": null,
+          "unidad": null,
+          "nivel": 4,
+          "fecha": "2026-12-10",
+          "fuente": null,
+          "verdict": "sin_respaldo",
+          "detail": "Ninguna estación de ese río está en alerta: Puente Eguiguren (Río Piura): 753 m³/s, bajando; Puente Ñacara (Río Piura): 299 m³/s, subiendo; Salitral (Río Piura): 2.14 m, subiendo; Tambogrande (Río Piura): 626 m³/s, bajando."
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "esperado": "no_verificable",
+      "obtenido": "no_verificable",
+      "acierto": true,
+      "ms": 1016,
+      "modelo": "gemini-3.5-flash-lite",
+      "error": null,
+      "afirmaciones": [
+        {
+          "tipo": "otro",
+          "texto": "La quebrada San Francisco se desbordó en Chulucanas con 200 familias damnificadas",
+          "lugar": "Chulucanas",
+          "rio": null,
+          "estacion": null,
+          "cifra": 200,
+          "unidad": null,
+          "nivel": null,
+          "fecha": null,
+          "fuente": null,
+          "verdict": "no_verificable",
+          "detail": "Kausay solo contrasta avisos de lluvia y ríos de SENAMHI."
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "esperado": "no_verificable",
+      "obtenido": "no_verificable",
+      "acierto": true,
+      "ms": 935,
+      "modelo": "gemini-3.5-flash-lite",
+      "error": null,
+      "afirmaciones": [
+        {
+          "tipo": "otro",
+          "texto": "Inundacion en la carretera Piura-Chiclayo",
+          "lugar": "Piura",
+          "rio": null,
+          "estacion": null,
+          "cifra": null,
+          "unidad": null,
+          "nivel": null,
+          "fecha": null,
+          "fuente": null,
+          "verdict": "no_verificable",
+          "detail": "Kausay solo contrasta avisos de lluvia y ríos de SENAMHI."
+        },
+        {
+          "tipo": "otro",
+          "texto": "Inundacion en la carretera Piura-Chiclayo",
+          "lugar": "Chiclayo",
+          "rio": null,
+          "estacion": null,
+          "cifra": null,
+          "unidad": null,
+          "nivel": null,
+          "fecha": null,
+          "fuente": null,
+          "verdict": "no_verificable",
+          "detail": "Kausay solo contrasta avisos de lluvia y ríos de SENAMHI."
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "esperado": "no_verificable",
+      "obtenido": "no_verificable",
+      "acierto": true,
+      "ms": 855,
+      "modelo": "gemini-3.5-flash-lite",
+      "error": null,
+      "afirmaciones": [
+        {
+          "tipo": "otro",
+          "texto": "Corte de agua en todo Piura mañana por la lluvia",
+          "lugar": "Piura",
+          "rio": null,
+          "estacion": null,
+          "cifra": null,
+          "unidad": null,
+          "nivel": null,
+          "fecha": "2026-12-11",
+          "fuente": "EPS Grau",
+          "verdict": "no_verificable",
+          "detail": "Kausay solo contrasta avisos de lluvia y ríos de SENAMHI."
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "esperado": "no_verificable",
+      "obtenido": "no_verificable",
+      "acierto": true,
+      "ms": 829,
+      "modelo": "gemini-3.5-flash-lite",
+      "error": null,
+      "afirmaciones": [
+        {
+          "tipo": "aviso_lluvia",
+          "texto": "Senamhi anuncia alerta roja en Lima por lluvias",
+          "lugar": "Lima",
+          "rio": null,
+          "estacion": null,
+          "cifra": null,
+          "unidad": null,
+          "nivel": 4,
+          "fecha": null,
+          "fuente": "Senamhi",
+          "verdict": "no_verificable",
+          "detail": "No reconozco el lugar entre los distritos de Piura y Tumbes."
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "esperado": "sin_respaldo",
+      "obtenido": "sin_respaldo",
+      "acierto": true,
+      "ms": 1061,
+      "modelo": "gemini-3.5-flash-lite",
+      "error": null,
+      "afirmaciones": [
+        {
+          "tipo": "aviso_lluvia",
+          "texto": "Alerta roja en Sullana el 20 de diciembre",
+          "lugar": "Sullana",
+          "rio": null,
+          "estacion": null,
+          "cifra": null,
+          "unidad": null,
+          "nivel": 4,
+          "fecha": "2026-12-20",
+          "fuente": "Senamhi",
+          "verdict": "sin_respaldo",
+          "detail": "Sin aviso de lluvia para Sullana el domingo, 20 de diciembre."
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "esperado": "no_verificable",
+      "obtenido": "no_verificable",
+      "acierto": true,
+      "ms": 1025,
+      "modelo": "gemini-3.5-flash-lite",
+      "error": null,
+      "afirmaciones": [
+        {
+          "tipo": "aviso_lluvia",
+          "texto": "Alerta roja en Piura según Senamhi",
+          "lugar": "Piura",
+          "rio": null,
+          "estacion": null,
+          "cifra": null,
+          "unidad": null,
+          "nivel": 4,
+          "fecha": "2026-12-09",
+          "fuente": "Senamhi",
+          "verdict": "no_verificable",
+          "detail": "Kausay solo tiene los avisos vigentes, no los pasados."
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "esperado": "contradice",
+      "obtenido": "contradice",
+      "acierto": true,
+      "ms": 863,
+      "modelo": "gemini-3.5-flash-lite",
+      "error": null,
+      "afirmaciones": [
+        {
+          "tipo": "caudal",
+          "texto": "El río Chira llegó a 3000 m3/s en el puente Simón Rodríguez",
+          "lugar": "Piura",
+          "rio": "Chira",
+          "estacion": "puente Simón Rodríguez",
+          "cifra": 3000,
+          "unidad": "m3/s",
+          "nivel": null,
+          "fecha": "2026-12-10",
+          "fuente": null,
+          "verdict": "contradice",
+          "detail": "Última medición: Pte. Simón Rodríguez (Río Chira): 1,430 m³/s, estable · alerta roja (10 de diciembre, 21:00)."
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "esperado": "coincide",
+      "obtenido": "coincide",
+      "acierto": true,
+      "ms": 1018,
+      "modelo": "gemini-3.5-flash-lite",
+      "error": null,
+      "afirmaciones": [
+        {
+          "tipo": "caudal",
+          "texto": "Río Piura en Puente Eguiguren: 750 m3/s",
+          "lugar": "Piura",
+          "rio": "Piura",
+          "estacion": "Puente Eguiguren",
+          "cifra": 750,
+          "unidad": "m3/s",
+          "nivel": null,
+          "fecha": "2026-12-10",
+          "fuente": null,
+          "verdict": "coincide",
+          "detail": "Puente Eguiguren (Río Piura): 753 m³/s, bajando (10 de diciembre, 22:00)."
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "esperado": "no_verificable",
+      "obtenido": "no_verificable",
+      "acierto": true,
+      "ms": 1018,
+      "modelo": "gemini-3.5-flash-lite",
+      "error": null,
+      "afirmaciones": [
+        {
+          "tipo": "lluvia",
+          "texto": "80 mm de lluvia mañana en Sullana",
+          "lugar": "Sullana",
+          "rio": null,
+          "estacion": null,
+          "cifra": 80,
+          "unidad": "mm",
+          "nivel": null,
+          "fecha": "2026-12-11",
+          "fuente": "Senamhi",
+          "verdict": "no_verificable",
+          "detail": "Aviso 506: «El viernes 11 de diciembre, se prevén acumulados de lluvia entre 10 y 80 mm/día en la costa norte, entre 5 y 30 mm/día en la sierra norte, y valores entre 5 y 25 mm/día en la sierra centro.»"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "esperado": "contradice",
+      "obtenido": "contradice",
+      "acierto": true,
+      "ms": 1004,
+      "modelo": "gemini-3.5-flash-lite",
+      "error": null,
+      "afirmaciones": [
+        {
+          "tipo": "lluvia",
+          "texto": "SENAMHI anuncia 120 mm de lluvia mañana en Sullana",
+          "lugar": "Sullana",
+          "rio": null,
+          "estacion": null,
+          "cifra": 120,
+          "unidad": "mm",
+          "nivel": null,
+          "fecha": "2026-12-11",
+          "fuente": "SENAMHI",
+          "verdict": "contradice",
+          "detail": "SENAMHI prevé como máximo 80 mm por día. Aviso 506: «El viernes 11 de diciembre, se prevén acumulados de lluvia entre 10 y 80 mm/día en la costa norte, entre 5 y 30 mm/día en la sierra norte, y valores entre 5 y 25 mm/día en la sierra centro.»"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "esperado": "contradice",
+      "obtenido": "contradice",
+      "acierto": true,
+      "ms": 983,
+      "modelo": "gemini-3.5-flash-lite",
+      "error": null,
+      "afirmaciones": [
+        {
+          "tipo": "aviso_lluvia",
+          "texto": "Lluvia moderada hoy en Tumbes, según SENAMHI",
+          "lugar": "Tumbes",
+          "rio": null,
+          "estacion": null,
+          "cifra": null,
+          "unidad": null,
+          "nivel": 2,
+          "fecha": "2026-12-10",
+          "fuente": "SENAMHI",
+          "verdict": "contradice",
+          "detail": "Jueves, 10 de diciembre: Tumbes, fuerte (aviso 506)."
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "esperado": "coincide",
+      "obtenido": "coincide",
+      "acierto": true,
+      "ms": 1116,
+      "modelo": "gemini-3.5-flash-lite",
+      "error": null,
+      "afirmaciones": [
+        {
+          "tipo": "aviso_lluvia",
+          "texto": "Alerta roja en Castilla por lluvias hoy según Senamhi",
+          "lugar": "Castilla",
+          "rio": null,
+          "estacion": null,
+          "cifra": null,
+          "unidad": null,
+          "nivel": 4,
+          "fecha": "2026-12-10",
+          "fuente": "Senamhi",
+          "verdict": "coincide",
+          "detail": "Jueves, 10 de diciembre: Castilla, extrema (aviso 506)."
+        },
+        {
+          "tipo": "aviso_lluvia",
+          "texto": "Alerta roja en Veintiséis de Octubre por lluvias hoy según Senamhi",
+          "lugar": "Veintiséis de Octubre",
+          "rio": null,
+          "estacion": null,
+          "cifra": null,
+          "unidad": null,
+          "nivel": 4,
+          "fecha": "2026-12-10",
+          "fuente": "Senamhi",
+          "verdict": "coincide",
+          "detail": "Jueves, 10 de diciembre: Veintiséis de Octubre, extrema (aviso 506)."
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "esperado": "coincide",
+      "obtenido": "coincide",
+      "acierto": true,
+      "ms": 1274,
+      "modelo": "gemini-3.5-flash-lite",
+      "error": null,
+      "afirmaciones": [
+        {
+          "tipo": "aviso_lluvia",
+          "texto": "Alerta roja el sábado en Piura",
+          "lugar": "Piura",
+          "rio": null,
+          "estacion": null,
+          "cifra": null,
+          "unidad": null,
+          "nivel": 4,
+          "fecha": "2026-12-12",
+          "fuente": null,
+          "verdict": "coincide",
+          "detail": "Sábado, 12 de diciembre: Piura, extrema (aviso 510)."
+        },
+        {
+          "tipo": "aviso_lluvia",
+          "texto": "Alerta roja el sábado en Castilla",
+          "lugar": "Castilla",
+          "rio": null,
+          "estacion": null,
+          "cifra": null,
+          "unidad": null,
+          "nivel": 4,
+          "fecha": "2026-12-12",
+          "fuente": null,
+          "verdict": "coincide",
+          "detail": "Sábado, 12 de diciembre: Castilla, extrema (aviso 510)."
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "esperado": "coincide",
+      "obtenido": "coincide",
+      "acierto": true,
+      "ms": 1032,
+      "modelo": "gemini-3.5-flash-lite",
+      "error": null,
+      "afirmaciones": [
+        {
+          "tipo": "alerta_rio",
+          "texto": "El río Alamor está en alerta amarilla",
+          "lugar": null,
+          "rio": "Alamor",
+          "estacion": null,
+          "cifra": null,
+          "unidad": null,
+          "nivel": 2,
+          "fecha": "2026-12-10",
+          "fuente": null,
+          "verdict": "coincide",
+          "detail": "Alamor (Río Alamor): 234 m³/s, subiendo · alerta amarilla."
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "esperado": "sin_respaldo",
+      "obtenido": "sin_respaldo",
+      "acierto": true,
+      "ms": 978,
+      "modelo": "gemini-3.5-flash-lite",
+      "error": null,
+      "afirmaciones": [
+        {
+          "tipo": "alerta_rio",
+          "texto": "SENAMHI: el río Piura está en alerta naranja",
+          "lugar": "Piura",
+          "rio": "Piura",
+          "estacion": null,
+          "cifra": null,
+          "unidad": null,
+          "nivel": 3,
+          "fecha": "2026-12-10",
+          "fuente": "SENAMHI",
+          "verdict": "sin_respaldo",
+          "detail": "Ninguna estación de ese río está en alerta: Puente Eguiguren (Río Piura): 753 m³/s, bajando; Puente Ñacara (Río Piura): 299 m³/s, subiendo; Salitral (Río Piura): 2.14 m, subiendo; Tambogrande (Río Piura): 626 m³/s, bajando."
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "esperado": "contradice",
+      "obtenido": "contradice",
+      "acierto": true,
+      "ms": 910,
+      "modelo": "gemini-3.5-flash-lite",
+      "error": null,
+      "afirmaciones": [
+        {
+          "tipo": "caudal",
+          "texto": "El río Piura llegó a 2000 m3/s",
+          "lugar": "Piura",
+          "rio": "Piura",
+          "estacion": null,
+          "cifra": 2000,
+          "unidad": "m3/s",
+          "nivel": null,
+          "fecha": "2026-12-10",
+          "fuente": "Senamhi",
+          "verdict": "contradice",
+          "detail": "Última medición: Puente Eguiguren (Río Piura): 753 m³/s, bajando (10 de diciembre, 22:00); Puente Ñacara (Río Piura): 299 m³/s, subiendo (10 de diciembre, 21:00); Tambogrande (Río Piura): 626 m³/s, bajando (10 de diciembre, 21:00)."
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "esperado": "coincide",
+      "obtenido": "coincide",
+      "acierto": true,
+      "ms": 1684,
+      "modelo": "gemini-3.1-flash-lite",
+      "error": null,
+      "afirmaciones": [
+        {
+          "tipo": "aviso_lluvia",
+          "texto": "Alerta roja mañana en Ayabaca",
+          "lugar": "Ayabaca",
+          "rio": null,
+          "estacion": null,
+          "cifra": null,
+          "unidad": null,
+          "nivel": 4,
+          "fecha": "2026-12-11",
+          "fuente": null,
+          "verdict": "coincide",
+          "detail": "Viernes, 11 de diciembre: Ayabaca, extrema (aviso 506)."
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "esperado": "contradice",
+      "obtenido": "contradice",
+      "acierto": true,
+      "ms": 3155,
+      "modelo": "gemini-3.1-flash-lite",
+      "error": null,
+      "afirmaciones": [
+        {
+          "tipo": "aviso_lluvia",
+          "texto": "Hoy no hay alerta por lluvias en Piura",
+          "lugar": "Piura",
+          "rio": null,
+          "estacion": null,
+          "cifra": null,
+          "unidad": null,
+          "nivel": 0,
+          "fecha": "2026-12-10",
+          "fuente": null,
+          "verdict": "contradice",
+          "detail": "Jueves, 10 de diciembre: Piura, extrema (aviso 506)."
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "esperado": "contradice",
+      "obtenido": "contradice",
+      "acierto": true,
+      "ms": 2902,
+      "modelo": "gemini-3.1-flash-lite",
+      "error": null,
+      "afirmaciones": [
+        {
+          "tipo": "alerta_rio",
+          "texto": "El río Chira está normal, sin alerta",
+          "lugar": null,
+          "rio": "Chira",
+          "estacion": null,
+          "cifra": null,
+          "unidad": null,
+          "nivel": 0,
+          "fecha": "2026-12-10",
+          "fuente": null,
+          "verdict": "contradice",
+          "detail": "Pte. Simón Rodríguez (Río Chira): 1,430 m³/s, estable · alerta roja."
+        }
+      ]
+    }
+  ]
+}

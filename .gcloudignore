@@ -1,0 +1,8 @@
+# Solo se sube lo que necesita el contenedor del verificador.
+*
+!Dockerfile
+!package.json
+!official-domain.mjs
+!gemini.mjs
+!verifier.mjs
+!verifier-server.mjs

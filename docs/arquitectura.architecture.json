@@ -2,31 +2,47 @@
   "schema_version": 1,
   "diagram_type": "architecture",
   "meta": {
-    "title": "Arquitectura de Kausay v0.6",
-    "quality_profile": "showcase"
+    "title": "Arquitectura de Kausay",
+    "quality_profile": "showcase",
+    "views": [
+      { "id": "publicacion", "label": "Publicación revisada", "focus": ["senamhi", "pnda", "recolector", "explicacion", "edicion", "revision", "hosting"], "note": "De SENAMHI y la PNDA a una edición que aprueba una persona." },
+      { "id": "verificacion", "label": "¿Es cierto?", "focus": ["pagina", "hosting", "verificador", "gemini"], "note": "Gemini extrae las afirmaciones; el código las compara con la edición y da el veredicto." },
+      { "id": "lectura", "label": "Lectura sin servidor", "focus": ["hosting", "pagina", "geoperu"], "note": "Sitio estático en CDN; sin conexión queda la última edición guardada." }
+    ]
   },
   "components": [
-    { "id": "browser", "type": "frontend", "label": "Navegador", "sublabel": "public/app.js", "pos": [40, 260], "size": [150, 64] },
-    { "id": "tiles", "type": "external", "label": "OSM + relieve", "sublabel": "teselas", "pos": [40, 90], "size": [150, 64] },
-    { "id": "server", "type": "backend", "label": "server.mjs", "sublabel": "127.0.0.1:4321", "pos": [300, 260], "size": [150, 64] },
-    { "id": "conn", "type": "backend", "label": "Conector SENAMHI", "sublabel": "senamhi.mjs", "pos": [560, 260], "size": [160, 64] },
-    { "id": "wms", "type": "backend", "label": "Proxy WMS", "sublabel": "map-wms-proxy.mjs", "pos": [560, 90], "size": [160, 64] },
-    { "id": "store", "type": "database", "label": "Archivo manual", "sublabel": "model.mjs → store.json", "pos": [290, 420], "size": [170, 64] },
-    { "id": "cache", "type": "database", "label": "Copia oficial", "sublabel": "senamhi-cache / archive", "pos": [555, 420], "size": [170, 64] },
-    { "id": "api", "type": "external", "label": "API SENAMHI", "sublabel": "weather-warnings", "pos": [840, 260], "size": [150, 64] },
-    { "id": "idesep", "type": "external", "label": "IDESEP SENAMHI", "sublabel": "mapas WMS", "pos": [840, 90], "size": [150, 64] }
+    { "id": "gemini", "type": "external", "label": "Gemini API", "sublabel": "gemini-3.5-flash-lite", "brand": "google-gemini", "pos": [610, 30], "size": [150, 64] },
+    { "id": "explicacion", "type": "security", "label": "Explicación llana", "sublabel": "explain + validator", "pos": [256, 170], "size": [150, 64] },
+    { "id": "verificador", "type": "backend", "label": "Verificador", "sublabel": "Cloud Run", "pos": [964, 170], "size": [150, 64] },
+    { "id": "geoperu", "type": "external", "label": "Geo Perú · CENEPRED", "sublabel": "WMS inundación El Niño", "pos": [1200, 170], "size": [150, 64] },
+    { "id": "senamhi", "type": "external", "label": "SENAMHI", "sublabel": "avisos, polígonos y ríos", "pos": [20, 350], "size": [150, 64] },
+    { "id": "recolector", "type": "backend", "label": "Recolector", "sublabel": "collect-edition.mjs", "pos": [256, 350], "size": [150, 64] },
+    { "id": "edicion", "type": "database", "label": "Edición candidata", "sublabel": ".kausay/candidates", "pos": [492, 350], "size": [150, 64] },
+    { "id": "revision", "type": "security", "label": "Revisión humana", "sublabel": "release approve", "pos": [728, 350], "size": [150, 64] },
+    { "id": "hosting", "type": "cloud", "label": "Firebase Hosting", "sublabel": "site/ · data/v1", "brand": "firebase", "pos": [964, 350], "size": [150, 64] },
+    { "id": "pagina", "type": "frontend", "label": "Página del distrito", "sublabel": "teléfono · sin conexión", "pos": [1200, 350], "size": [150, 64] },
+    { "id": "pnda", "type": "external", "label": "Datos abiertos PNDA", "sublabel": "INDECI, SUNASS, GORE", "pos": [20, 530], "size": [150, 64] }
   ],
   "boundaries": [
-    { "kind": "region", "label": "Servidor local", "wraps": ["server", "conn", "wms", "store", "cache"] }
+    { "kind": "region", "label": "PC en Perú · publicación", "wraps": ["explicacion", "recolector", "edicion", "revision"] },
+    { "kind": "region", "label": "Google Cloud", "wraps": ["verificador", "hosting"] }
   ],
   "connections": [
-    { "id": "browser-server", "from": "browser", "to": "server", "label": "HTTP local", "variant": "emphasis" },
-    { "id": "browser-tiles", "from": "browser", "to": "tiles", "label": "teselas", "variant": "dashed", "fromSide": "top", "toSide": "bottom" },
-    { "id": "server-conn", "from": "server", "to": "conn", "label": "snapshot" },
-    { "id": "conn-api", "from": "conn", "to": "api", "label": "cada 15 min", "variant": "emphasis" },
-    { "id": "conn-cache", "from": "conn", "to": "cache", "label": "escritura atómica", "fromSide": "bottom", "toSide": "top", "labelDy": 24 },
-    { "id": "server-wms", "from": "server", "to": "wms", "label": "/api/map-wms", "fromSide": "top", "toSide": "left" },
-    { "id": "wms-idesep", "from": "wms", "to": "idesep", "label": "PNG" },
-    { "id": "server-store", "from": "server", "to": "store", "label": "/api/events", "fromSide": "bottom", "toSide": "top", "labelDy": 24 }
+    { "id": "senamhi-recolector", "from": "senamhi", "to": "recolector", "label": "15 min", "variant": "emphasis" },
+    { "id": "recolector-edicion", "from": "recolector", "to": "edicion", "label": "SHA-256", "variant": "emphasis" },
+    { "id": "edicion-revision", "from": "edicion", "to": "revision", "label": "revisar", "variant": "emphasis" },
+    { "id": "revision-hosting", "from": "revision", "to": "hosting", "label": "deploy", "variant": "emphasis" },
+    { "id": "hosting-pagina", "from": "hosting", "to": "pagina", "label": "HTTPS", "variant": "emphasis" },
+    { "id": "pnda-recolector", "from": "pnda", "to": "recolector", "label": "antecedentes", "variant": "dashed" },
+    { "id": "recolector-explicacion", "from": "recolector", "to": "explicacion", "label": "nivel y lugar" },
+    { "id": "explicacion-gemini", "from": "explicacion", "to": "gemini", "label": "redacta" },
+    { "id": "verificador-gemini", "from": "verificador", "to": "gemini", "label": "extrae afirmaciones" },
+    { "id": "hosting-verificador", "from": "hosting", "to": "verificador", "label": "/api/verificar" },
+    { "id": "pagina-geoperu", "from": "pagina", "to": "geoperu", "label": "imagen WMS", "variant": "dashed" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Lectura", "items": ["Sitio estático en CDN, sin servidor ni base de datos", "El service worker guarda la última edición sin conexión"] },
+    { "dot": "emerald", "title": "Publicación", "items": ["Recolector en una PC en Perú cada 15 minutos", "Ninguna edición sale sin aprobación ligada a su SHA-256", "PNDA: daños, decretos y dengue por distrito"] },
+    { "dot": "rose", "title": "IA con límites", "items": ["Gemini lee y redacta; el código decide nivel y veredicto", "Todo texto pasa el validador o queda la plantilla", "Banco de 30 mensajes: 30/30, cero «coincide» falsos"] }
   ]
 }

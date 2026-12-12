@@ -13,7 +13,7 @@ export const typeOf = file => TYPES[path.extname(file)] || 'application/octet-st
 
 // Ruta pública → archivo del proyecto. La página pública no necesita nada más.
 const shared = ['official-domain.mjs', 'geo.mjs'];
-const publicFiles = ['index.html', 'app.js', 'official-forecasts.js', 'district-map.js', 'icons.js', 'styles.css', 'favicon.svg', 'sw.js', 'widget.html', 'widget.js', 'fonts/atkinson-400.woff2', 'fonts/atkinson-700.woff2'];
+const publicFiles = ['index.html', 'app.js', 'official-forecasts.js', 'verify.js', 'district-map.js', 'icons.js', 'styles.css', 'favicon.svg', 'sw.js', 'widget.html', 'widget.js', 'fonts/atkinson-400.woff2', 'fonts/atkinson-700.woff2'];
 export const PUBLIC_ASSETS = Object.fromEntries([...publicFiles.map(f => [f, 'public/' + f]), ...shared.map(f => [f, f])]);
 export const DISABLED = { status: 'disabled', stale: true, items: [], stations: [], warnings: [], lastSuccessAt: null, lastAttemptAt: null, error: 'Consulta desactivada en este entorno.' };
 
@@ -43,13 +43,15 @@ export async function loadDistricts(file = path.join(root, 'data', 'districts.js
 }
 
 const health = s => ({ status: s.status, stale: s.stale, lastSuccessAt: s.lastSuccessAt, lastAttemptAt: s.lastAttemptAt, error: s.error });
-export function buildPublicFiles({ official, rivers, districts, sources = [], mode, now = Date.now(), siteUrl = '' }) {
-  const state = { version: VERSION, mode, generatedAt: new Date(now).toISOString(), avisos: health(official), rios: health(rivers) };
+const NO_AID = { estado: 'sin_consulta', consultadoEn: null, fuente: 'https://cercaperu.com', puntos: [] };
+export function buildPublicFiles({ official, rivers, nowcast = null, aid = NO_AID, districts, sources = [], mode, now = Date.now(), siteUrl = '' }) {
+  const state = { version: VERSION, mode, generatedAt: new Date(now).toISOString(), avisos: health(official), rios: health(rivers), ...(nowcast ? { ahora: health(nowcast) } : {}) };
   return {
-    'edicion.json': JSON.stringify({ avisos: official, rios: rivers, estado: state }),
+    'edicion.json': JSON.stringify({ avisos: official, rios: rivers, ahora: nowcast, estado: state }),
     'avisos.json': JSON.stringify(official),
     'rios.json': JSON.stringify(rivers),
     'fuentes.json': JSON.stringify(sources),
+    'ayuda.json': JSON.stringify(aid),
     'estado.json': JSON.stringify(state),
     'boletin.txt': bulletinText({ items: official.items, districts, stations: rivers.stations, now, url: siteUrl, updatedAt: official.lastSuccessAt, stale: isOutdated(official, now) }),
     'avisos.csv': districtCsv({ items: official.items, districts, now, stale: isOutdated(official, now) })

@@ -4,8 +4,14 @@ import { gzipSync } from 'node:zlib';
 import path from 'node:path';
 import { createSenamhiConnector, REFRESH_MS } from './senamhi.mjs';
 import { createRiversConnector } from './rivers.mjs';
+import { createNowcastConnector } from './nowcasting.mjs';
 import { officialCsv } from './official-domain.mjs';
 import { root, PUBLIC_ASSETS, DISABLED, typeOf, loadDistricts, loadSources, buildPublicFiles, writeDataFiles } from './public-data.mjs';
+import { createVerifyHandler } from './verifier-server.mjs';
+import { createExplainer } from './explain.mjs';
+import { fetchCollectionPoints } from './cercaperu.mjs';
+
+try { process.loadEnvFile(path.join(root, '.env')); } catch { /* sin .env: se usan las variables del sistema (GEMINI_API_KEY) */ }
 
 // KAUSAY_PUBLIC=1 o --public: sin /api, con caché y compresión para tráfico masivo.
 const isPublic = process.env.KAUSAY_PUBLIC === '1' || process.argv.includes('--public');
@@ -21,6 +27,9 @@ const sources = await loadSources();
 const { districts, files: districtFiles } = await loadDistricts();
 const official = collect ? await createSenamhiConnector({ cachePath: path.join(dataDir, 'senamhi-cache.json'), districts }) : null;
 const rivers = collect ? await createRiversConnector({ cachePath: path.join(dataDir, 'rivers-cache.json') }) : null;
+const nowcast = collect ? await createNowcastConnector({ cachePath: path.join(dataDir, 'nowcast-cache.json') }) : null;
+const explainer = createExplainer({ cachePath: path.join(dataDir, 'explicaciones.json') });
+let aid; // acopios de CercaPerú de la última consulta; sin consulta, buildPublicFiles publica la lista vacía
 
 const COMPRESSIBLE = /^(text\/|application\/json|image\/svg)/;
 const pack = (body, type) => ({ body: Buffer.from(body), gz: COMPRESSIBLE.test(type) ? gzipSync(body) : null, type });
@@ -34,7 +43,7 @@ const assetMemory = new Map();
 let live = null;
 function liveData() {
   if (!live || Date.now() - live.at > 30000) {
-    const raw = buildPublicFiles({ official: official?.snapshot() ?? DISABLED, rivers: rivers?.snapshot() ?? DISABLED, districts, sources, mode: isPublic ? 'public' : 'local', siteUrl: process.env.KAUSAY_URL || '' });
+    const raw = buildPublicFiles({ official: official ? explainer.apply(official.snapshot()) : DISABLED, rivers: rivers?.snapshot() ?? DISABLED, nowcast: nowcast?.snapshot() ?? null, aid, districts, sources, mode: isPublic ? 'public' : 'local', siteUrl: process.env.KAUSAY_URL || '' });
     live = { at: Date.now(), raw, packed: Object.fromEntries(Object.entries(raw).map(([name, body]) => [name, pack(body, typeOf(name))])) };
   }
   return live;
@@ -53,7 +62,11 @@ function send(req, res, file, cache) {
 const json = (res, code, body) => { res.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }); res.end(JSON.stringify(body)); };
 const csp = frames => `default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data: https://idesep.senamhi.gob.pe https://espacialg.geoperu.gob.pe; worker-src 'self'; frame-ancestors ${frames}; base-uri 'none'; form-action 'self'`;
 
+// El verificador local contrasta con la misma edición que sirve esta página.
+const verify = createVerifyHandler({ loadEdition: async () => ({ edition: JSON.parse(liveData().raw['edicion.json']), districts }), siteUrl: process.env.KAUSAY_URL || '' });
+
 async function localApi(req, res, url) {
+  if (url.pathname === '/api/verificar') return verify(req, res);
   if (req.method === 'GET' && url.pathname === '/api/official-archive') {
     const archive = official ? official.exportArchive() : { schema: 1, records: {} };
     let records = Object.values(archive.records);
@@ -100,7 +113,9 @@ server.on('error', error => { console.error(error.code === 'EADDRINUSE' ? `El pu
 
 // Una sola consulta a SENAMHI cada 15 minutos, sin importar cuántas personas visiten la página.
 async function refreshAll() {
-  await Promise.allSettled([official.refresh(), rivers.refresh()]);
+  const [, , , found] = await Promise.allSettled([official.refresh(), rivers.refresh(), nowcast.refresh(), fetchCollectionPoints({ districts, cachePath: path.join(dataDir, 'cercaperu-cache.json') })]);
+  if (found.status === 'fulfilled') aid = found.value;
+  await explainer.update(official.snapshot()).catch(error => console.error('No se pudieron preparar las explicaciones: ' + error.message));
   live = null;
   if (dist) await writeDataFiles(dist, { ...liveData().raw, ...districtFiles }).catch(error => console.error('No se pudo actualizar la exportación: ' + error.message));
 }

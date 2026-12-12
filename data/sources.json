@@ -36,6 +36,18 @@
     "integration": "Consulta manual; automatización sin validar"
   },
   {
+    "id": "senamhi-nowcasting",
+    "name": "SENAMHI · Próximas 2 horas",
+    "role": "Lluvia inmediata",
+    "kind": "Oficial",
+    "priority": "Esencial",
+    "coverage": "Nacional",
+    "url": "https://www.senamhi.gob.pe/main.php?dp=piura&p=reportes-nowcasting",
+    "description": "Reporte cada 10 minutos con la lluvia actual y el pronóstico a 1 y 2 horas por distrito. Es un pronóstico de muy corto plazo, no un aviso.",
+    "access": "API JSON",
+    "integration": "Automática cada 15 minutos"
+  },
+  {
     "id": "senamhi-dz1",
     "name": "SENAMHI · Dirección Zonal 1",
     "role": "Lluvias y ríos",
@@ -154,5 +166,17 @@
     "description": "Riesgo de inundación por lluvias asociadas a El Niño, elaborado por CENEPRED y publicado en Geo Perú como servicio de mapas.",
     "access": "Imagen WMS",
     "integration": "Mapa por distrito al abrir el panel"
+  },
+  {
+    "id": "cercaperu",
+    "name": "CercaPerú",
+    "role": "Puntos de acopio",
+    "kind": "Ciudadana",
+    "priority": "Apoyo",
+    "coverage": "Nacional",
+    "url": "https://cercaperu.com/",
+    "description": "Iniciativa ciudadana independiente. Kausay muestra sus puntos de acopio activos en Piura y Tumbes, sin datos de contacto; la ficha completa está en CercaPerú.",
+    "access": "API JSON",
+    "integration": "Con cada edición"
   }
 ]

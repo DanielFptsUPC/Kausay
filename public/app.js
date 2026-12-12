@@ -1,11 +1,12 @@
 import { initOfficialForecasts } from './official-forecasts.js';
 import { icon, hydrateIcons } from './icons.js';
+import { initVerifier } from './verify.js';
 const $ = selector => document.querySelector(selector);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 const safeUrl = value => { try { const url = new URL(value); return ['https:', 'http:'].includes(url.protocol) ? esc(url.href) : '#'; } catch { return '#'; } };
 
 // Cada pestaña tiene su dirección (#avisos, #fuentes…): el botón atrás y los enlaces funcionan.
-const ROUTES = { avisos: 'forecasts', fuentes: 'sources', proyecto: 'about' };
+const ROUTES = { avisos: 'forecasts', verificar: 'check', fuentes: 'sources', proyecto: 'about' };
 function showView(moveFocus) {
   const view = ROUTES[location.hash.slice(1)] || 'forecasts';
   document.querySelectorAll('[data-view]').forEach(link => {
@@ -36,6 +37,7 @@ window.addEventListener('hashchange', () => showView(true));
 showView(false);
 hydrateIcons();
 initOfficialForecasts();
+initVerifier();
 loadSources();
 // Sin service worker la página funciona igual; solo pierde la copia sin conexión.
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});

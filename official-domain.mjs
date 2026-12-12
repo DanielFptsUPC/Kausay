@@ -134,3 +134,11 @@ export function floodMapUrl(box,width=640){
  for(const[key,v]of Object.entries({service:'WMS',request:'GetMap',version:'1.1.1',layers:'peru_inundacion_elnino_group_',styles:'',format:'image/png',transparent:'false',bgcolor:'0xFFFFFF',srs:'EPSG:4326',bbox:[w,s,e,n].map(x=>x.toFixed(4)).join(','),width:String(width),height:String(height)}))url.searchParams.set(key,v);
  return url.href;
 }
+// Lluvia de las próximas 2 horas en un distrito: solo los horizontes que aún no pasaron (10 min de margen).
+export const NOWCAST_GRACE_MS=10*60*1000;
+export function districtNowcast(ahora,id,now=Date.now()){
+ const hits=(ahora?.horizons||[]).filter(h=>h.districts?.[id]&&Date.parse(h.validAt)+NOWCAST_GRACE_MS>now).map(h=>({kind:h.kind,at:h.validAt,level:h.districts[id]}));
+ if(!hits.length)return null;
+ const level=Math.max(...hits.map(h=>h.level));
+ return{level,name:LEVELS[level],hits,advice:ahora.advice?.[level]||'',emittedAt:ahora.emittedAt,sourceUrl:ahora.sourceUrl};
+}

@@ -17,6 +17,7 @@
   <a class="brand" href="./" aria-label="Kausay, inicio"><span class="brand-icon"><span data-icon="waves"></span></span>kausay<span class="brand-dot">.</span></a>
   <nav aria-label="Secciones">
     <a class="nav-button active" href="#avisos" data-view="forecasts" aria-current="page">Avisos</a>
+    <a class="nav-button" href="#verificar" data-view="check">¿Es cierto?</a>
     <a class="nav-button" href="#fuentes" data-view="sources">Fuentes</a>
     <a class="nav-button" href="#proyecto" data-view="about">Proyecto</a>
   </nav>
@@ -34,6 +35,7 @@
     <button type="button" class="icon-button" id="locate" aria-label="Usar mi ubicación"><span data-icon="locate"></span></button>
   </div>
   <p id="official-status" class="connection-status" role="status">Consultando SENAMHI…</p>
+  <div id="nowcast" aria-live="polite"></div>
   <div id="outlook" class="outlook" aria-live="polite"><div class="skeleton-card" aria-hidden="true"><div class="skeleton-bar"></div><div class="skeleton-line wide"></div><div class="skeleton-line short"></div></div></div>
   <div class="share-row">
     <a id="share-whatsapp" class="primary" href="https://wa.me/" target="_blank" rel="noopener noreferrer"><span data-icon="share"></span>WhatsApp</a>
@@ -47,6 +49,11 @@
   <section id="background-section" class="background" aria-labelledby="background-title" hidden>
     <h2 id="background-title">Antecedentes</h2>
     <ul id="background" class="background-list"></ul>
+  </section>
+  <section id="aid-section" class="background" aria-labelledby="aid-title" hidden>
+    <h2 id="aid-title">Puntos de acopio</h2>
+    <ul id="aid-list" class="aid-list"></ul>
+    <a id="aid-link" class="text-link" href="https://cercaperu.com/" target="_blank" rel="noopener noreferrer">CercaPerú<span data-icon="external"></span></a>
   </section>
   <details id="flood-panel" class="disclosure">
     <summary>Riesgo de inundación con El Niño</summary>
@@ -82,6 +89,19 @@
       <a href="https://www.senamhi.gob.pe/main.php?dp=piura&amp;p=reportes-nowcasting" target="_blank" rel="noopener noreferrer">Muy corto plazo · Piura y Tumbes<span data-icon="external"></span></a>
     </div>
   </details>
+</section>
+
+<!-- Verificador -->
+<section id="check-view" class="view" hidden>
+  <h1 class="page-title" tabindex="-1">¿Es cierto?</h1>
+  <form id="check-form" class="check-form">
+    <label for="check-text">Mensaje</label>
+    <textarea id="check-text" rows="6" maxlength="2000"></textarea>
+    <label for="check-image">Captura</label>
+    <input id="check-image" type="file" accept="image/jpeg,image/png,image/webp">
+    <button type="submit" id="check-submit" class="primary">Verificar</button>
+  </form>
+  <div id="check-result" aria-live="polite"></div>
 </section>
 
 <!-- Fuentes -->

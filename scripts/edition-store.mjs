@@ -5,7 +5,7 @@ import { root } from '../public-data.mjs';
 
 export const stateDir = path.resolve(process.env.KAUSAY_STATE_DIR || path.join(root, '.kausay'));
 const digest = body => createHash('sha256').update(body).digest('hex');
-const filenames = ['antecedentes.json', 'avisos.csv', 'avisos.json', 'boletin.txt', 'distritos.json', 'edicion.json', 'estado.json', 'fuentes.json', 'limites.json', 'rios.json'];
+const filenames = ['antecedentes.json', 'avisos.csv', 'avisos.json', 'ayuda.json', 'boletin.txt', 'distritos.json', 'edicion.json', 'estado.json', 'fuentes.json', 'limites.json', 'rios.json'];
 
 export async function writePrivateFile(file, body) {
   await mkdir(path.dirname(file), { recursive: true });

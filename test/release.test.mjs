@@ -33,6 +33,10 @@ test('la entrega requiere una aprobación vigente y conserva los datos exactos d
     const config = JSON.parse(await readFile(path.join(folder, 'wrangler.json'), 'utf8'));
     assert.deepEqual(config.assets, { directory: './site', html_handling: 'none' });
     assert.equal(await readFile(path.join(folder, 'site', '_redirects'), 'utf8'), '/ /index.html 200\n');
+    const firebase = JSON.parse(await readFile(path.join(folder, 'firebase.json'), 'utf8')).hosting;
+    assert.equal(firebase.public, 'site');
+    assert.deepEqual(firebase.rewrites, [{ source: '/api/verificar', run: { serviceId: 'kausay-verificador', region: 'us-central1' } }]);
+    assert.match(firebase.headers[0].headers.find(h => h.key === 'Content-Security-Policy').value, /connect-src 'self'/);
     const published = path.join(folder, 'site', 'data', 'v1');
     assert.equal(await readFile(path.join(published, 'edicion.json'), 'utf8'), files['edicion.json']);
     assert.equal(JSON.parse(await readFile(path.join(published, 'publicacion.json'), 'utf8')).id, id);

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="generator" content="archify 2.16.0-dev.0">
-  <title>Arquitectura de Kausay v0.6 Diagram</title>
+  <title>Arquitectura de Kausay Diagram</title>
   <script>
     // Resolve the theme before first paint so light-preference users don't
     // see a dark flash. The toolbar script below re-applies with UI state.
@@ -4948,11 +4948,11 @@
            data-preset-badge-blueprint="BLUEPRINT / REV 01"
            data-preset-badge-editorial="EDITORIAL / FIELD NOTE">
         <div class="pulse-dot"></div>
-        <h1>Arquitectura de Kausay v0.6</h1>
+        <h1>Arquitectura de Kausay</h1>
       </div>
     </div>
 
-    <script id="archify-guided-views-data" type="application/json">[]</script>
+    <script id="archify-guided-views-data" type="application/json">[{"id":"publicacion","label":"Publicación revisada","focus":["senamhi","pnda","recolector","explicacion","edicion","revision","hosting"],"note":"De SENAMHI y la PNDA a una edición que aprueba una persona."},{"id":"verificacion","label":"¿Es cierto?","focus":["pagina","hosting","verificador","gemini"],"note":"Gemini extrae las afirmaciones; el código las compara con la edición y da el veredicto."},{"id":"lectura","label":"Lectura sin servidor","focus":["hosting","pagina","geoperu"],"note":"Sitio estático en CDN; sin conexión queda la última edición guardada."}]</script>
 
     <script id="archify-i18n-data" type="application/json">{"locale":"en","messages":{"viewer.kind.frontend":"Frontend","viewer.kind.backend":"Backend","viewer.kind.database":"Database","viewer.kind.cloud":"Cloud","viewer.kind.security":"Security","viewer.kind.messagebus":"Message bus","viewer.kind.external":"External","viewer.kind.neutral":"Neutral","viewer.kind.node":"Node","viewer.kind.start":"Start","viewer.kind.active":"Active","viewer.kind.waiting":"Waiting","viewer.kind.decision":"Decision","viewer.kind.success":"Success","viewer.kind.failure":"Failure","viewer.toolbar.actions":"Diagram actions","viewer.theme.toggle.title":"Toggle theme (T)","viewer.theme.toggle":"Toggle color theme","viewer.theme.dark":"Dark","viewer.theme.light":"Light","viewer.preset.choose.title":"Choose visual style (S cycles)","viewer.preset.choose":"Choose visual style","viewer.preset.style":"Style","viewer.preset.menu":"Visual style","viewer.preset.identity":"Visual identity","viewer.preset.cycles":"S cycles","viewer.preset.classic":"Classic","viewer.preset.classic.short":"Classic","viewer.preset.classic.hint":"Stable technical default","viewer.preset.flow":"Signal Flow","viewer.preset.flow.short":"Flow","viewer.preset.flow.hint":"Motion-forward presentation","viewer.preset.blueprint":"Blueprint","viewer.preset.blueprint.hint":"Engineering review","viewer.preset.editorial":"Editorial","viewer.preset.editorial.hint":"Publication and launch notes","viewer.preset.badge.signalFlow":"SIGNAL FLOW","viewer.preset.badge.blueprint":"BLUEPRINT / REV 01","viewer.preset.badge.editorial":"EDITORIAL / FIELD NOTE","viewer.preset.badge.editorialPlate":"ARCHIFY / PLATE 04","viewer.preset.current":"Visual style: {style}. Choose visual style","viewer.motion.live":"Live","viewer.motion.still":"Still","viewer.motion.pause":"Pause motion","viewer.motion.resume":"Resume motion","viewer.motion.reduced":"Motion paused by reduced-motion preference","viewer.motion.hidden":"Motion paused while this page is hidden","viewer.motion.yielding":"Pause motion; currently yielding to {owner}","viewer.motion.yielding.title":"Live preview enabled · yielding to {owner}","viewer.owner.story":"the guided story","viewer.owner.chapter":"the active chapter","viewer.owner.chapterPreview":"the chapter delta preview","viewer.owner.handoff":"the chapter handoff","viewer.owner.route":"Route Probe","viewer.owner.lens":"Semantic Lens","viewer.owner.relationship":"Relationship Preview","viewer.owner.intent":"Intent Trace","viewer.owner.focus":"semantic focus","viewer.owner.legend":"legend preview","viewer.owner.reader":"reader interaction","viewer.present.enter":"Enter presentation stage","viewer.present.enter.title":"Presentation stage (F)","viewer.present.exit":"Exit presentation stage","viewer.present.exit.title":"Exit presentation stage (F or Escape)","viewer.present.present":"Present","viewer.present.exit.label":"Exit","viewer.export.button":"Export","viewer.export.button.title":"Export diagram (E)","viewer.export.diagram":"Export diagram","viewer.export.menu":"Export","viewer.export.subtitle":"Portable, clean outputs","viewer.export.share":"Share","viewer.export.shareCard":"Share Card","viewer.export.routeShareCard":"Route Share Card","viewer.export.reachShareCard":"Reach Share Card","viewer.export.copyShareCard":"Copy Share Card","viewer.export.copyDiagram":"Copy diagram","viewer.export.clipboardPng":"PNG to clipboard","viewer.export.raster":"Raster images","viewer.export.image":"Image","viewer.export.lossless":"Lossless image","viewer.export.compact":"Compact image","viewer.export.modern":"Modern image","viewer.export.vectorMotion":"Vector and motion","viewer.export.vectorMotion.heading":"Vector \u0026 motion","viewer.export.editable":"Editable vector","viewer.export.motion6s":"6s motion","viewer.export.unsupported":"Not supported by this browser","viewer.export.clipboardUnsupported":"Clipboard image write not supported by this browser","viewer.export.clipboardUnsupported.period":"Clipboard image write not supported by this browser.","viewer.export.clipboardUnsupported.short":"Clipboard image write not supported in this browser.","viewer.export.motionUnavailable":"Motion capture unavailable in this browser","viewer.export.webmUnavailable":"WebM unavailable in this browser","viewer.export.failed":"Export failed: {message}","viewer.export.unknownVariant":"Unknown Share Card variant: {variant}","viewer.export.routeRequired":"Trace a route before exporting a Route Share Card","viewer.export.reachRequired":"Trace authored reach before exporting a Reach Share Card","viewer.export.unknown":"unknown","viewer.export.routeFailed":"Route Share Card export failed: {message}","viewer.export.reachFailed":"Reach Share Card export failed: {message}","viewer.export.copyFailed":"Copy failed: {message}","viewer.export.copiedPng":"Copied PNG to clipboard","viewer.export.copiedShare":"Copied Share Card","viewer.export.downloadedShare":"Downloaded Share Card","viewer.export.downloadedRoute":"Downloaded Route Share Card","viewer.export.downloadedReach":"Downloaded Reach Share Card","viewer.export.downloadedWebm":"Downloaded WebM","viewer.export.recording":"Recording 6 seconds of motion…","viewer.export.card.routeSummary.one":"Route: {source} → {target} · {count} directed hop","viewer.export.card.routeSummary.other":"Route: {source} → {target} · {count} directed hops","viewer.export.card.reachSummary":"Authored {direction} from {origin} · {nodes} · {links} · max {hops}","viewer.export.card.node.one":"{count} node","viewer.export.card.node.other":"{count} nodes","viewer.export.card.link.one":"{count} link","viewer.export.card.link.other":"{count} links","viewer.export.card.hop.one":"{count} hop","viewer.export.card.hop.other":"{count} hops","viewer.export.card.routeBadge":"ARCHIFY · ROUTE · {hops}","viewer.export.card.reachBadge":"ARCHIFY · {direction} REACH","viewer.export.card.defaultBadge":"ARCHIFY · {preset} · {theme}","viewer.export.direction.upstream":"Upstream","viewer.export.direction.downstream":"Downstream","viewer.export.error.canvasUnavailable":"Canvas unavailable for {label}","viewer.export.error.contextUnavailable":"2D canvas context unavailable for {label}","viewer.export.error.toBlobUnavailable":"canvas.toBlob unavailable for {label}","viewer.export.error.toBlobNull":"canvas.toBlob returned no data for {label}","viewer.export.error.variantsCombined":"Share Card variants cannot be combined","viewer.export.error.viewerState":"Share Card export could not remove temporary viewer state","viewer.export.error.routeState":"Route Card export could not preserve the resolved route safely","viewer.export.error.reachState":"Reach Card export could not preserve authored reach safely","viewer.export.error.webmRequirements":"WebM motion export requires a trace animation and browser MediaRecorder support","viewer.export.error.mediaRecorder":"MediaRecorder failed","viewer.export.error.emptyWebm":"MediaRecorder produced an empty WebM","viewer.export.error.webmBackground":"SVG background could not be loaded for WebM export","viewer.guided.region":"Guided diagram views","viewer.guided.previous":"Previous guided view","viewer.guided.previous.title":"Previous guided view ([)","viewer.guided.next":"Next guided view","viewer.guided.next.title":"Next guided view (])","viewer.guided.views":"Guided views","viewer.guided.explore":"Explore this system","viewer.guided.intro":"Step through curated paths without changing the source diagram.","viewer.guided.trail":"Story trail","viewer.guided.beat":"Beat","viewer.guided.nextBeat":"Next","viewer.guided.play":"Play guided story","viewer.guided.play.title":"Play guided story (P)","viewer.guided.pause":"Pause guided story","viewer.guided.pause.title":"Pause guided story (P)","viewer.guided.replay":"Replay guided story","viewer.guided.replay.title":"Replay guided story (P)","viewer.guided.playStory":"Play story","viewer.guided.pauseStory":"Pause","viewer.guided.replayStory":"Replay story","viewer.guided.motionUnavailable":"Story playback unavailable while motion is Still","viewer.guided.enableMotion":"Switch motion to Live to play the guided story","viewer.guided.selectBeatLink":"Select a Story Beat to copy its exact link","viewer.guided.copyMoment":"Copy moment","viewer.guided.momentCopied":"Moment link copied","viewer.guided.momentCopyFailed":"Could not copy story moment link","viewer.guided.copied":"Copied","viewer.guided.copyFailed":"Copy failed","viewer.guided.showAll":"Show all","viewer.guided.showAll.aria":"Show entire diagram","viewer.guided.chapters":"Story chapters","viewer.guided.storyTrail":"Story trail for {label}: {count} beats","viewer.guided.chapter.open":"Open chapter {index} of {total}: {label}, {count} stops","viewer.guided.chapter.current":"Current chapter {index} of {total}: {label}, {count} stops","viewer.guided.chapter.selectedNodes":"{count} selected nodes","viewer.guided.chapter.stops":"{count} stops","viewer.guided.chapter.stop.one":"{count} stop","viewer.guided.chapter.stop.other":"{count} stops","viewer.guided.chapter.current.title":"{label} — current chapter, {count} stops","viewer.guided.chapter.delta.expanded":"{stay} stay, {enter} enter, {leave} leave","viewer.guided.chapter.delta.aria":"Open chapter {index} of {total}: {label}. Chapter focus delta: {delta}","viewer.guided.chapter.delta.title":"{label} — {delta} chapter focus","viewer.guided.handoff":"{from} → {to} · via {label}","viewer.guided.share.chapter":"Chapter {index} / {total}","viewer.guided.share.initial":"Chapter 01 / 01","viewer.guided.share.default":"Guided chapter","viewer.guided.state.ready":"Ready","viewer.guided.state.playing":"Playing","viewer.guided.state.settled":"Settled","viewer.guided.state.paused":"Paused","viewer.guided.state.pinned":"Pinned","viewer.guided.state.still":"Still","viewer.guided.share.step":"Step {index} / {total} · {label}","viewer.guided.share.staticMoment":"{step} · Static moment","viewer.guided.share.complete":"{count} steps complete · {note}","viewer.guided.share.settled":"Path settled for reading.","viewer.guided.share.staticPath":"{count} steps · Static path","viewer.guided.share.ready":"{count} steps · Ready","viewer.guided.share.aria":"{state} chapter {index} of {total}: {label}. {beat}. {route}","viewer.guided.beat.start":"Beat {index} / {total} · {label} · starting point","viewer.guided.beat.forward":"Beat {index} / {total} · {from} → {to}","viewer.guided.beat.reverse":"Beat {index} / {total} · {from} → {to} · reverse authored link","viewer.guided.beat.multiple":"Beat {index} / {total} · {from} ⇄ {to} · {count} authored links","viewer.guided.beat.group":"Beat {index} / {total} · {from} · {to} · grouped · no direct link","viewer.guided.beat.aria.prefix":"Story beat {index} of {total}: {label}. ","viewer.guided.beat.aria.start":"Starting point.","viewer.guided.beat.aria.forward":"From {from} through one authored forward relationship.","viewer.guided.beat.aria.reverse":"From {from}; the authored relationship points from {to} to {from}.","viewer.guided.beat.aria.multiple":"From {from} through {count} authored relationships; shown without arbitrary motion.","viewer.guided.beat.aria.group":"Grouped from {from} with no direct authored relationship.","viewer.guided.caption.start":"Starting point","viewer.guided.caption.grouped":"Grouped transition · no direct authored link","viewer.guided.caption.more":" +{count} more","viewer.guided.caption.reverse":"Reverse authored relationship","viewer.guided.caption.relationships":"{count} authored relationships","viewer.guided.caption.relationship":"Authored relationship","viewer.guided.caption.direction":"authored direction: {from} → {to}","viewer.guided.caption.starting":"Authored starting point","viewer.guided.beatLink":"Copy link to current story moment: Beat {index} of {total}: {label}","viewer.guided.noStory":"This diagram has no authored guided story.","viewer.guide.eyebrow":"Diagram guide","viewer.guide.close":"Close diagram guide","viewer.guide.inspecting":"Inspecting compiled semantics","viewer.guide.actions":"Diagram exploration actions","viewer.guide.find":"Find any node","viewer.guide.find.hint":"Search labels, responsibilities, kinds, and stable IDs.","viewer.guide.route":"Trace a route","viewer.guide.route.aria":"Trace a directed route","viewer.guide.route.hint":"Ask how two semantic nodes connect in authored direction.","viewer.guide.map":"See the whole system","viewer.guide.map.hint":"Open Semantic Radar with a live viewport and stable nodes.","viewer.guide.lens":"Compare semantic kinds","viewer.guide.lens.hint":"Count roles, reveal their traffic, and compare direct authored links.","viewer.guide.story":"Play the guided story","viewer.guide.story.hint":"Walk the authored chapters and real relationships.","viewer.guide.present":"Enter Presentation Stage","viewer.guide.present.hint":"Give the live diagram the viewport without changing export.","viewer.guide.shortcuts":"Additional keyboard shortcuts","viewer.guide.shortcut.export":"Export","viewer.guide.shortcut.theme":"Theme","viewer.guide.shortcut.style":"Style","viewer.guide.shortcut.reset":"Reset","viewer.guide.shortcut.zoomIn":"Zoom in","viewer.guide.shortcut.zoomOut":"Zoom out","viewer.guide.shortcut.close":"Close","viewer.guide.facts":"{nodes} · {relationships} · {views}","viewer.guide.fact.node.one":"{count} semantic node","viewer.guide.fact.node.other":"{count} semantic nodes","viewer.guide.fact.relationship.one":"{count} relationship","viewer.guide.fact.relationship.other":"{count} relationships","viewer.guide.fact.view.one":"{count} guided view","viewer.guide.fact.view.other":"{count} guided views","viewer.guide.story.available.one":"Walk {count} authored chapter and its real relationships.","viewer.guide.story.available.other":"Walk {count} authored chapters and their real relationships.","viewer.guide.story.unavailable":"No authored guided story in this diagram.","viewer.guide.open":"Open diagram guide","viewer.guide.noStory":"This diagram has no authored guided story.","viewer.finder.title":"Find a node","viewer.finder.close":"Close node finder","viewer.finder.placeholder":"Search labels or IDs","viewer.finder.search":"Search diagram nodes","viewer.finder.results":"Diagram nodes","viewer.finder.empty":"No matching nodes","viewer.finder.result.focus":"Focus {label}","viewer.finder.result.routeStart":"Choose {label} as route start","viewer.finder.result.routeTarget":"Choose {label} as route destination, {links}","viewer.finder.status.empty":"No matching nodes","viewer.finder.status.count.one":"{count} matching node","viewer.finder.status.count.other":"{count} matching nodes","viewer.finder.noun.nodes":"nodes","viewer.finder.link.one":"{count} link","viewer.finder.link.other":"{count} links","viewer.finder.result.focus.one":"Focus {label}, {count} related connection","viewer.finder.result.focus.other":"Focus {label}, {count} related connections","viewer.finder.status.filtered":"{visible} of {available} {noun}","viewer.finder.status.all":"{available} {noun}","viewer.passport.eyebrow":"Semantic passport","viewer.passport.metadata":"Node metadata","viewer.passport.evidence":"Verified source evidence","viewer.passport.verified":"Verified source","viewer.passport.reach":"Authored reach","viewer.passport.reach.trace":"Trace authored reachability","viewer.passport.upstream":"Upstream","viewer.passport.downstream":"Downstream","viewer.passport.upstream.trace":"Trace upstream authored reachability","viewer.passport.downstream.trace":"Trace downstream authored reachability","viewer.passport.close":"Close semantic passport","viewer.passport.copy":"Copy link","viewer.passport.copy.focus":"Copy link to focused node","viewer.passport.relations":"Relations","viewer.passport.relations.show":"Show connected relationships","viewer.passport.relations.hide":"Hide connected relationships","viewer.passport.relations.list":"Connected relationships","viewer.passport.copyRelation":"Copy relation","viewer.passport.copyNode":"Copy node","viewer.passport.copyPinned":"Copy link to pinned relationship","viewer.passport.copySource":"Copy link to source node","viewer.passport.copy.focused.success":"Focused node link copied","viewer.passport.copy.pinned.success":"Pinned relationship link copied","viewer.passport.copy.focused.failed":"Could not copy focused node link","viewer.passport.copy.pinned.failed":"Could not copy pinned relationship link","viewer.passport.relationship.none":"No connected relationships","viewer.passport.relationship.count.one":"{count} relation","viewer.passport.relationship.count.other":"{count} relations","viewer.passport.relationship.show.one":"Show {count} connected relationship","viewer.passport.relationship.show.other":"Show {count} connected relationships","viewer.passport.relationship.summary":"{out} outgoing · {in} incoming{loops}","viewer.passport.relationship.loops":" · {count} loop","viewer.passport.relationship.explorer":"Direct relationship explorer","viewer.passport.relationship.help":"Use arrow keys to explore relationships. Press Enter or Space to pin details; Escape clears.","viewer.passport.relationship.loopsBack":"loops back","viewer.passport.relationship.connectsTo":"connects to","viewer.passport.relationship.connectsFrom":"connects from","viewer.passport.relationship.pinned":"Pinned relationship · {from} → {to} · {label}","viewer.passport.relationship.inspect":"Inspect relationship {index} of {total}: {from} to {to}, {label}. Press Enter for details.","viewer.passport.relationship.group.out":"Outgoing","viewer.passport.relationship.group.in":"Incoming","viewer.passport.relationship.group.loop":"Self loops","viewer.passport.relationship.row":"{group}: {relationship}, {neighbor}","viewer.passport.relationship.direction.out":"OUT →","viewer.passport.relationship.direction.in":"← IN","viewer.passport.relationship.direction.loop":"LOOP","viewer.passport.sourceCount.one":"{count} verified source reference","viewer.passport.sourceCount.other":"{count} verified source references","viewer.passport.sourceMarker":"SRC","viewer.passport.beacon.one":"{count} verified source; focus this node to inspect","viewer.passport.beacon.other":"{count} verified sources; focus this node to inspect","viewer.passport.repository.open":"Open verified repository revision {revision}","viewer.passport.source.open":"Open verified source {path} at revision {revision}","viewer.passport.source.openLink":"Open ↗","viewer.passport.reach.upstream.one":"Trace {count} upstream authored node","viewer.passport.reach.upstream.other":"Trace {count} upstream authored nodes","viewer.passport.reach.downstream.one":"Trace {count} downstream authored node","viewer.passport.reach.downstream.other":"Trace {count} downstream authored nodes","viewer.passport.reach.noUpstream":"No upstream authored nodes","viewer.passport.reach.noDownstream":"No downstream authored nodes","viewer.passport.reach.status":"{direction} · {nodes} nodes · {links} links · max {hops} hops","viewer.route.eyebrow":"Route probe","viewer.route.start":"Choose a start node","viewer.route.start.find":"Find start","viewer.route.start.find.aria":"Find a route start","viewer.route.copy":"Copy link","viewer.route.copy.aria":"Copy link to traced route","viewer.route.clear":"Clear","viewer.route.clear.aria":"Clear route probe","viewer.route.traced":"Traced route","viewer.route.pickTwo":"Pick two semantic nodes on the diagram","viewer.route.pickOne":"Pick a semantic node on the diagram","viewer.route.controls":"Route journey controls","viewer.route.previous":"Previous route position","viewer.route.play":"Play route journey","viewer.route.pause":"Pause route journey","viewer.route.replay":"Replay route journey","viewer.route.next":"Next route position","viewer.route.journey":"Journey","viewer.route.pause.label":"Pause","viewer.route.replay.label":"Replay","viewer.route.overview":"Overview","viewer.route.overview.aria":"Show complete route overview","viewer.route.instructions":"Choose the source, then the destination. Direction matters.","viewer.route.destination":"Choose a destination from {label}","viewer.route.destination.find":"Find target","viewer.route.destination.find.aria":"Find a reachable route destination","viewer.route.differentDestination":"Choose a different destination","viewer.route.distinct":"A route needs two distinct semantic nodes.","viewer.route.unreachable":"No directed route to {label}","viewer.route.unreachable.detail":"{target} is not reachable from {source}. Pick a highlighted destination.","viewer.route.start.instructions":"Select the source. The next step will reveal only directed destinations.","viewer.route.copy.success":"Traced route link copied","viewer.route.copy.failed":"Could not copy traced route link","viewer.route.position":"Route position {index} of {total}: {label}","viewer.route.step":"Step {index} of {total} · {phase} · {label}","viewer.route.motionRequired":"Automatic journey requires Live motion","viewer.route.trigger.clear":"Clear traced route","viewer.route.overview.status":"{nodes} · {hops} · shortest authored route","viewer.route.overview.node.one":"{count} node","viewer.route.overview.node.other":"{count} nodes","viewer.route.overview.hop.one":"{count} directed hop","viewer.route.overview.hop.other":"{count} directed hops","viewer.route.phase.playing":"Playing","viewer.route.phase.complete":"Complete","viewer.route.phase.inspecting":"Inspecting","viewer.route.destination.count.one":"{count} directed destination available. Pick a highlighted node.","viewer.route.destination.count.other":"{count} directed destinations available. Pick a highlighted node.","viewer.route.noOutgoing":"No outgoing route starts here. Clear and choose another source.","viewer.route.result.title":"{source} to {target}","viewer.route.finder.source.title":"Choose route start","viewer.route.finder.source.placeholder":"Search route sources","viewer.route.finder.source.empty":"No matching route sources","viewer.route.finder.source.results":"Nodes that can start a route","viewer.route.finder.source.noun":"route sources","viewer.route.finder.source.badge":"start","viewer.route.finder.target.title":"Destination from {label}","viewer.route.finder.target.placeholder":"Search reachable destinations","viewer.route.finder.target.empty":"No matching reachable destinations","viewer.route.finder.target.results":"Reachable route destinations","viewer.route.finder.target.noun":"reachable destinations","viewer.route.hop.one":"{count} hop","viewer.route.hop.other":"{count} hops","viewer.lens.eyebrow":"Semantic lens","viewer.lens.title":"Compare system roles","viewer.lens.close":"Close semantic lens","viewer.lens.instruction":"Choose up to two semantic kinds. One reveals its real traffic; two compare only direct authored relationships.","viewer.lens.kinds":"Semantic kinds","viewer.lens.choose":"Choose a kind to inspect its nodes and touching relationships.","viewer.lens.copy":"Copy link to semantic lens","viewer.lens.clear":"Clear semantic lens","viewer.lens.open":"Open semantic lens","viewer.lens.openActive":"Open active semantic lens","viewer.lens.legend":"Semantic legend","viewer.lens.legend.inspect.one":"Inspect {label}, {count} node","viewer.lens.legend.inspect.other":"Inspect {label}, {count} nodes","viewer.lens.kind.count.one":"{label}, {count} node","viewer.lens.kind.count.other":"{label}, {count} nodes","viewer.lens.compare.one":"{first} → {second}: {forward} · {second} → {first}: {reverse} · {count} direct relationship","viewer.lens.compare.other":"{first} → {second}: {forward} · {second} → {first}: {reverse} · {count} direct relationships","viewer.lens.single":"{nodes} · {relationships} · connected peers remain visible","viewer.lens.node.one":"{count} {label} node","viewer.lens.node.other":"{count} {label} nodes","viewer.lens.relationship.one":"{count} touching relationship","viewer.lens.relationship.other":"{count} touching relationships","viewer.radar.title":"Semantic radar","viewer.radar.building":"Building overview","viewer.radar.openFull":"Open full semantic radar","viewer.radar.open":"Open radar","viewer.radar.close":"Close semantic radar","viewer.radar.surface":"Diagram overview. Click a node to focus it, or use arrow keys to pan.","viewer.radar.click":"Click node","viewer.radar.drag":"Drag to pan","viewer.radar.space":"Semantic radar needs more MAP space.","viewer.radar.nodes":"Semantic diagram radar nodes","viewer.radar.focus":"Focus {label} from Semantic Radar","viewer.radar.status":"{count} nodes · {viewport}","viewer.radar.fullMap":"{count} nodes · full map","viewer.radar.compacted":"Radar compacted to avoid covering the Semantic Passport or MAP controls.","viewer.radar.cancelWaiting":"Cancel semantic radar waiting for more MAP space","viewer.radar.needsSpace":"Semantic radar needs more visible MAP space","viewer.radar.viewport.full":"full map","viewer.radar.viewport.width":"{percent}% width","viewer.radar.viewport.scale":"{percent}% viewport","viewer.nav.controls":"Diagram view controls","viewer.nav.route":"Trace a directed route","viewer.nav.route.title":"Trace route (R)","viewer.nav.route.short":"PATH","viewer.nav.radar":"Open semantic radar","viewer.nav.radar.title":"Semantic radar (M)","viewer.nav.radar.short":"MAP","viewer.nav.lens":"Open semantic lens","viewer.nav.lens.title":"Semantic lens (L)","viewer.nav.lens.short":"LENS","viewer.nav.find":"Find a node","viewer.nav.find.title":"Find a node (/)","viewer.nav.guide":"Open diagram guide","viewer.nav.guide.title":"Diagram guide (?)","viewer.nav.zoomOut":"Zoom out","viewer.nav.zoomOut.title":"Zoom out (-)","viewer.nav.reset":"Reset diagram view","viewer.nav.reset.title":"Reset view (0)","viewer.nav.read":"READ","viewer.nav.zoomIn":"Zoom in","viewer.nav.zoomIn.title":"Zoom in (+)","viewer.nav.camera":"{hint}. Reset diagram view","viewer.nav.camera.title":"{semantic}{hint} · reset view (0)","viewer.nav.camera.semantic":"Semantic camera active · ","viewer.nav.level.map":"MAP","viewer.nav.level.read":"READ","viewer.nav.level.full":"FULL","viewer.nav.level.auto":"AUTO","viewer.nav.detail.map":"Zoom in to reveal relationship labels and node context","viewer.nav.detail.read":"Zoom in again to reveal tags and annotations","viewer.nav.detail.full":"Full diagram detail","viewer.intent.summary":"{label}. {out} outgoing, {in} incoming{loops}. {total} connections. Press Enter for details.","viewer.intent.loops":", {count} self loop","viewer.common.copied":"Copied","viewer.common.copyFailed":"Copy failed","viewer.common.copyLink":"Copy link","viewer.common.clear":"Clear","viewer.common.close":"Close"}}</script>
     <div class="guided-views no-print" id="guided-views" hidden aria-label="Guided diagram views">
@@ -4997,8 +4997,8 @@
     <!-- Main Diagram -->
     <div class="diagram-container" data-detail-level="read"
          data-preset-badge-editorial-plate="ARCHIFY / PLATE 04">
-      <svg viewBox="0 0 1030 572" role="img" lang="en" aria-labelledby="archify-diagram-title archify-diagram-description" data-preset="classic" data-quality-profile="showcase">
-        <title id="archify-diagram-title">Arquitectura de Kausay v0.6</title>
+      <svg viewBox="0 0 1390 662" role="img" lang="en" aria-labelledby="archify-diagram-title archify-diagram-description" data-preset="classic" data-quality-profile="showcase">
+        <title id="archify-diagram-title">Arquitectura de Kausay</title>
         <desc id="archify-diagram-description">An architecture diagram generated by Archify.</desc>
         <!-- Definitions -->
         <defs>
@@ -5023,184 +5023,248 @@
         <rect width="100%" height="100%" fill="url(#grid)" />
 
         <!-- Boundaries (behind everything) -->
-        <rect data-graph-role="structural-frame" data-composition-frame-kind="region" data-composition-frame-id="0" data-composition-frame-label="Servidor local" x="260" y="60" width="495" height="444" rx="12" class="c-region" stroke-width="1"/>
+        <rect data-graph-role="structural-frame" data-composition-frame-kind="region" data-composition-frame-id="0" data-composition-frame-label="PC en Perú · publicación" x="226" y="140" width="682" height="294" rx="12" class="c-region" stroke-width="1"/>
+
+        <rect data-graph-role="structural-frame" data-composition-frame-kind="region" data-composition-frame-id="1" data-composition-frame-label="Google Cloud" x="934" y="140" width="210" height="294" rx="12" class="c-region" stroke-width="1"/>
 
         <!-- Connection paths (before components for correct z-order) -->
-        <path data-edge-from="browser" data-edge-to="server" data-edge-label="HTTP local" data-edge-key="0" data-edge-id="browser-server" data-composition-points="190,292;300,292" d="M 190 292 L 300 292" class="a-emphasis" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
-        <path data-edge-from="browser" data-edge-to="tiles" data-edge-label="teselas" data-edge-key="1" data-edge-id="browser-tiles" data-composition-points="115,260;115,154" d="M 115 260 L 115 154" class="a-dashed" stroke-width="1.5" marker-end="url(#arrowhead-dashed)"/>
-        <path data-edge-from="server" data-edge-to="conn" data-edge-label="snapshot" data-edge-key="2" data-edge-id="server-conn" data-composition-points="450,292;560,292" d="M 450 292 L 560 292" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="conn" data-edge-to="api" data-edge-label="cada 15 min" data-edge-key="3" data-edge-id="conn-api" data-composition-points="720,292;840,292" d="M 720 292 L 840 292" class="a-emphasis" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
-        <path data-edge-from="conn" data-edge-to="cache" data-edge-label="escritura atómica" data-edge-key="4" data-edge-id="conn-cache" data-composition-points="640,324;640,420" d="M 640 324 L 640 420" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="server" data-edge-to="wms" data-edge-label="/api/map-wms" data-edge-key="5" data-edge-id="server-wms" data-composition-points="375,260;375,236;536,236;536,122;560,122" d="M 375 260 L 375 244 Q 375 236 383 236 L 528 236 Q 536 236 536 228 L 536 130 Q 536 122 544 122 L 560 122" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="wms" data-edge-to="idesep" data-edge-label="PNG" data-edge-key="6" data-edge-id="wms-idesep" data-composition-points="720,122;840,122" d="M 720 122 L 840 122" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="server" data-edge-to="store" data-edge-label="/api/events" data-edge-key="7" data-edge-id="server-store" data-composition-points="375,324;375,420" d="M 375 324 L 375 420" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="senamhi" data-edge-to="recolector" data-edge-label="15 min" data-edge-key="0" data-edge-id="senamhi-recolector" data-composition-points="170,375;256,375" d="M 170 375 L 256 375" class="a-emphasis" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+        <path data-edge-from="recolector" data-edge-to="edicion" data-edge-label="SHA-256" data-edge-key="1" data-edge-id="recolector-edicion" data-composition-points="406,382;492,382" d="M 406 382 L 492 382" class="a-emphasis" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+        <path data-edge-from="edicion" data-edge-to="revision" data-edge-label="revisar" data-edge-key="2" data-edge-id="edicion-revision" data-composition-points="642,382;728,382" d="M 642 382 L 728 382" class="a-emphasis" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+        <path data-edge-from="revision" data-edge-to="hosting" data-edge-label="deploy" data-edge-key="3" data-edge-id="revision-hosting" data-composition-points="878,382;964,382" d="M 878 382 L 964 382" class="a-emphasis" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+        <path data-edge-from="hosting" data-edge-to="pagina" data-edge-label="HTTPS" data-edge-key="4" data-edge-id="hosting-pagina" data-composition-points="1114,382;1200,382" d="M 1114 382 L 1200 382" class="a-emphasis" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+        <path data-edge-from="pnda" data-edge-to="recolector" data-edge-label="antecedentes" data-edge-key="5" data-edge-id="pnda-recolector" data-composition-points="170,562;213,562;213,389;256,389" d="M 170 562 L 205 562 Q 213 562 213 554 L 213 397 Q 213 389 221 389 L 256 389" class="a-dashed" stroke-width="1.5" marker-end="url(#arrowhead-dashed)"/>
+        <path data-edge-from="recolector" data-edge-to="explicacion" data-edge-label="nivel y lugar" data-edge-key="6" data-edge-id="recolector-explicacion" data-composition-points="331,350;331,234" d="M 331 350 L 331 234" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="explicacion" data-edge-to="gemini" data-edge-label="redacta" data-edge-key="7" data-edge-id="explicacion-gemini" data-composition-points="406,202;508,202;508,62;610,62" d="M 406 202 L 500 202 Q 508 202 508 194 L 508 70 Q 508 62 516 62 L 610 62" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="verificador" data-edge-to="gemini" data-edge-label="extrae afirmaciones" data-edge-key="8" data-edge-id="verificador-gemini" data-composition-points="964,202;862,202;862,62;760,62" d="M 964 202 L 870 202 Q 862 202 862 194 L 862 70 Q 862 62 854 62 L 760 62" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="hosting" data-edge-to="verificador" data-edge-label="/api/verificar" data-edge-key="9" data-edge-id="hosting-verificador" data-composition-points="1039,350;1039,234" d="M 1039 350 L 1039 234" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="pagina" data-edge-to="geoperu" data-edge-label="imagen WMS" data-edge-key="10" data-edge-id="pagina-geoperu" data-composition-points="1275,350;1275,234" d="M 1275 350 L 1275 234" class="a-dashed" stroke-width="1.5" marker-end="url(#arrowhead-dashed)"/>
 
         <!-- Components -->
-        <g id="node-browser" data-node-id="browser" data-node-label="Navegador" tabindex="0" role="button" aria-label="Focus Navegador, public/app.js, Architecture component" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="public/app.js" data-node-context="Architecture component">
-          <title>Navegador · public/app.js · Architecture component</title>
-          <rect x="40" y="260" width="150" height="64" rx="6" class="c-mask"/>
-          <rect x="40" y="260" width="150" height="64" rx="6" class="c-frontend" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(46 266) scale(0.6875)">
+        <g id="node-gemini" data-node-id="gemini" data-node-label="Gemini API" tabindex="0" role="button" aria-label="Focus Gemini API, gemini-3.5-flash-lite, Architecture component, Google Gemini" aria-pressed="false" data-node-kind="external" data-node-sublabel="gemini-3.5-flash-lite" data-node-context="Architecture component" data-node-brand="Google Gemini" data-node-brand-id="google-gemini" data-node-brand-status="preset" data-node-brand-source="https://gemini.google.com">
+          <title>Gemini API · gemini-3.5-flash-lite · Architecture component · Google Gemini</title>
+          <rect x="610" y="30" width="150" height="64" rx="6" class="c-mask"/>
+          <rect x="610" y="30" width="150" height="64" rx="6" class="c-external" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(616 36) scale(0.6875)">
+            <rect x="2.5" y="5" width="8.5" height="8" rx="1.5"/>
+            <path d="M8 2.5h5.5V8M13.5 2.5 7.5 8.5"/>
+          </g>
+          <g aria-hidden="true" data-brand-mark="google-gemini" data-brand-title="Google Gemini" data-brand-status="preset" data-brand-source="https://gemini.google.com" class="brand-mark" transform="translate(738 36)">
+            <rect width="16" height="16" rx="4" class="brand-mark-badge"/>
+            <path d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81" transform="translate(3 3) scale(0.4166666666666667)" fill="#8E75B2"/>
+            <rect width="16" height="16" rx="4" class="brand-mark-frame"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="685" y="60" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Gemini API</text>
+        <text data-detail="context" x="685" y="76" class="t-muted" font-size="9" text-anchor="middle">gemini-3.5-flash-lite</text>
+        </g>
+
+        <g id="node-explicacion" data-node-id="explicacion" data-node-label="Explicación llana" tabindex="0" role="button" aria-label="Focus Explicación llana, explain + validator, PC en Perú · publicación" aria-pressed="false" data-node-kind="security" data-node-sublabel="explain + validator" data-node-context="PC en Perú · publicación">
+          <title>Explicación llana · explain + validator · PC en Perú · publicación</title>
+          <rect x="256" y="170" width="150" height="64" rx="6" class="c-mask"/>
+          <rect x="256" y="170" width="150" height="64" rx="6" class="c-security" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="security" class="semantic-sigil s-security" transform="translate(262 176) scale(0.6875)">
+            <path d="M8 2.2 13 4v3.5c0 3.1-1.8 5.4-5 6.5-3.2-1.1-5-3.4-5-6.5V4Z"/>
+            <path d="m5.8 8 1.5 1.5 3-3"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="331" y="200" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Explicación llana</text>
+        <text data-detail="context" x="331" y="216" class="t-muted" font-size="9" text-anchor="middle">explain + validator</text>
+        </g>
+
+        <g id="node-verificador" data-node-id="verificador" data-node-label="Verificador" tabindex="0" role="button" aria-label="Focus Verificador, Cloud Run, Google Cloud" aria-pressed="false" data-node-kind="backend" data-node-sublabel="Cloud Run" data-node-context="Google Cloud">
+          <title>Verificador · Cloud Run · Google Cloud</title>
+          <rect x="964" y="170" width="150" height="64" rx="6" class="c-mask"/>
+          <rect x="964" y="170" width="150" height="64" rx="6" class="c-backend" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(970 176) scale(0.6875)">
+            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="1039" y="200" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Verificador</text>
+        <text data-detail="context" x="1039" y="216" class="t-muted" font-size="9" text-anchor="middle">Cloud Run</text>
+        </g>
+
+        <g id="node-geoperu" data-node-id="geoperu" data-node-label="Geo Perú · CENEPRED" tabindex="0" role="button" aria-label="Focus Geo Perú · CENEPRED, WMS inundación El Niño, Architecture component" aria-pressed="false" data-node-kind="external" data-node-sublabel="WMS inundación El Niño" data-node-context="Architecture component">
+          <title>Geo Perú · CENEPRED · WMS inundación El Niño · Architecture component</title>
+          <rect x="1200" y="170" width="150" height="64" rx="6" class="c-mask"/>
+          <rect x="1200" y="170" width="150" height="64" rx="6" class="c-external" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(1206 176) scale(0.6875)">
+            <rect x="2.5" y="5" width="8.5" height="8" rx="1.5"/>
+            <path d="M8 2.5h5.5V8M13.5 2.5 7.5 8.5"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="1275" y="200" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Geo Perú · CENEPRED</text>
+        <text data-detail="context" x="1275" y="216" class="t-muted" font-size="9" text-anchor="middle">WMS inundación El Niño</text>
+        </g>
+
+        <g id="node-senamhi" data-node-id="senamhi" data-node-label="SENAMHI" tabindex="0" role="button" aria-label="Focus SENAMHI, avisos, polígonos y ríos, Architecture component" aria-pressed="false" data-node-kind="external" data-node-sublabel="avisos, polígonos y ríos" data-node-context="Architecture component">
+          <title>SENAMHI · avisos, polígonos y ríos · Architecture component</title>
+          <rect x="20" y="350" width="150" height="64" rx="6" class="c-mask"/>
+          <rect x="20" y="350" width="150" height="64" rx="6" class="c-external" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(26 356) scale(0.6875)">
+            <rect x="2.5" y="5" width="8.5" height="8" rx="1.5"/>
+            <path d="M8 2.5h5.5V8M13.5 2.5 7.5 8.5"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="95" y="380" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">SENAMHI</text>
+        <text data-detail="context" x="95" y="396" class="t-muted" font-size="9" text-anchor="middle">avisos, polígonos y ríos</text>
+        </g>
+
+        <g id="node-recolector" data-node-id="recolector" data-node-label="Recolector" tabindex="0" role="button" aria-label="Focus Recolector, collect-edition.mjs, PC en Perú · publicación" aria-pressed="false" data-node-kind="backend" data-node-sublabel="collect-edition.mjs" data-node-context="PC en Perú · publicación">
+          <title>Recolector · collect-edition.mjs · PC en Perú · publicación</title>
+          <rect x="256" y="350" width="150" height="64" rx="6" class="c-mask"/>
+          <rect x="256" y="350" width="150" height="64" rx="6" class="c-backend" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(262 356) scale(0.6875)">
+            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="331" y="380" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Recolector</text>
+        <text data-detail="context" x="331" y="396" class="t-muted" font-size="9" text-anchor="middle">collect-edition.mjs</text>
+        </g>
+
+        <g id="node-edicion" data-node-id="edicion" data-node-label="Edición candidata" tabindex="0" role="button" aria-label="Focus Edición candidata, .kausay/candidates, PC en Perú · publicación" aria-pressed="false" data-node-kind="database" data-node-sublabel=".kausay/candidates" data-node-context="PC en Perú · publicación">
+          <title>Edición candidata · .kausay/candidates · PC en Perú · publicación</title>
+          <rect x="492" y="350" width="150" height="64" rx="6" class="c-mask"/>
+          <rect x="492" y="350" width="150" height="64" rx="6" class="c-database" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(498 356) scale(0.6875)">
+            <ellipse cx="8" cy="4" rx="5" ry="2"/>
+            <path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="567" y="380" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Edición candidata</text>
+        <text data-detail="context" x="567" y="396" class="t-muted" font-size="9" text-anchor="middle">.kausay/candidates</text>
+        </g>
+
+        <g id="node-revision" data-node-id="revision" data-node-label="Revisión humana" tabindex="0" role="button" aria-label="Focus Revisión humana, release approve, PC en Perú · publicación" aria-pressed="false" data-node-kind="security" data-node-sublabel="release approve" data-node-context="PC en Perú · publicación">
+          <title>Revisión humana · release approve · PC en Perú · publicación</title>
+          <rect x="728" y="350" width="150" height="64" rx="6" class="c-mask"/>
+          <rect x="728" y="350" width="150" height="64" rx="6" class="c-security" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="security" class="semantic-sigil s-security" transform="translate(734 356) scale(0.6875)">
+            <path d="M8 2.2 13 4v3.5c0 3.1-1.8 5.4-5 6.5-3.2-1.1-5-3.4-5-6.5V4Z"/>
+            <path d="m5.8 8 1.5 1.5 3-3"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="803" y="380" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Revisión humana</text>
+        <text data-detail="context" x="803" y="396" class="t-muted" font-size="9" text-anchor="middle">release approve</text>
+        </g>
+
+        <g id="node-hosting" data-node-id="hosting" data-node-label="Firebase Hosting" tabindex="0" role="button" aria-label="Focus Firebase Hosting, site/ · data/v1, Google Cloud, Firebase" aria-pressed="false" data-node-kind="cloud" data-node-sublabel="site/ · data/v1" data-node-context="Google Cloud" data-node-brand="Firebase" data-node-brand-id="firebase" data-node-brand-status="preset" data-node-brand-source="https://firebase.google.com/brand-guidelines">
+          <title>Firebase Hosting · site/ · data/v1 · Google Cloud · Firebase</title>
+          <rect x="964" y="350" width="150" height="64" rx="6" class="c-mask"/>
+          <rect x="964" y="350" width="150" height="64" rx="6" class="c-cloud" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="cloud" class="semantic-sigil s-cloud" transform="translate(970 356) scale(0.6875)">
+            <path d="M4.3 12.5h7.3a2.4 2.4 0 0 0 .2-4.8 4 4 0 0 0-7.5-1.3A3.1 3.1 0 0 0 4.3 12.5Z"/>
+          </g>
+          <g aria-hidden="true" data-brand-mark="firebase" data-brand-title="Firebase" data-brand-status="preset" data-brand-source="https://firebase.google.com/brand-guidelines" class="brand-mark" transform="translate(1092 356)">
+            <rect width="16" height="16" rx="4" class="brand-mark-badge"/>
+            <path d="M19.455 8.369c-.538-.748-1.778-2.285-3.681-4.569-.826-.991-1.535-1.832-1.884-2.245a146 146 0 0 0-.488-.576l-.207-.245-.113-.133-.022-.032-.01-.005L12.57 0l-.609.488c-1.555 1.246-2.828 2.851-3.681 4.64-.523 1.064-.864 2.105-1.043 3.176-.047.241-.088.489-.121.738-.209-.017-.421-.028-.632-.033-.018-.001-.035-.002-.059-.003a7.46 7.46 0 0 0-2.28.274l-.317.089-.163.286c-.765 1.342-1.198 2.869-1.252 4.416-.07 2.01.477 3.954 1.583 5.625 1.082 1.633 2.61 2.882 4.42 3.611l.236.095.071.025.003-.001a9.59 9.59 0 0 0 2.941.568q.171.006.342.006c1.273 0 2.513-.249 3.69-.742l.008.004.313-.145a9.63 9.63 0 0 0 3.927-3.335c1.01-1.49 1.577-3.234 1.641-5.042.075-2.161-.643-4.304-2.133-6.371m-7.083 6.695c.328 1.244.264 2.44-.191 3.558-1.135-1.12-1.967-2.352-2.475-3.665-.543-1.404-.87-2.74-.974-3.975.48.157.922.366 1.315.622 1.132.737 1.914 1.902 2.325 3.461zm.207 6.022c.482.368.99.712 1.513 1.028-.771.21-1.565.302-2.369.273a8 8 0 0 1-.373-.022c.458-.394.869-.823 1.228-1.279zm1.347-6.431c-.516-1.957-1.527-3.437-3.002-4.398-.647-.421-1.385-.741-2.194-.95.011-.134.026-.268.043-.4.014-.113.03-.216.046-.313.133-.689.332-1.37.589-2.025.099-.25.206-.499.321-.74l.004-.008c.177-.358.376-.719.61-1.105l.092-.152-.003-.001c.544-.851 1.197-1.627 1.942-2.311l.288.341c.672.796 1.304 1.548 1.878 2.237 1.291 1.549 2.966 3.583 3.612 4.48 1.277 1.771 1.893 3.579 1.83 5.375-.049 1.395-.461 2.755-1.195 3.933-.694 1.116-1.661 2.05-2.8 2.708-.636-.318-1.559-.839-2.539-1.599.79-1.575.952-3.28.479-5.072zm-2.575 5.397c-.725.939-1.587 1.55-2.09 1.856-.081-.029-.163-.06-.243-.093l-.065-.026c-1.49-.616-2.747-1.656-3.635-3.01-.907-1.384-1.356-2.993-1.298-4.653.041-1.19.338-2.327.882-3.379.316-.07.638-.114.96-.131l.084-.002c.162-.003.324-.003.478 0 .227.011.454.035.677.07.073 1.513.445 3.145 1.105 4.852.637 1.644 1.694 3.162 3.144 4.515z" transform="translate(3 3) scale(0.4166666666666667)" fill="#DD2C00"/>
+            <rect width="16" height="16" rx="4" class="brand-mark-frame"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="1039" y="380" class="t-primary" font-size="9.7" font-weight="600" text-anchor="middle">Firebase Hosting</text>
+        <text data-detail="context" x="1039" y="396" class="t-muted" font-size="9" text-anchor="middle">site/ · data/v1</text>
+        </g>
+
+        <g id="node-pagina" data-node-id="pagina" data-node-label="Página del distrito" tabindex="0" role="button" aria-label="Focus Página del distrito, teléfono · sin conexión, Architecture component" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="teléfono · sin conexión" data-node-context="Architecture component">
+          <title>Página del distrito · teléfono · sin conexión · Architecture component</title>
+          <rect x="1200" y="350" width="150" height="64" rx="6" class="c-mask"/>
+          <rect x="1200" y="350" width="150" height="64" rx="6" class="c-frontend" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(1206 356) scale(0.6875)">
             <rect x="2" y="3" width="12" height="10" rx="2"/>
             <path d="M2 6.5h12"/>
             <circle cx="4.1" cy="4.8" r=".7" class="sigil-fill"/>
             <circle cx="6.3" cy="4.8" r=".7" class="sigil-fill"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="115" y="290" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Navegador</text>
-        <text data-detail="context" x="115" y="306" class="t-muted" font-size="9" text-anchor="middle">public/app.js</text>
+          <text data-node-label="" data-detail-anchor="" x="1275" y="380" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Página del distrito</text>
+        <text data-detail="context" x="1275" y="396" class="t-muted" font-size="9" text-anchor="middle">teléfono · sin conexión</text>
         </g>
 
-        <g id="node-tiles" data-node-id="tiles" data-node-label="OSM + relieve" tabindex="0" role="button" aria-label="Focus OSM + relieve, teselas, Architecture component" aria-pressed="false" data-node-kind="external" data-node-sublabel="teselas" data-node-context="Architecture component">
-          <title>OSM + relieve · teselas · Architecture component</title>
-          <rect x="40" y="90" width="150" height="64" rx="6" class="c-mask"/>
-          <rect x="40" y="90" width="150" height="64" rx="6" class="c-external" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(46 96) scale(0.6875)">
+        <g id="node-pnda" data-node-id="pnda" data-node-label="Datos abiertos PNDA" tabindex="0" role="button" aria-label="Focus Datos abiertos PNDA, INDECI, SUNASS, GORE, Architecture component" aria-pressed="false" data-node-kind="external" data-node-sublabel="INDECI, SUNASS, GORE" data-node-context="Architecture component">
+          <title>Datos abiertos PNDA · INDECI, SUNASS, GORE · Architecture component</title>
+          <rect x="20" y="530" width="150" height="64" rx="6" class="c-mask"/>
+          <rect x="20" y="530" width="150" height="64" rx="6" class="c-external" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(26 536) scale(0.6875)">
             <rect x="2.5" y="5" width="8.5" height="8" rx="1.5"/>
             <path d="M8 2.5h5.5V8M13.5 2.5 7.5 8.5"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="115" y="120" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">OSM + relieve</text>
-        <text data-detail="context" x="115" y="136" class="t-muted" font-size="9" text-anchor="middle">teselas</text>
-        </g>
-
-        <g id="node-server" data-node-id="server" data-node-label="server.mjs" tabindex="0" role="button" aria-label="Focus server.mjs, 127.0.0.1:4321, Servidor local" aria-pressed="false" data-node-kind="backend" data-node-sublabel="127.0.0.1:4321" data-node-context="Servidor local">
-          <title>server.mjs · 127.0.0.1:4321 · Servidor local</title>
-          <rect x="300" y="260" width="150" height="64" rx="6" class="c-mask"/>
-          <rect x="300" y="260" width="150" height="64" rx="6" class="c-backend" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(306 266) scale(0.6875)">
-            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
-          </g>
-          <text data-node-label="" data-detail-anchor="" x="375" y="290" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">server.mjs</text>
-        <text data-detail="context" x="375" y="306" class="t-muted" font-size="9" text-anchor="middle">127.0.0.1:4321</text>
-        </g>
-
-        <g id="node-conn" data-node-id="conn" data-node-label="Conector SENAMHI" tabindex="0" role="button" aria-label="Focus Conector SENAMHI, senamhi.mjs, Servidor local" aria-pressed="false" data-node-kind="backend" data-node-sublabel="senamhi.mjs" data-node-context="Servidor local">
-          <title>Conector SENAMHI · senamhi.mjs · Servidor local</title>
-          <rect x="560" y="260" width="160" height="64" rx="6" class="c-mask"/>
-          <rect x="560" y="260" width="160" height="64" rx="6" class="c-backend" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(566 266) scale(0.6875)">
-            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
-          </g>
-          <text data-node-label="" data-detail-anchor="" x="640" y="290" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Conector SENAMHI</text>
-        <text data-detail="context" x="640" y="306" class="t-muted" font-size="9" text-anchor="middle">senamhi.mjs</text>
-        </g>
-
-        <g id="node-wms" data-node-id="wms" data-node-label="Proxy WMS" tabindex="0" role="button" aria-label="Focus Proxy WMS, map-wms-proxy.mjs, Servidor local" aria-pressed="false" data-node-kind="backend" data-node-sublabel="map-wms-proxy.mjs" data-node-context="Servidor local">
-          <title>Proxy WMS · map-wms-proxy.mjs · Servidor local</title>
-          <rect x="560" y="90" width="160" height="64" rx="6" class="c-mask"/>
-          <rect x="560" y="90" width="160" height="64" rx="6" class="c-backend" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(566 96) scale(0.6875)">
-            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
-          </g>
-          <text data-node-label="" data-detail-anchor="" x="640" y="120" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Proxy WMS</text>
-        <text data-detail="context" x="640" y="136" class="t-muted" font-size="9" text-anchor="middle">map-wms-proxy.mjs</text>
-        </g>
-
-        <g id="node-store" data-node-id="store" data-node-label="Archivo manual" tabindex="0" role="button" aria-label="Focus Archivo manual, model.mjs → store.json, Servidor local" aria-pressed="false" data-node-kind="database" data-node-sublabel="model.mjs → store.json" data-node-context="Servidor local">
-          <title>Archivo manual · model.mjs → store.json · Servidor local</title>
-          <rect x="290" y="420" width="170" height="64" rx="6" class="c-mask"/>
-          <rect x="290" y="420" width="170" height="64" rx="6" class="c-database" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(296 426) scale(0.6875)">
-            <ellipse cx="8" cy="4" rx="5" ry="2"/>
-            <path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/>
-          </g>
-          <text data-node-label="" data-detail-anchor="" x="375" y="450" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Archivo manual</text>
-        <text data-detail="context" x="375" y="466" class="t-muted" font-size="9" text-anchor="middle">model.mjs → store.json</text>
-        </g>
-
-        <g id="node-cache" data-node-id="cache" data-node-label="Copia oficial" tabindex="0" role="button" aria-label="Focus Copia oficial, senamhi-cache / archive, Servidor local" aria-pressed="false" data-node-kind="database" data-node-sublabel="senamhi-cache / archive" data-node-context="Servidor local">
-          <title>Copia oficial · senamhi-cache / archive · Servidor local</title>
-          <rect x="555" y="420" width="170" height="64" rx="6" class="c-mask"/>
-          <rect x="555" y="420" width="170" height="64" rx="6" class="c-database" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(561 426) scale(0.6875)">
-            <ellipse cx="8" cy="4" rx="5" ry="2"/>
-            <path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/>
-          </g>
-          <text data-node-label="" data-detail-anchor="" x="640" y="450" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Copia oficial</text>
-        <text data-detail="context" x="640" y="466" class="t-muted" font-size="9" text-anchor="middle">senamhi-cache / archive</text>
-        </g>
-
-        <g id="node-api" data-node-id="api" data-node-label="API SENAMHI" tabindex="0" role="button" aria-label="Focus API SENAMHI, weather-warnings, Architecture component" aria-pressed="false" data-node-kind="external" data-node-sublabel="weather-warnings" data-node-context="Architecture component">
-          <title>API SENAMHI · weather-warnings · Architecture component</title>
-          <rect x="840" y="260" width="150" height="64" rx="6" class="c-mask"/>
-          <rect x="840" y="260" width="150" height="64" rx="6" class="c-external" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(846 266) scale(0.6875)">
-            <rect x="2.5" y="5" width="8.5" height="8" rx="1.5"/>
-            <path d="M8 2.5h5.5V8M13.5 2.5 7.5 8.5"/>
-          </g>
-          <text data-node-label="" data-detail-anchor="" x="915" y="290" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">API SENAMHI</text>
-        <text data-detail="context" x="915" y="306" class="t-muted" font-size="9" text-anchor="middle">weather-warnings</text>
-        </g>
-
-        <g id="node-idesep" data-node-id="idesep" data-node-label="IDESEP SENAMHI" tabindex="0" role="button" aria-label="Focus IDESEP SENAMHI, mapas WMS, Architecture component" aria-pressed="false" data-node-kind="external" data-node-sublabel="mapas WMS" data-node-context="Architecture component">
-          <title>IDESEP SENAMHI · mapas WMS · Architecture component</title>
-          <rect x="840" y="90" width="150" height="64" rx="6" class="c-mask"/>
-          <rect x="840" y="90" width="150" height="64" rx="6" class="c-external" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(846 96) scale(0.6875)">
-            <rect x="2.5" y="5" width="8.5" height="8" rx="1.5"/>
-            <path d="M8 2.5h5.5V8M13.5 2.5 7.5 8.5"/>
-          </g>
-          <text data-node-label="" data-detail-anchor="" x="915" y="120" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">IDESEP SENAMHI</text>
-        <text data-detail="context" x="915" y="136" class="t-muted" font-size="9" text-anchor="middle">mapas WMS</text>
+          <text data-node-label="" data-detail-anchor="" x="95" y="560" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Datos abiertos PNDA</text>
+        <text data-detail="context" x="95" y="576" class="t-muted" font-size="9" text-anchor="middle">INDECI, SUNASS, GORE</text>
         </g>
 
         <!-- Connection labels -->
-        <g data-detail="context" data-edge-from="browser" data-edge-to="server" data-edge-label="HTTP local" data-edge-key="0" data-edge-id="browser-server">
-          <rect x="216" y="272" width="58" height="14" rx="3" class="c-mask"/>
-          <text x="245" y="282" class="t-backend" font-size="8" text-anchor="middle">HTTP local</text>
+        <g data-detail="context" data-edge-from="senamhi" data-edge-to="recolector" data-edge-label="15 min" data-edge-key="0" data-edge-id="senamhi-recolector">
+          <rect x="193.6" y="355" width="38.8" height="14" rx="3" class="c-mask"/>
+          <text x="213" y="365" class="t-backend" font-size="8" text-anchor="middle">15 min</text>
         </g>
-        <g data-detail="context" data-edge-from="browser" data-edge-to="tiles" data-edge-label="teselas" data-edge-key="1" data-edge-id="browser-tiles">
-          <rect x="93.2" y="240" width="43.6" height="14" rx="3" class="c-mask"/>
-          <text x="115" y="250" class="t-messagebus" font-size="8" text-anchor="middle">teselas</text>
+        <g data-detail="context" data-edge-from="recolector" data-edge-to="edicion" data-edge-label="SHA-256" data-edge-key="1" data-edge-id="recolector-edicion">
+          <rect x="427.2" y="362" width="43.6" height="14" rx="3" class="c-mask"/>
+          <text x="449" y="372" class="t-backend" font-size="8" text-anchor="middle">SHA-256</text>
         </g>
-        <g data-detail="context" data-edge-from="server" data-edge-to="conn" data-edge-label="snapshot" data-edge-key="2" data-edge-id="server-conn">
-          <rect x="480.8" y="272" width="48.4" height="14" rx="3" class="c-mask"/>
-          <text x="505" y="282" class="t-muted" font-size="8" text-anchor="middle">snapshot</text>
+        <g data-detail="context" data-edge-from="edicion" data-edge-to="revision" data-edge-label="revisar" data-edge-key="2" data-edge-id="edicion-revision">
+          <rect x="663.2" y="362" width="43.6" height="14" rx="3" class="c-mask"/>
+          <text x="685" y="372" class="t-backend" font-size="8" text-anchor="middle">revisar</text>
         </g>
-        <g data-detail="context" data-edge-from="conn" data-edge-to="api" data-edge-label="cada 15 min" data-edge-key="3" data-edge-id="conn-api">
-          <rect x="748.6" y="272" width="62.8" height="14" rx="3" class="c-mask"/>
-          <text x="780" y="282" class="t-backend" font-size="8" text-anchor="middle">cada 15 min</text>
+        <g data-detail="context" data-edge-from="revision" data-edge-to="hosting" data-edge-label="deploy" data-edge-key="3" data-edge-id="revision-hosting">
+          <rect x="901.6" y="362" width="38.8" height="14" rx="3" class="c-mask"/>
+          <text x="921" y="372" class="t-backend" font-size="8" text-anchor="middle">deploy</text>
         </g>
-        <g data-detail="context" data-edge-from="conn" data-edge-to="cache" data-edge-label="escritura atómica" data-edge-key="4" data-edge-id="conn-cache">
-          <rect x="594.2" y="328" width="91.6" height="14" rx="3" class="c-mask"/>
-          <text x="640" y="338" class="t-muted" font-size="8" text-anchor="middle">escritura atómica</text>
+        <g data-detail="context" data-edge-from="hosting" data-edge-to="pagina" data-edge-label="HTTPS" data-edge-key="4" data-edge-id="hosting-pagina">
+          <rect x="1140" y="362" width="34" height="14" rx="3" class="c-mask"/>
+          <text x="1157" y="372" class="t-backend" font-size="8" text-anchor="middle">HTTPS</text>
         </g>
-        <g data-detail="context" data-edge-from="server" data-edge-to="wms" data-edge-label="/api/map-wms" data-edge-key="5" data-edge-id="server-wms">
-          <rect x="421.7" y="216" width="67.6" height="14" rx="3" class="c-mask"/>
-          <text x="455.5" y="226" class="t-muted" font-size="8" text-anchor="middle">/api/map-wms</text>
+        <g data-detail="context" data-edge-from="pnda" data-edge-to="recolector" data-edge-label="antecedentes" data-edge-key="5" data-edge-id="pnda-recolector">
+          <rect x="179.2" y="455.5" width="67.6" height="14" rx="3" class="c-mask"/>
+          <text x="213" y="465.5" class="t-messagebus" font-size="8" text-anchor="middle">antecedentes</text>
         </g>
-        <g data-detail="context" data-edge-from="wms" data-edge-to="idesep" data-edge-label="PNG" data-edge-key="6" data-edge-id="wms-idesep">
-          <rect x="765" y="102" width="30" height="14" rx="3" class="c-mask"/>
-          <text x="780" y="112" class="t-muted" font-size="8" text-anchor="middle">PNG</text>
+        <g data-detail="context" data-edge-from="recolector" data-edge-to="explicacion" data-edge-label="nivel y lugar" data-edge-key="6" data-edge-id="recolector-explicacion">
+          <rect x="294.8" y="330" width="72.4" height="14" rx="3" class="c-mask"/>
+          <text x="331" y="340" class="t-muted" font-size="8" text-anchor="middle">nivel y lugar</text>
         </g>
-        <g data-detail="context" data-edge-from="server" data-edge-to="store" data-edge-label="/api/events" data-edge-key="7" data-edge-id="server-store">
-          <rect x="343.6" y="328" width="62.8" height="14" rx="3" class="c-mask"/>
-          <text x="375" y="338" class="t-muted" font-size="8" text-anchor="middle">/api/events</text>
+        <g data-detail="context" data-edge-from="explicacion" data-edge-to="gemini" data-edge-label="redacta" data-edge-key="7" data-edge-id="explicacion-gemini">
+          <rect x="486.2" y="112" width="43.6" height="14" rx="3" class="c-mask"/>
+          <text x="508" y="122" class="t-muted" font-size="8" text-anchor="middle">redacta</text>
+        </g>
+        <g data-detail="context" data-edge-from="verificador" data-edge-to="gemini" data-edge-label="extrae afirmaciones" data-edge-key="8" data-edge-id="verificador-gemini">
+          <rect x="811.4" y="112" width="101.2" height="14" rx="3" class="c-mask"/>
+          <text x="862" y="122" class="t-muted" font-size="8" text-anchor="middle">extrae afirmaciones</text>
+        </g>
+        <g data-detail="context" data-edge-from="hosting" data-edge-to="verificador" data-edge-label="/api/verificar" data-edge-key="9" data-edge-id="hosting-verificador">
+          <rect x="1000.4" y="330" width="77.2" height="14" rx="3" class="c-mask"/>
+          <text x="1039" y="340" class="t-muted" font-size="8" text-anchor="middle">/api/verificar</text>
+        </g>
+        <g data-detail="context" data-edge-from="pagina" data-edge-to="geoperu" data-edge-label="imagen WMS" data-edge-key="10" data-edge-id="pagina-geoperu">
+          <rect x="1246" y="330" width="58" height="14" rx="3" class="c-mask"/>
+          <text x="1275" y="340" class="t-messagebus" font-size="8" text-anchor="middle">imagen WMS</text>
         </g>
 
         <!-- Boundary labels (foreground masks keep routes out of titles) -->
-        <g data-graph-role="structural-frame-label" data-composition-frame-id="0" data-composition-frame-kind="region" data-composition-frame-label="Servidor local">
-          <rect data-graph-role="structural-frame-label-mask" x="264" y="70" width="85.6" height="16" rx="3" class="c-mask"/>
-          <text data-boundary-label="" x="268" y="83" class="t-cloud" font-size="9" font-weight="600">Servidor local</text>
+        <g data-graph-role="structural-frame-label" data-composition-frame-id="0" data-composition-frame-kind="region" data-composition-frame-label="PC en Perú · publicación">
+          <rect data-graph-role="structural-frame-label-mask" x="230" y="150" width="139.6" height="16" rx="3" class="c-mask"/>
+          <text data-boundary-label="" x="234" y="163" class="t-cloud" font-size="9" font-weight="600">PC en Perú · publicación</text>
+        </g>
+
+        <g data-graph-role="structural-frame-label" data-composition-frame-id="1" data-composition-frame-kind="region" data-composition-frame-label="Google Cloud">
+          <rect data-graph-role="structural-frame-label-mask" x="938" y="150" width="74.8" height="16" rx="3" class="c-mask"/>
+          <text data-boundary-label="" x="942" y="163" class="t-cloud" font-size="9" font-weight="600">Google Cloud</text>
         </g>
 
         <!-- Legend -->
         <g data-legend="" data-legend-bridge="">
-          <text x="40" y="536" class="t-primary" font-size="12" font-weight="650">Legend</text>
-          <g data-legend-semantic-kind="frontend" data-legend-kind="frontend" data-legend-label="Frontend" data-legend-x="40" data-legend-baseline="556" data-legend-width="83">
-            <rect x="40" y="547" width="16" height="10" rx="2.5" class="c-frontend" stroke-width="1"/>
-            <text x="62" y="556" class="t-muted" font-size="10" font-weight="500">Frontend</text>
+          <text x="40" y="626" class="t-primary" font-size="12" font-weight="650">Legend</text>
+          <g data-legend-semantic-kind="frontend" data-legend-kind="frontend" data-legend-label="Frontend" data-legend-x="40" data-legend-baseline="646" data-legend-width="83">
+            <rect x="40" y="637" width="16" height="10" rx="2.5" class="c-frontend" stroke-width="1"/>
+            <text x="62" y="646" class="t-muted" font-size="10" font-weight="500">Frontend</text>
           </g>
-          <g data-legend-semantic-kind="backend" data-legend-kind="backend" data-legend-label="Backend" data-legend-x="145" data-legend-baseline="556" data-legend-width="78">
-            <rect x="145" y="547" width="16" height="10" rx="2.5" class="c-backend" stroke-width="1"/>
-            <text x="167" y="556" class="t-muted" font-size="10" font-weight="500">Backend</text>
+          <g data-legend-semantic-kind="backend" data-legend-kind="backend" data-legend-label="Backend" data-legend-x="145" data-legend-baseline="646" data-legend-width="78">
+            <rect x="145" y="637" width="16" height="10" rx="2.5" class="c-backend" stroke-width="1"/>
+            <text x="167" y="646" class="t-muted" font-size="10" font-weight="500">Backend</text>
           </g>
-          <g data-legend-semantic-kind="database" data-legend-kind="database" data-legend-label="Database" data-legend-x="245" data-legend-baseline="556" data-legend-width="83">
-            <rect x="245" y="547" width="16" height="10" rx="2.5" class="c-database" stroke-width="1"/>
-            <text x="267" y="556" class="t-muted" font-size="10" font-weight="500">Database</text>
+          <g data-legend-semantic-kind="database" data-legend-kind="database" data-legend-label="Database" data-legend-x="245" data-legend-baseline="646" data-legend-width="83">
+            <rect x="245" y="637" width="16" height="10" rx="2.5" class="c-database" stroke-width="1"/>
+            <text x="267" y="646" class="t-muted" font-size="10" font-weight="500">Database</text>
           </g>
-          <g data-legend-semantic-kind="external" data-legend-kind="external" data-legend-label="External" data-legend-x="350" data-legend-baseline="556" data-legend-width="83">
-            <rect x="350" y="547" width="16" height="10" rx="2.5" class="c-external" stroke-width="1"/>
-            <text x="372" y="556" class="t-muted" font-size="10" font-weight="500">External</text>
+          <g data-legend-semantic-kind="cloud" data-legend-kind="cloud" data-legend-label="Cloud" data-legend-x="350" data-legend-baseline="646" data-legend-width="68">
+            <rect x="350" y="637" width="16" height="10" rx="2.5" class="c-cloud" stroke-width="1"/>
+            <text x="372" y="646" class="t-muted" font-size="10" font-weight="500">Cloud</text>
+          </g>
+          <g data-legend-semantic-kind="security" data-legend-kind="security" data-legend-label="Security" data-legend-x="440" data-legend-baseline="646" data-legend-width="83">
+            <rect x="440" y="637" width="16" height="10" rx="2.5" class="c-security" stroke-width="1"/>
+            <text x="462" y="646" class="t-muted" font-size="10" font-weight="500">Security</text>
+          </g>
+          <g data-legend-semantic-kind="external" data-legend-kind="external" data-legend-label="External" data-legend-x="545" data-legend-baseline="646" data-legend-width="83">
+            <rect x="545" y="637" width="16" height="10" rx="2.5" class="c-external" stroke-width="1"/>
+            <text x="567" y="646" class="t-muted" font-size="10" font-weight="500">External</text>
           </g>
         </g>
       </svg>
@@ -5389,7 +5453,40 @@
 
     <!-- Info Cards -->
     <div class="cards">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-dot cyan"></div>
+          <h3>Lectura</h3>
+        </div>
+        <ul>
+          <li>&bull; Sitio estático en CDN, sin servidor ni base de datos</li>
+          <li>&bull; El service worker guarda la última edición sin conexión</li>
+        </ul>
+      </div>
 
+      <div class="card">
+        <div class="card-header">
+          <div class="card-dot emerald"></div>
+          <h3>Publicación</h3>
+        </div>
+        <ul>
+          <li>&bull; Recolector en una PC en Perú cada 15 minutos</li>
+          <li>&bull; Ninguna edición sale sin aprobación ligada a su SHA-256</li>
+          <li>&bull; PNDA: daños, decretos y dengue por distrito</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-dot rose"></div>
+          <h3>IA con límites</h3>
+        </div>
+        <ul>
+          <li>&bull; Gemini lee y redacta; el código decide nivel y veredicto</li>
+          <li>&bull; Todo texto pasa el validador o queda la plantilla</li>
+          <li>&bull; Banco de 30 mensajes: 30/30, cero «coincide» falsos</li>
+        </ul>
+      </div>
     </div>
 
   </div>

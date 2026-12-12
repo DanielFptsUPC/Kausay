@@ -1,7 +1,8 @@
 // Copia sin conexión: la página abre aunque falle la señal, con los últimos datos descargados.
-const CACHE = 'kausay-4.1-editions';
+// Cambiar el nombre borra las copias anteriores al activarse.
+const CACHE = 'kausay-4.2';
 const EDITION = 'data/v1/edicion.json';
-const SHELL = ['./', 'styles.css', 'app.js', 'official-forecasts.js', 'district-map.js', 'official-domain.mjs', 'geo.mjs', 'icons.js', 'favicon.svg', 'widget.html', 'widget.js', 'fonts/atkinson-400.woff2', 'fonts/atkinson-700.woff2', 'data/v1/distritos.json'];
+const SHELL = ['./', 'styles.css', 'app.js', 'official-forecasts.js', 'verify.js', 'district-map.js', 'official-domain.mjs', 'geo.mjs', 'icons.js', 'favicon.svg', 'widget.html', 'widget.js', 'fonts/atkinson-400.woff2', 'fonts/atkinson-700.woff2', 'data/v1/distritos.json'];
 
 async function install() {
   const cache = await caches.open(CACHE);
@@ -46,8 +47,8 @@ self.addEventListener('fetch', event => {
     event.respondWith(dataResponse(event.request));
     return;
   }
-  // Página: la copia guardada al instante; la red la renueva para la próxima visita.
-  const network = fetch(event.request).then(response => save(event.request, response));
-  event.waitUntil(network.catch(() => null));
-  event.respondWith(caches.match(event.request, { cacheName: CACHE, ignoreSearch: true }).then(hit => hit || network));
+  // Página: primero la red, para que HTML y JavaScript sean siempre de la misma versión; sin señal, la última copia.
+  // Una copia servida antes que la red mezclaba archivos de versiones distintas y la página no llegaba a mostrar datos.
+  const cached = () => caches.match(event.request, { cacheName: CACHE, ignoreSearch: true });
+  event.respondWith(fetch(event.request).then(response => response.ok ? save(event.request, response) : cached().then(hit => hit || response), () => cached().then(hit => hit || Response.error())));
 });

@@ -9,6 +9,8 @@
   },
   "scripts": {
     "start": "node server.mjs",
+    "verifier": "node verifier-server.mjs",
+    "eval": "node scripts/eval-verifier.mjs",
     "public": "node server.mjs --public",
     "collect": "node scripts/collect-edition.mjs",
     "release": "node scripts/release-edition.mjs",
