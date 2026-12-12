@@ -1,0 +1,78 @@
+@if (open()) {
+  <section class="panel" role="dialog" aria-label="¿Es cierto?" (keydown.escape)="close()">
+    <header class="head">
+      <mat-icon aria-hidden="true">fact_check</mat-icon>
+      <h2>¿Es cierto?</h2>
+      @if (!online()) { <span class="offline"><mat-icon aria-hidden="true">cloud_off</mat-icon>Sin conexión</span> }
+      <button matIconButton type="button" class="close" aria-label="Cerrar" (click)="close()"><mat-icon>close</mat-icon></button>
+    </header>
+
+    <ol class="log" role="log" aria-live="polite" #log>
+      @for (message of chat.messages(); track message.id) {
+        <li class="msg" [class.user]="message.role === 'user'">
+          <div class="bubble">
+            @if (message.pending) {
+              <span class="typing" role="status" aria-label="Consultando"><i></i><i></i><i></i></span>
+            } @else {
+              @if (message.audio) { <mat-icon aria-hidden="true">mic</mat-icon> }
+              <span class="text">{{ message.text }}</span>
+              @if (message.role === 'bot' && message.id) {
+                <button matIconButton type="button" class="listen" [attr.aria-label]="chat.speaking() === message.id ? 'Detener' : 'Escuchar'" [attr.aria-pressed]="chat.speaking() === message.id" (click)="chat.speak(message.id)">
+                  <mat-icon>{{ chat.speaking() === message.id ? 'stop_circle' : 'volume_up' }}</mat-icon>
+                </button>
+              }
+            }
+          </div>
+          @if (message.sources?.length && !message.pending) {
+            <ul class="sources" aria-label="Fuentes">
+              @for (source of message.sources; track source.url) {
+                <li><a [href]="source.url" target="_blank" rel="noopener noreferrer">{{ source.titulo }}</a></li>
+              }
+            </ul>
+          }
+          @if (message.origin && !message.pending) {
+            <p class="meta" [attr.data-origin]="message.origin">
+              <mat-icon aria-hidden="true">{{ icons[message.origin] }}</mat-icon>{{ originText(message) }}
+              @if (message.ai) { <span class="ai">IA</span> }
+            </p>
+          }
+        </li>
+      }
+    </ol>
+
+    @if (!chat.busy() && !recording()) {
+      <div class="suggestions">
+        <button type="button" class="chip check" [attr.aria-pressed]="verifying()" (click)="toggleVerify()">
+          <mat-icon aria-hidden="true">fact_check</mat-icon>Revisar un mensaje
+        </button>
+        @for (text of suggestions; track text) {
+          <button type="button" class="chip" (click)="suggest(text)">{{ text }}</button>
+        }
+      </div>
+    }
+
+    @if (recording()) {
+      <div class="composer recording" role="group" aria-label="Grabando audio">
+        <button matIconButton type="button" class="round" aria-label="Descartar audio" (click)="cancelRecording()"><mat-icon>delete</mat-icon></button>
+        <span class="rec" role="timer"><i aria-hidden="true"></i>Grabando {{ timeText() }}</span>
+        <button matIconButton type="button" class="round send" aria-label="Enviar audio" (click)="sendRecording()"><mat-icon>send</mat-icon></button>
+      </div>
+    } @else {
+      <form class="composer" (submit)="submit($event)">
+        <input #field class="field" type="text" name="pregunta" maxlength="500" enterkeyhint="send" autocomplete="off"
+          [placeholder]="verifying() ? 'Pega el mensaje' : 'Escribe tu pregunta'" [attr.aria-label]="verifying() ? 'Mensaje a revisar' : 'Tu pregunta'" [value]="draft()" (input)="typed($event)" />
+        @if (draft().trim()) {
+          <button matIconButton type="submit" class="round send" aria-label="Enviar" [disabled]="chat.busy()"><mat-icon>send</mat-icon></button>
+        } @else if (micAvailable && !verifying()) {
+          <button matIconButton type="button" class="round send" aria-label="Grabar audio" [disabled]="chat.busy()" (click)="startRecording()"><mat-icon>mic</mat-icon></button>
+        } @else {
+          <button matIconButton type="submit" class="round send" aria-label="Enviar" disabled><mat-icon>send</mat-icon></button>
+        }
+      </form>
+    }
+  </section>
+}
+
+<button #fab matFab extended type="button" class="fab" [attr.aria-expanded]="open()" (click)="toggle()">
+  <mat-icon aria-hidden="true">{{ open() ? 'close' : 'fact_check' }}</mat-icon>{{ open() ? 'Cerrar' : '¿Es cierto?' }}
+</button>

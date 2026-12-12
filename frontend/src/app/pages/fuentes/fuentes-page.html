@@ -1,0 +1,33 @@
+<div class="page-heading">
+  <h1 class="page-title" tabindex="-1">Fuentes</h1>
+  @if (loaded()) { <span class="count">{{ sources().length }} fuentes</span> }
+</div>
+
+@if (failed()) {
+  <p class="error">No pudimos cargar las fuentes.</p>
+}
+
+<div class="sources-grid">
+  @for (source of sources(); track source.id) {
+    <mat-card appearance="outlined" class="source-card">
+      <mat-card-header>
+        <div class="badges">
+          <span class="chip" [class.chip-ok]="source.official">{{ source.kind }}</span>
+          <span class="role">{{ source.role }}</span>
+        </div>
+      </mat-card-header>
+      <mat-card-content>
+        <h2 class="source-name">{{ source.name }}</h2>
+        <p>{{ source.description }}</p>
+        <dl>
+          <div><dt>Cobertura</dt><dd>{{ source.coverage }}</dd></div>
+          <div><dt>Formato</dt><dd>{{ source.access }}</dd></div>
+          <div><dt>Conexión</dt><dd>{{ source.integration }}</dd></div>
+        </dl>
+      </mat-card-content>
+      <mat-card-actions>
+        <a matButton [href]="source.link" target="_blank" rel="noopener noreferrer">Abrir fuente<mat-icon iconPositionEnd>open_in_new</mat-icon></a>
+      </mat-card-actions>
+    </mat-card>
+  }
+</div>
