@@ -1,0 +1,30 @@
+:host { display: contents; }
+
+.backdrop {
+  position: fixed; inset: 0; z-index: 40;
+  display: grid; place-items: center; padding: 16px;
+  background: rgba(23, 51, 47, .55);
+}
+
+.dialog {
+  position: relative; width: min(440px, 100%); max-height: min(90dvh, 720px);
+  overflow: auto; padding: 20px 20px 24px; border-radius: 24px;
+  background: var(--mat-sys-surface); color: var(--mat-sys-on-surface);
+  box-shadow: 0 12px 40px rgba(23, 51, 47, .35);
+}
+
+.close {
+  position: absolute; top: 8px; right: 8px;
+  --mat-icon-button-icon-color: var(--mat-sys-on-surface);
+}
+
+h2 {
+  margin: 0 40px 20px 0; font-size: 1.2rem; line-height: 1.35; text-wrap: balance;
+}
+
+.form {
+  display: grid; gap: 12px;
+  mat-form-field { width: 100%; }
+}
+
+.send { width: 100%; margin-top: 4px; }

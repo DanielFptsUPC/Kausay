@@ -18,7 +18,7 @@ const GREETING_AGAIN = 'Aquí sigo. ¿Qué necesitas saber?';
 export const NOT_UNDERSTOOD = 'No te entiendo tu pregunta, recuerda nosotros respondemos a preguntas relacionadas al Fenómeno del Niño. En el Norte del Perú.\n\n¿Qué necesitas saber el día de hoy?';
 const ASK_WHAT = '¿Qué necesitas saber el día de hoy?';
 // Botones que acompañan al saludo y al «no te entendí»; los tres últimos se contestan con los datos, sin modelo.
-export const OPTIONS = ['Revisar un mensaje', 'Pronóstico de hoy', 'Estado de los ríos', 'Zona más afectada', 'Teléfonos de emergencia'];
+export const OPTIONS = ['Revisar un mensaje', 'Pronóstico de hoy', 'Estado de los ríos', 'Teléfonos de emergencia'];
 // Lo que no se entiende y lo que no tiene que ver con el Fenómeno El Niño reciben la misma respuesta, con el menú.
 export const OFF_TOPIC = NOT_UNDERSTOOD;
 const oneLine = text => String(text ?? '').replace(/\s+/g, ' ').trim();

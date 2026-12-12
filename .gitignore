@@ -18,6 +18,7 @@ backups/
 backend/data/rivers-cache.json
 backend/data/rivers-cache.json.tmp
 backend/data/rivers-requests.jsonl
+backend/data/registros.jsonl
 backend/data/explicaciones.json
 backend/data/cercaperu-cache.json
 backend/data/cercaperu-cache.json.tmp
