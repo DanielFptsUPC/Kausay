@@ -133,6 +133,9 @@ test('si un modelo está saturado prueba el siguiente; un error del pedido no se
   const fetchImpl = async url => { const model = url.match(/models\/(\w+):/)[1]; asked.push(model); return reply(statuses[model], model); };
   assert.equal((await extractClaims({ text: 'x', today: '2026-12-10', apiKey: 'k', models: ['a', 'b', 'c'], fetchImpl })).modelo, 'b');
   assert.deepEqual(asked, ['a', 'b']);
+  statuses.a = 404; asked.length = 0; // un modelo que no existe para la clave no deja al chat sin respuesta
+  assert.equal((await extractClaims({ text: 'x', today: '2026-12-10', apiKey: 'k', models: ['a', 'b'], fetchImpl })).modelo, 'b');
+  assert.deepEqual(asked, ['a', 'b']);
   statuses.a = 400; asked.length = 0;
   await assert.rejects(extractClaims({ text: 'x', today: '2026-12-10', apiKey: 'k', models: ['a', 'b'], fetchImpl }), /a: Gemini respondió HTTP 400/);
   assert.deepEqual(asked, ['a']);

@@ -21,6 +21,14 @@
 4. Sin entender, o fuera del Fenómeno El Niño → «No te entiendo tu pregunta, recuerda, nosotros solo respondemos a preguntas relacionadas al Fenómeno del Niño. ¿Qué necesitas saber el día de hoy?» y otra vez los botones (`NOT_UNDERSTOOD` en `shared/chat.mjs`).
 5. Saludo, botones y «no te entendí» funcionan sin internet y sin clave de IA (`shared/chat.mjs`). Con IA, además, una respuesta de Gemini igual a la anterior se reemplaza por los datos fijos.
 
+## Voz con Gemini
+- **Clave:** `GEMINI_API_KEY` en `backend/.env` (ignorado por Git). Solo la lee el servidor; no está en el paquete del navegador ni en los registros.
+- **Flujo:** el micrófono graba hasta 60 s (descartar o enviar) → WAV 16 kHz → Gemini lo escucha, la burbuja muestra lo que entendió → responde con texto y con la voz de Gemini (TTS).
+- **Saludo por voz:** si lo que Gemini entendió es un saludo, un sí/no o un botón, la respuesta sale del texto fijo (saludo exacto y opciones), no del modelo.
+- **Seguimiento:** el historial viaja con el audio; «¿y mañana?» se entiende con el tema y el distrito anteriores.
+- **Fallos:** sin clave → «Ahora no puedo escuchar audios. Escribe tu pregunta.»; Gemini caído → «No pude escuchar el audio…»; sin micrófono o sin permiso → aviso con «Escribe tu pregunta». El campo de texto siempre queda disponible.
+- **Antes de publicar:** `npm run gemini:check` lista los modelos que la clave puede usar y marca los del chat y la voz; con `-- --probe` hace una llamada mínima a cada uno. Los límites de uso se ven en aistudio.google.com/usage (pestaña Rate limit).
+
 ## Conversación (sin bucles)
 - **Primera vez:** el chat abre con el saludo y los botones. Se guarda `kausay.chat.used` en el navegador; después abre vacío. Los botones vuelven solo bajo un saludo o un «no te entendí». «Revisar un mensaje» queda además como botón fijo en la cabecera.
 - **Historial completo:** el cliente envía las últimas respuestas enteras (hasta 1200 caracteres); recortadas a 300 perdían la pregunta final y la comparación con la respuesta anterior.

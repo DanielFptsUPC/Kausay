@@ -12,7 +12,7 @@ Nivel oficial de aviso de lluvia **por distrito** y estado de los ríos en Piura
 
 `Iniciar Kausay.cmd` hace los pasos 2 a 4: abre el backend en una ventana y la página en otra. Necesitas Node.js 20.19 o superior (22.12+ recomendado). El backend no tiene dependencias externas; solo la página las usa.
 
-Un solo servidor: `npm run build` y luego `npm run public` (o `node backend/server.mjs --web`) sirven la página compilada de `frontend/dist` junto con los datos.
+El backend (`npm start`, puerto 4321) es solo el servicio: datos y API. Su raíz muestra una HTML simple que confirma que está activo; la página la sirve el frontend (`npm run dev`, o `npm run build` y publicar `frontend/dist`).
 
 ## Qué hace
 
@@ -79,7 +79,7 @@ Kausay/
 └── docs/       Decisiones y documentación.
 ```
 
-- `frontend/`: `src/app/core` (datos y formato), `src/app/pages` (Avisos, ¿Es cierto?, Fuentes, Proyecto), `src/app/ui` (tarjeta de nivel y leyenda), `src/app/widget` (`widget.html`) y `public/sw.js` (service worker). `npm run build` genera `frontend/dist`, que el backend sirve o `npm run build:static` copia a un CDN.
+- `frontend/`: `src/app/core` (datos y formato), `src/app/pages` (Avisos, ¿Es cierto?, Fuentes, Proyecto), `src/app/ui` (tarjeta de nivel y leyenda), `src/app/widget` (`widget.html`) y `public/sw.js` (service worker). `npm run build` genera `frontend/dist`, que `npm run build:static` copia a un CDN.
 - `backend/`: `server.mjs` (servidor local y público), `senamhi.mjs`, `rivers.mjs`, `nowcasting.mjs`, `fetch-json.mjs` (conectores con reintentos, caché y registro), `public-data.mjs` (archivos públicos y lista de lo que se publica), `verifier*.mjs`, `scripts/` (exportación, prueba de carga, límites) y `test/`.
 - `shared/`: el backend la importa directamente y la página la incluye en su paquete (alias `@shared/…`).
 - Los comandos `npm` se pueden ejecutar desde la raíz o desde `backend/`. `.env` va en `backend/`.

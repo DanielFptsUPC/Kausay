@@ -181,7 +181,10 @@ export function createChatHandler({ loadEdition, refresh = async () => {}, ask =
           const transcripcion = scrub(String(model.transcripcion ?? '')).slice(0, MAX_TEXT) || null;
           const heard = input.audio ? transcripcion ?? '' : text;
           const check = validateFree(model.respuesta, { sources: [context], maxLength: MAX_ANSWER });
-          if (model.suficiente === false && heard) {
+          // Saludo, «sí/no» o un botón dicho por voz: se contesta con el mismo texto fijo que por escrito (saludo exacto y opciones).
+          if (input.audio && transcripcion && (smallTalk(transcripcion, input.history) || isFollowUp(transcripcion, input.history) || isShortcut(transcripcion))) {
+            out = { ...fixed(transcripcion), transcripcion, modelo: model.modelo };
+          } else if (model.suficiente === false && heard) {
             // El portal no trae la respuesta: se busca en internet y se sintetiza.
             out = await searchInternet({ query: scrub(String(model.consulta || heard)).slice(0, MAX_TEXT), context, previous, search, log });
             out.transcripcion = input.audio ? transcripcion : null;

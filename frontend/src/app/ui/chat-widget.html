@@ -61,7 +61,7 @@
           [placeholder]="verifying() ? 'Pega el mensaje' : 'Escribe tu pregunta'" [attr.aria-label]="verifying() ? 'Mensaje a revisar' : 'Tu pregunta'" [value]="draft()" (input)="typed($event)" />
         @if (draft().trim()) {
           <button matIconButton type="submit" class="round send" aria-label="Enviar" [disabled]="chat.busy()"><mat-icon>send</mat-icon></button>
-        } @else if (micAvailable && !verifying()) {
+        } @else if (!verifying()) {
           <button matIconButton type="button" class="round send" aria-label="Grabar audio" [disabled]="chat.busy()" (click)="startRecording()"><mat-icon>mic</mat-icon></button>
         } @else {
           <button matIconButton type="submit" class="round send" aria-label="Enviar" disabled><mat-icon>send</mat-icon></button>

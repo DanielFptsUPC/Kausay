@@ -26,9 +26,6 @@ export async function publicAsset(name) {
   try { return (await stat(file)).isFile() ? file : null; } catch { return null; }
 }
 
-// Los archivos con código en el nombre no cambian nunca: el navegador puede guardarlos un año.
-export const isHashed = name => /-[A-Z0-9]{8}\.(js|css|woff2?)$/.test(name);
-
 async function walk(directory, prefix = '') {
   const found = [];
   for (const entry of await readdir(directory, { withFileTypes: true })) {

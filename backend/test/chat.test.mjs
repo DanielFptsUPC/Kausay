@@ -144,6 +144,43 @@ test('POST /api/chat: con una respuesta larga en el historial, repetir la pregun
   } finally { server.close(); }
 });
 
+test('por voz: el saludo responde la frase exacta con su voz; el seguimiento «¿y mañana?» usa la conversación', async () => {
+  const GREETING = 'Hola, ¿cómo estás? ¿Qué necesitas saber el día de hoy?';
+  const heard = { value: 'hola, ¿cómo estás?' };
+  const prompts = [];
+  const spoken = [];
+  const { server, post } = await serve({
+    ask: async input => { prompts.push(input.prompt); return { transcripcion: heard.value, respuesta: 'SENAMHI avisa lluvia fuerte mañana en Piura.', suficiente: true, modelo: 'prueba' }; },
+    say: async ({ text }) => { spoken.push(text); return { tipo: 'audio/wav', datos: 'UklGRg==', modelo: 'voz' }; }
+  });
+  const wav = { audio: { tipo: 'audio/wav', datos: 'UklGRg==' } };
+  try {
+    const hello = await (await post(wav)).json();
+    assert.equal(hello.respuesta, GREETING, 'Gemini no puede cambiar el saludo');
+    assert.equal(hello.transcripcion, 'hola, ¿cómo estás?');
+    assert.deepEqual(hello.audio, { tipo: 'audio/wav', datos: 'UklGRg==', modelo: 'voz' });
+    assert.deepEqual(spoken, [GREETING]);
+    assert.equal(offersOptions(hello.respuesta), true);
+
+    heard.value = 'y mañana?';
+    const history = [{ rol: 'user', texto: 'pronóstico de piura hoy' }, { rol: 'bot', texto: 'Piura (Piura, Piura)\nHoy jueves, 10 de diciembre: lluvia extrema.' }];
+    const follow = await (await post({ ...wav, historial: history })).json();
+    assert.match(follow.respuesta, /lluvia fuerte mañana en Piura/);
+    assert.equal(follow.transcripcion, 'y mañana?');
+    assert.match(prompts.at(-1), /CONVERSACIÓN PREVIA:\nPersona: pronóstico de piura hoy\nAsistente: Piura/);
+    assert.ok(follow.audio);
+  } finally { server.close(); }
+});
+
+test('por voz: un botón dicho en voz alta se contesta con los datos fijos', async () => {
+  const { server, post } = await serve({ ask: async () => ({ transcripcion: 'estado de los ríos', respuesta: 'Texto del modelo.', suficiente: true, modelo: 'prueba' }), say: async () => ({ tipo: 'audio/wav', datos: 'UklGRg==' }) });
+  try {
+    const body = await (await post({ audio: { tipo: 'audio/wav', datos: 'UklGRg==' } })).json();
+    assert.match(body.respuesta, /Ríos cerca de Piura/);
+    assert.equal(body.transcripcion, 'estado de los ríos');
+  } finally { server.close(); }
+});
+
 test('con IA: saludos y botones no llegan al modelo y una respuesta repetida se reemplaza por los datos', async () => {
   let calls = 0;
   const { server, post } = await serve({ ask: async () => { calls++; return { transcripcion: '', respuesta: 'Piura tiene lluvia extrema hoy según SENAMHI.', suficiente: true, modelo: 'prueba' }; } });

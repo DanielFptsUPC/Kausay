@@ -13,6 +13,7 @@
     "dev": "npm --prefix frontend start",
     "verifier": "npm --prefix backend run verifier --",
     "eval": "npm --prefix backend run eval --",
+    "gemini:check": "npm --prefix backend run gemini:check --",
     "public": "npm --prefix backend run public --",
     "collect": "npm --prefix backend run collect --",
     "release": "npm --prefix backend run release --",

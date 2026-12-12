@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, effect, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
-import { AudioError, canRecord, MAX_SECONDS, startRecording, type Recording } from '../core/audio';
+import { AudioError, MAX_SECONDS, startRecording, type Recording } from '../core/audio';
 import { ChatService, type ChatMessage } from '../core/chat.service';
 import { EditionService } from '../core/edition.service';
 import { clock, stamp } from '../core/format';
@@ -26,7 +26,6 @@ export class ChatWidget {
   protected readonly seconds = signal(0);
   protected readonly draft = signal('');
   protected readonly verifying = signal(false);
-  protected readonly micAvailable = canRecord();
   protected readonly suggestions = OPTIONS;
   protected readonly icons = ORIGIN_ICONS;
 

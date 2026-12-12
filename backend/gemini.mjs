@@ -2,8 +2,9 @@
 // y redacta explicaciones llanas que revisa validator.mjs antes de publicarlas.
 export const GEMINI_API = 'https://generativelanguage.googleapis.com/v1beta/models/';
 // Flash-Lite responde en ~2 s; si un modelo está saturado o tarda, se prueba el siguiente. KAUSAY_GEMINI_MODEL=a,b cambia la lista.
-export const DEFAULT_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3.8-flash'];
-const RETRY = [408, 429, 500, 502, 503, 504];
+export const DEFAULT_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3.8-flash', 'gemini-2.5-flash'];
+// 404 = ese modelo no existe para esta clave: se prueba el siguiente en vez de fallar el chat entero.
+const RETRY = [404, 408, 429, 500, 502, 503, 504];
 export const CLAIM_TYPES = ['aviso_lluvia', 'lluvia', 'caudal', 'alerta_rio', 'otro'];
 export const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 

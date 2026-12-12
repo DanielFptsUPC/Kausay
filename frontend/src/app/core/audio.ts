@@ -52,13 +52,13 @@ export interface Recording {
 }
 
 export async function startRecording(): Promise<Recording> {
-  if (!canRecord()) throw new AudioError('Tu navegador no puede grabar audio.');
+  if (!canRecord()) throw new AudioError('Tu navegador no puede grabar audio. Escribe tu pregunta.');
   let stream: MediaStream;
   try {
     stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
   } catch (error) {
     const name = (error as DOMException).name;
-    throw new AudioError(name === 'NotFoundError' ? 'No encontré un micrófono.' : 'Permite el micrófono para enviar audio.');
+    throw new AudioError(name === 'NotFoundError' ? 'No encontré un micrófono. Escribe tu pregunta.' : 'Permite el micrófono para enviar audio, o escribe tu pregunta.');
   }
   const recorder = new MediaRecorder(stream);
   const chunks: Blob[] = [];
