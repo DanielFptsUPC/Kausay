@@ -1,5 +1,5 @@
 // SMS del clima de hoy: se dispara cuando SENAMHI actualiza con éxito, una vez por celular y por día (hora de Perú).
-// Usa TextBelt (sms.mjs). Se apaga con KAUSAY_SMS=off. En modo público no corre.
+// Proveedor: Twilio (Perú) o TextBelt. Se apaga con KAUSAY_SMS=off. En modo público no corre.
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import { limaDay } from '../shared/official-domain.mjs';
@@ -97,7 +97,7 @@ export function createSmsBatcher({
     onUpdate,
     start() {
       if (!enabled()) log('[sms] Apagado (KAUSAY_SMS=off).');
-      else log('[sms] Un SMS al día por celular, cuando SENAMHI actualice (TextBelt).');
+      else log('[sms] Un SMS al día por celular, cuando SENAMHI actualice (Twilio/TextBelt).');
       return this;
     }
   };

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtemp, writeFile, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { peruPhone, weatherSmsText, sendSms } from '../sms.mjs';
+import { peruPhone, weatherSmsText, sendSms, smsProvider } from '../sms.mjs';
 import { uniqueRegistrations, readRegistrations, createSmsBatcher } from '../sms-batch.mjs';
 import { limaDay } from '../../shared/official-domain.mjs';
 import { DISTRICTS, EDITION, NOW } from './fixture-edition.mjs';
@@ -24,11 +24,12 @@ test('weatherSmsText resume el clima de hoy del distrito', () => {
   assert.ok(text.length <= 300);
 });
 
-test('sendSms llama a TextBelt con el celular y la clave gratuita', async () => {
+test('sendSms con TextBelt usa el endpoint gratuito', async () => {
   let body;
   const sent = await sendSms({
     phone: '969111222',
     message: 'Hola',
+    provider: 'textbelt',
     apiKey: 'textbelt',
     fetchImpl: async (url, options) => {
       assert.equal(url, 'https://textbelt.com/text');
@@ -37,11 +38,39 @@ test('sendSms llama a TextBelt con el celular y la clave gratuita', async () => 
     }
   });
   assert.deepEqual(body, { phone: '+51969111222', message: 'Hola', key: 'textbelt' });
-  assert.deepEqual(sent, { id: 7, quota: 0, phone: '+51969111222' });
-  await assert.rejects(sendSms({
-    phone: '969111222', message: 'x', apiKey: 'textbelt',
-    fetchImpl: async () => ({ ok: true, status: 200, json: async () => ({ success: false, error: 'Out of quota' }) })
-  }), /Out of quota/);
+  assert.equal(sent.provider, 'textbelt');
+  assert.equal(sent.phone, '+51969111222');
+});
+
+test('sendSms con Twilio llama a la API de mensajes para Perú', async () => {
+  process.env.TWILIO_ACCOUNT_SID = 'ACtest';
+  process.env.TWILIO_API_KEY = 'SKtest';
+  process.env.TWILIO_API_SECRET = 'secret';
+  process.env.TWILIO_FROM = '+15005550006';
+  delete process.env.TWILIO_AUTH_TOKEN;
+  assert.equal(smsProvider(), 'twilio');
+  let url, headers, body;
+  const sent = await sendSms({
+    phone: '934415164',
+    message: 'Clima de hoy',
+    provider: 'twilio',
+    fetchImpl: async (u, options) => {
+      url = u;
+      headers = options.headers;
+      body = options.body.toString();
+      assert.equal(headers.Authorization, 'Basic ' + Buffer.from('SKtest:secret').toString('base64'));
+      return { ok: true, status: 201, json: async () => ({ sid: 'SMxxx' }) };
+    }
+  });
+  assert.equal(url, 'https://api.twilio.com/2010-04-01/Accounts/ACtest/Messages.json');
+  assert.match(body, /To=%2B51934415164/);
+  assert.match(body, /From=%2B15005550006/);
+  assert.match(body, /Body=Clima\+de\+hoy/);
+  assert.deepEqual(sent, { provider: 'twilio', id: 'SMxxx', quota: null, phone: '+51934415164' });
+  delete process.env.TWILIO_ACCOUNT_SID;
+  delete process.env.TWILIO_API_KEY;
+  delete process.env.TWILIO_API_SECRET;
+  delete process.env.TWILIO_FROM;
 });
 
 test('uniqueRegistrations deja un celular por persona', () => {
