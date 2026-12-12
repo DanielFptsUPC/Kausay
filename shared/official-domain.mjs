@@ -78,12 +78,12 @@ export function riverLine(s,now=Date.now()){
 }
 const outlookLine=o=>upper(dayName(o.date))+': '+(o.level?(o.exact?'':'hasta ')+o.name.toLowerCase()+' (aviso '+[...new Set(o.warnings.map(w=>w.number))].join(', ')+')':'sin aviso de lluvia');
 export function districtMessage({district,today,tomorrow,stations=[],url=''}){
- return['Kausay · '+district.name+' ('+district.province+', '+district.department+')','Lluvias según SENAMHI',outlookLine(today),outlookLine(tomorrow),...stations.map(s=>riverLine(s)),url].filter(Boolean).join('\n');
+ return['Kawsay · '+district.name+' ('+district.province+', '+district.department+')','Lluvias según SENAMHI',outlookLine(today),outlookLine(tomorrow),...stations.map(s=>riverLine(s)),url].filter(Boolean).join('\n');
 }
 // Boletín de texto plano para radio, grupos de Facebook y WhatsApp.
 export function bulletinText({items,districts,stations=[],now=Date.now(),url='',updatedAt=null,stale=false}){
  const footer=['','Emergencias: 115 Defensa Civil · 116 Bomberos · 106 SAMU · 105 Policía','Fuente: SENAMHI'+(url?' · Tu distrito: '+url:'')];
- if(!updatedAt)return['KAUSAY · Lluvias según SENAMHI · Piura y Tumbes','Todavía no hay una consulta completa a SENAMHI.',...footer].join('\n');
+ if(!updatedAt)return['KAWSAY · Lluvias según SENAMHI · Piura y Tumbes','Todavía no hay una consulta completa a SENAMHI.',...footer].join('\n');
  const old=stale||tooOld(updatedAt,now);
  const section=period=>{
   const all=districts.map(d=>({d,o:districtOutlook(items,d,{period,now})})),lines=[];
@@ -95,7 +95,7 @@ export function bulletinText({items,districts,stations=[],now=Date.now(),url='',
   return[(period==='today'?'HOY ':'MAÑANA ')+dayName(targetDay(now,period)),...(lines.length?lines:[old?'Sin datos recientes.':'Sin avisos de lluvia.'])].join('\n');
  };
  const alerts=stations.filter(s=>riverLevel(s,now)>=2);
- return['KAUSAY · Lluvias según SENAMHI · Piura y Tumbes',(old?'Sin actualizar desde ':'Consultado ')+fmt(updatedAt,{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',hourCycle:'h23'})+' (hora Perú)','',section('today'),'',section('tomorrow'),
+ return['KAWSAY · Lluvias según SENAMHI · Piura y Tumbes',(old?'Sin actualizar desde ':'Consultado ')+fmt(updatedAt,{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',hourCycle:'h23'})+' (hora Perú)','',section('today'),'',section('tomorrow'),
   ...(alerts.length?['','RÍOS EN ALERTA',...alerts.map(s=>'  '+riverLine(s,now))]:[]),...footer].join('\n');
 }
 // Datos abiertos: un registro por distrito y día con aviso vigente. Con una copia vieja o incompleta, «Sin aviso» queda en blanco.

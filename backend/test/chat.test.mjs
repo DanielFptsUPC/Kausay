@@ -300,7 +300,7 @@ test('una consulta a SENAMHI que falla no impide responder y marca la respuesta 
 
 test('«Revisar un mensaje» contrasta siempre con SENAMHI; sin modelo muestra los datos oficiales', async () => {
   let asked = null;
-  const checking = await serve({ verify: async input => { asked = input.text; return { verdict: 'contradice', label: 'SENAMHI dice otra cosa', claims: [], message: 'Kausay revisó este mensaje: SENAMHI dice otra cosa.', model: 'prueba' }; } });
+  const checking = await serve({ verify: async input => { asked = input.text; return { verdict: 'contradice', label: 'SENAMHI dice otra cosa', claims: [], message: 'Kawsay revisó este mensaje: SENAMHI dice otra cosa.', model: 'prueba' }; } });
   const mute = await serve({ hasModel: () => false });
   try {
     const body = await (await checking.post({ texto: 'lluvia en tumbes', verificar: true })).json();
@@ -396,7 +396,7 @@ test('la charla (saludo, gracias, quién eres) se contesta al instante y siempre
   assert.equal(ask('hola cómo estás').text, 'Hola, ¿cómo estás? ¿Qué necesitas saber el día de hoy?');
   assert.match(ask('gracias').text, /Con gusto\. ¿Qué más necesitas saber\?/);
   assert.match(ask('muchas gracias').text, /Con gusto/);
-  assert.match(ask('quién eres').text, /asistente de Kausay/);
+  assert.match(ask('quién eres').text, /asistente de Kawsay/);
   assert.match(ask('chao').text, /Hasta luego/);
   assert.equal(ask('gracias, ¿y mañana en Sullana?').topic, 'lluvia');
   let calls = 0;

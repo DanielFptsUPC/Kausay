@@ -173,7 +173,7 @@ describe('ChatService', () => {
     await chat.ask('gracias');
     expect(last(chat).text).toMatch(/Con gusto/);
     await chat.ask('quién eres');
-    expect(last(chat).text).toMatch(/asistente de Kausay/);
+    expect(last(chat).text).toMatch(/asistente de Kawsay/);
     expect(chat.busy()).toBe(false);
     expect(fetchMock.mock.calls.some(([url]) => url === 'api/chat')).toBe(false);
   });

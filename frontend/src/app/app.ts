@@ -19,7 +19,7 @@ import { ChatWidget } from './ui/chat-widget';
 export class App {
   protected readonly links = [
     { path: '/inicio', label: 'Inicio', icon: 'home', alert: false },
-    { path: '/quienes-somos', label: '¿Quiénes somos?', icon: 'groups', alert: false },
+    { path: '/quienes-somos', label: '¿Por qué Kawsay?', icon: 'groups', alert: false },
     { path: '/emergencia', label: 'Contactos de emergencia', icon: 'call', alert: true }
   ];
 

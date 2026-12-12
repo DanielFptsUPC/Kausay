@@ -54,7 +54,7 @@ test('caudales: compara con la última medición de las estaciones del río', ()
   assert.equal(verdict({ tipo: 'caudal', rio: 'Quiroz', cifra: 300, unidad: 'm3/s' }), 'no_verificable');
 });
 
-test('alertas de río y afirmaciones que Kausay no puede contrastar', () => {
+test('alertas de río y afirmaciones que Kawsay no puede contrastar', () => {
   assert.equal(verdict({ tipo: 'alerta_rio', rio: 'Chira', nivel: 4 }), 'contradice');
   assert.equal(verdict({ tipo: 'alerta_rio', rio: 'Piura', nivel: 3 }), 'coincide');
   assert.equal(verdict({ tipo: 'otro', texto: 'Se cayó el puente Bolognesi' }), 'no_verificable');
@@ -96,7 +96,7 @@ test('verifica un mensaje de punta a punta sin datos personales ni modelo cuando
   assert.equal(out.verdict, 'contradice');
   assert.doesNotMatch(sent.text, /987654321/);
   assert.equal(sent.today, '2026-12-10');
-  assert.match(out.message, /^Kausay revisó este mensaje: SENAMHI dice otra cosa\.\n• «El río Piura llegó a 1\.267»: SENAMHI dice otra cosa\. Última medición:/);
+  assert.match(out.message, /^Kawsay revisó este mensaje: SENAMHI dice otra cosa\.\n• «El río Piura llegó a 1\.267»: SENAMHI dice otra cosa\. Última medición:/);
   assert.match(out.message, /Fuente: SENAMHI · https:\/\/kausay\.pe$/);
   const failing = await verifyMessage({ text: 'hola', edition: EDITION, districts: DISTRICTS, now: NOW, extract: async () => { throw Error('HTTP 429'); } });
   assert.equal(failing.verdict, 'no_verificable');

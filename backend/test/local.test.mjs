@@ -19,7 +19,7 @@ test('versión local: solo esta PC, archivo oficial descargable y sin rutas del 
     assert.equal(home.headers.get('referrer-policy'), 'strict-origin-when-cross-origin');
     assert.ok(!home.headers.get('content-security-policy').includes('openstreetmap'));
     assert.match(home.headers.get('content-type'), /text\/html/);
-    assert.match(await home.text(), /El servicio backend de Kausay está disponible\./, 'la raíz solo informa que el servicio está activo');
+    assert.match(await home.text(), /El servicio backend de Kawsay está disponible\./, 'la raíz solo informa que el servicio está activo');
     for (const page of ['/index.html', '/sw.js', '/widget.html', '/main.js', '/official-domain.mjs']) assert.equal((await fetch(origin + page)).status, 404, page + ': la página solo se sirve desde el frontend Angular');
     assert.equal((await (await fetch(origin + '/data/v1/fuentes.json')).json()).length > 0, true);
     assert.deepEqual((await (await fetch(origin + '/api/official-archive')).json()).records, []);

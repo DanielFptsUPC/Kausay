@@ -1,4 +1,4 @@
-# Kausay
+# Kawsay
 
 Nivel oficial de aviso de lluvia **por distrito** y estado de los ríos en Piura y Tumbes, con datos de SENAMHI.
 
@@ -6,7 +6,7 @@ Nivel oficial de aviso de lluvia **por distrito** y estado de los ríos en Piura
 
 1. Abre una terminal en esta carpeta.
 2. La primera vez, escribe `npm run setup` (instala la página, que es Angular 21 con Angular Material).
-3. Backend: `npm start`. En **http://127.0.0.1:4321** solo muestra «El servicio backend de Kausay está disponible.» y sirve los datos (`/data/v1/…`) y la API (`/api/…`).
+3. Backend: `npm start`. En **http://127.0.0.1:4321** solo muestra «El servicio backend de Kawsay está disponible.» y sirve los datos (`/data/v1/…`) y la API (`/api/…`).
 4. Página: en otra terminal, `npm run dev` y abre **http://localhost:4200**. Pide los datos al backend por el proxy de `frontend/proxy.conf.json`.
 5. Mantén las terminales abiertas mientras lo uses. Para detenerlas, presiona **Ctrl+C**.
 

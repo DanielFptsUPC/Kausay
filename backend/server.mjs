@@ -57,9 +57,9 @@ function send(req, res, file, cache) {
   res.end(req.method === 'HEAD' ? undefined : gzip ? file.gz : file.body);
 }
 const landing = pack(`<!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kausay backend</title>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kawsay backend</title>
 <style>html{height:100%}body{margin:0;min-height:100%;display:grid;place-items:center;font:1.25rem system-ui,sans-serif;text-align:center;padding:1rem}</style></head>
-<body><p>El servicio backend de Kausay está disponible.</p></body></html>
+<body><p>El servicio backend de Kawsay está disponible.</p></body></html>
 `, 'text/html; charset=utf-8');
 const json = (res, code, body) => { res.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }); res.end(JSON.stringify(body)); };
 const CSP = "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'";
@@ -85,10 +85,10 @@ async function localApi(req, res, url) {
     let records = Object.values(archive.records);
     if (url.searchParams.has('id')) records = records.filter(item => item.id === url.searchParams.get('id'));
     if (url.searchParams.get('format') === 'csv') {
-      res.writeHead(200, { 'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': 'attachment; filename="kausay-avisos.csv"', 'Cache-Control': 'no-store' });
+      res.writeHead(200, { 'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': 'attachment; filename="kawsay-avisos.csv"', 'Cache-Control': 'no-store' });
       return res.end(officialCsv(records));
     }
-    res.setHeader('Content-Disposition', 'attachment; filename="kausay-avisos.json"');
+    res.setHeader('Content-Disposition', 'attachment; filename="kawsay-avisos.json"');
     return json(res, 200, { schema: archive.schema, records });
   }
   return json(res, 404, { error: 'No se encontró esta ruta.' });
@@ -122,7 +122,7 @@ const server = http.createServer(async (req, res) => {
   }
 });
 server.listen(port, host, () => {
-  console.log(`Kausay listo en http://${host === '0.0.0.0' ? 'localhost' : host}:${port}\n${isPublic ? 'Modo público: solo lectura.' : 'Versión local.'} Solo servicio backend; la página está en el frontend (npm run dev). Presiona Ctrl+C para detener.`);
+  console.log(`Kawsay listo en http://${host === '0.0.0.0' ? 'localhost' : host}:${port}\n${isPublic ? 'Modo público: solo lectura.' : 'Versión local.'} Solo servicio backend; la página está en el frontend (npm run dev). Presiona Ctrl+C para detener.`);
   void database?.sync(); // copia inicial con lo que ya hay en disco; la siguiente llega al terminar la primera consulta
 });
 server.on('error', error => { console.error(error.code === 'EADDRINUSE' ? `El puerto ${port} ya está ocupado. Cierra la otra instancia o cambia PORT.` : error.message); process.exitCode = 1; });
