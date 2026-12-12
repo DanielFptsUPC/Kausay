@@ -99,7 +99,7 @@ test('lo que no se entiende responde la frase exacta y ofrece los botones', () =
   for (const text of ['asdf qwer', 'quién ganó el partido', 'sí', 'no']) {
     const answer = ask(text);
     assert.equal(answer.text, NOT_UNDERSTOOD, text);
-    assert.match(answer.text, /^No te entiendo tu pregunta, recuerda, nosotros solo respondemos a preguntas relacionadas al Fenómeno del Niño\.\s+¿Qué necesitas saber el día de hoy\?$/);
+    assert.match(answer.text, /^No te entiendo tu pregunta, recuerda nosotros respondemos a preguntas relacionadas al Fenómeno del Niño\.\s+En el Norte del Perú\.\s+¿Qué necesitas saber el día de hoy\?$/);
     assert.equal(offersOptions(answer.text), true);
   }
   assert.equal(ask('va a llover en piura').topic, 'lluvia');

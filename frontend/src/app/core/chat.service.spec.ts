@@ -147,7 +147,7 @@ describe('ChatService', () => {
     await chat.ask('pronóstico de piura hoy');
     expect(chat.showOptions()).toBe(false);
     await chat.ask('dame una receta de ceviche');
-    expect(last(chat).text).toMatch(/^No te entiendo tu pregunta, recuerda, nosotros solo respondemos a preguntas relacionadas al Fenómeno del Niño\.\s+¿Qué necesitas saber el día de hoy\?$/);
+    expect(last(chat).text).toMatch(/^No te entiendo tu pregunta, recuerda nosotros respondemos a preguntas relacionadas al Fenómeno del Niño\.\s+En el Norte del Perú\.\s+¿Qué necesitas saber el día de hoy\?$/);
     expect(last(chat).options).toBe(true);
     expect(chat.showOptions()).toBe(true);
   });

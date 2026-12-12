@@ -14,7 +14,7 @@ export const EMERGENCY_CONTACTS = [
 const DEFAULT_DISTRICT = '200101';
 export const GREETING = 'Hola, ¿cómo estás? ¿Qué necesitas saber el día de hoy?';
 const GREETING_AGAIN = 'Aquí sigo. ¿Qué necesitas saber?';
-export const NOT_UNDERSTOOD = 'No te entiendo tu pregunta, recuerda, nosotros solo respondemos a preguntas relacionadas al Fenómeno del Niño.\n\n¿Qué necesitas saber el día de hoy?';
+export const NOT_UNDERSTOOD = 'No te entiendo tu pregunta, recuerda nosotros respondemos a preguntas relacionadas al Fenómeno del Niño. En el Norte del Perú.\n\n¿Qué necesitas saber el día de hoy?';
 const ASK_WHAT = '¿Qué necesitas saber el día de hoy?';
 // Botones que acompañan al saludo y al «no te entendí»; los tres últimos se contestan con los datos, sin modelo.
 export const OPTIONS = ['Revisar un mensaje', 'Pronóstico de hoy', 'Estado de los ríos', 'Teléfonos de emergencia'];

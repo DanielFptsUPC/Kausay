@@ -18,7 +18,7 @@
 1. Solo un saludo («hola», «hola cómo estás», «buenas tardes») → «Hola, ¿cómo estás? ¿Qué necesitas saber el día de hoy?» y los botones Revisar un mensaje, Pronóstico de hoy, Estado de los ríos, Teléfonos de emergencia.
 2. Saludo con pregunta («hola, ¿va a llover?») → se contesta la pregunta, sin botones.
 3. Un botón o una pregunta → solo eso. Los tres botones de consulta se contestan con los datos, sin modelo; si la respuesta sería igual a la anterior dice «Sin cambios…».
-4. Sin entender, o fuera del Fenómeno El Niño → «No te entiendo tu pregunta, recuerda, nosotros solo respondemos a preguntas relacionadas al Fenómeno del Niño. ¿Qué necesitas saber el día de hoy?» y otra vez los botones (`NOT_UNDERSTOOD` en `shared/chat.mjs`).
+4. Sin entender, o fuera del Fenómeno El Niño → «No te entiendo tu pregunta, recuerda nosotros respondemos a preguntas relacionadas al Fenómeno del Niño. En el Norte del Perú. ¿Qué necesitas saber el día de hoy?» y otra vez los botones (`NOT_UNDERSTOOD` en `shared/chat.mjs`).
 5. Saludo, botones y «no te entendí» funcionan sin internet y sin clave de IA (`shared/chat.mjs`). Con IA, además, una respuesta de Gemini igual a la anterior se reemplaza por los datos fijos.
 
 ## Voz con Gemini
