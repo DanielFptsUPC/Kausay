@@ -4,6 +4,7 @@
 !shared/
 !shared/official-domain.mjs
 !shared/chat.mjs
+!shared/report.mjs
 !backend/
 !backend/package.json
 !backend/gemini.mjs

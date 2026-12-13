@@ -21,6 +21,14 @@ TWILIO_FROM=+1xxxxxxxxxx
 
 6. Reinicia el backend. En la prueba gratis solo puedes escribir a números verificados.
 
+### Importante: trial 2026
+Las cuentas trial **ya no envían texto libre**. Si ves `Invalid template name. Trial accounts can only use predefined SMS templates`, no es un fallo de Google Cloud ni del formulario de registro: es Twilio.
+
+- **Solo probar que llega un SMS:** `KAUSAY_SMS_TWILIO_TEMPLATE=sms_account_alerts` (mensaje genérico de Twilio, no el clima).
+- **Enviar el clima de SENAMHI:** hay que hacer **Upgrade** de la cuenta en la consola de Twilio y quitar `KAUSAY_SMS_TWILIO_TEMPLATE`.
+
+El **Enviar** del formulario solo guarda el celular en `registros.jsonl`; el SMS sale después, cuando SENAMHI actualiza.
+
 ## Cómo funciona en Kawsay
 1. Registro en la página → `backend/data/registros.jsonl`.
 2. Cada 15 min se consulta SENAMHI. Si `lastSuccessAt` cambia, se dispara el lote SMS.

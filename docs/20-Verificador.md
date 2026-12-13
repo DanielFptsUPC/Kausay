@@ -59,7 +59,11 @@ gcloud secrets create gemini-api-key --data-file=ARCHIVO_CON_LA_CLAVE
 gcloud run deploy kausay-verificador --source . --region us-central1 --allow-unauthenticated --max-instances 2 --set-env-vars KAUSAY_EDITION_URL=https://PROYECTO.web.app/data/v1 --set-secrets GEMINI_API_KEY=gemini-api-key:latest
 ```
 
-`.gcloudignore` sube solo los cinco archivos que usa el `Dockerfile`. Si el despliegue pide permiso para leer el secreto, concede `roles/secretmanager.secretAccessor` a la cuenta de servicio de Cloud Run. Para apagarlo: `gcloud run services update kausay-verificador --region us-central1 --update-env-vars KAUSAY_IA=off`.
+`.gcloudignore` y el `Dockerfile` deben incluir todos los módulos que importa el chat (`shared/chat.mjs`, `shared/report.mjs`, `shared/official-domain.mjs` y los `.mjs` del backend listados ahí). Si falta uno, el contenedor no arranca y Cloud Run / Firebase muestran **connection timeout**.
+
+Si el despliegue pide permiso para leer el secreto, concede `roles/secretmanager.secretAccessor` a la cuenta de servicio de Cloud Run. Para apagarlo: `gcloud run services update kausay-verificador --region us-central1 --update-env-vars KAUSAY_IA=off`.
+
+Comprueba también `KAUSAY_EDITION_URL` (debe ser la URL pública de `…/data/v1`) y que el servicio responda en `/healthz`.
 
 ### 2. Sitio en Firebase Hosting
 
