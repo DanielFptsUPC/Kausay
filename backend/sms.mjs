@@ -66,7 +66,9 @@ async function sendTwilio({ phone, message, fetchImpl, timeout }) {
   if (!accountSid || !from || !user || !pass) throw Error('Faltan credenciales Twilio (ACCOUNT_SID, FROM y Auth Token o API Key).');
   if (!accountSid.startsWith('AC')) throw Error('TWILIO_ACCOUNT_SID debe empezar con AC (está en el inicio de la consola).');
   const url = 'https://api.twilio.com/2010-04-01/Accounts/' + encodeURIComponent(accountSid) + '/Messages.json';
-  const body = new URLSearchParams({ To: phone, From: from, Body: message });
+  // Trial: Body = nombre de plantilla (sms_account_alerts, …). Cuenta de pago: texto libre del clima.
+  const template = (process.env.KAUSAY_SMS_TWILIO_TEMPLATE || '').trim();
+  const body = new URLSearchParams({ To: phone, From: from, Body: template || message });
   const response = await fetchImpl(url, {
     method: 'POST',
     headers: {
@@ -77,7 +79,14 @@ async function sendTwilio({ phone, message, fetchImpl, timeout }) {
     signal: AbortSignal.timeout(timeout)
   });
   const json = await response.json().catch(() => ({}));
-  if (!response.ok) throw Error(json.message || json.error_message || ('Twilio HTTP ' + response.status));
+  if (!response.ok) {
+    const detail = json.message || json.error_message || ('Twilio HTTP ' + response.status);
+    // Trial 2026+: Body debe ser un nombre de plantilla (sms_account_alerts, …); el texto libre exige cuenta de pago.
+    if (/invalid template name|predefined sms templates/i.test(detail)) {
+      throw Error('Twilio trial no permite texto libre. Mejora la cuenta en twilio.com/console o usa KAUSAY_SMS_TWILIO_TEMPLATE=sms_account_alerts (solo plantilla).');
+    }
+    throw Error(detail);
+  }
   return { provider: 'twilio', id: json.sid ?? null, quota: null, phone };
 }
 

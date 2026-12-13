@@ -48,6 +48,7 @@ test('sendSms con Twilio llama a la API de mensajes para Perú', async () => {
   process.env.TWILIO_API_SECRET = 'secret';
   process.env.TWILIO_FROM = '+15005550006';
   delete process.env.TWILIO_AUTH_TOKEN;
+  delete process.env.KAUSAY_SMS_TWILIO_TEMPLATE;
   assert.equal(smsProvider(), 'twilio');
   let url, headers, body;
   const sent = await sendSms({
@@ -67,10 +68,23 @@ test('sendSms con Twilio llama a la API de mensajes para Perú', async () => {
   assert.match(body, /From=%2B15005550006/);
   assert.match(body, /Body=Clima\+de\+hoy/);
   assert.deepEqual(sent, { provider: 'twilio', id: 'SMxxx', quota: null, phone: '+51934415164' });
+  process.env.KAUSAY_SMS_TWILIO_TEMPLATE = 'sms_account_alerts';
+  await sendSms({
+    phone: '934415164', message: 'Clima de hoy', provider: 'twilio',
+    fetchImpl: async (_u, options) => {
+      assert.match(options.body.toString(), /Body=sms_account_alerts/);
+      return { ok: true, status: 201, json: async () => ({ sid: 'SMyyy' }) };
+    }
+  });
+  await assert.rejects(sendSms({
+    phone: '934415164', message: 'x', provider: 'twilio',
+    fetchImpl: async () => ({ ok: false, status: 400, json: async () => ({ message: 'Invalid template name. Trial accounts can only use predefined SMS templates.' }) })
+  }), /Twilio trial no permite texto libre/);
   delete process.env.TWILIO_ACCOUNT_SID;
   delete process.env.TWILIO_API_KEY;
   delete process.env.TWILIO_API_SECRET;
   delete process.env.TWILIO_FROM;
+  delete process.env.KAUSAY_SMS_TWILIO_TEMPLATE;
 });
 
 test('uniqueRegistrations deja un celular por persona', () => {
