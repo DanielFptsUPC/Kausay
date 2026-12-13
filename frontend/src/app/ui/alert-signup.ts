@@ -6,11 +6,12 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { EditionService } from '../core/edition.service';
+import { RegistroService } from '../core/registro.service';
 
 const KEY = 'kausay.registro';
 const TITLE = 'Si necesitas que te enviemos información en tiempo real a tu celular registra los siguientes datos.';
 
-// Ventana de la primera visita: pide datos para avisos al celular. Provincia y distrito salen de distritos.json.
+// Ventana de registro para avisos al celular. Se abre sola la primera visita o desde el pie de página.
 @Component({
   selector: 'kausay-alert-signup',
   imports: [FormsModule, MatButtonModule, MatFormFieldModule, MatIconModule, MatInputModule, MatSelectModule],
@@ -20,8 +21,9 @@ const TITLE = 'Si necesitas que te enviemos información en tiempo real a tu cel
 })
 export class AlertSignup {
   private readonly data = inject(EditionService);
+  private readonly registro = inject(RegistroService);
   protected readonly title = TITLE;
-  protected readonly open = signal(false);
+  protected readonly open = this.registro.open;
   protected readonly busy = signal(false);
   protected readonly nombre = signal('');
   protected readonly provincia = signal('');
@@ -43,7 +45,7 @@ export class AlertSignup {
   constructor() {
     effect(() => {
       if (!this.data.districts().length || this.open() || this.seen()) return;
-      this.open.set(true);
+      this.registro.show();
     });
   }
 
@@ -54,7 +56,7 @@ export class AlertSignup {
 
   protected close(): void {
     this.remember();
-    this.open.set(false);
+    this.registro.hide();
   }
 
   protected async submit(event: Event): Promise<void> {

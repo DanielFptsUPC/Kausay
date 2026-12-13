@@ -52,11 +52,20 @@ main {
 .footer-inner {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px;
   max-width: var(--k-max); margin: 0 auto; padding: 14px 0;
-  nav { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+  nav { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-left: auto; }
   a {
     display: inline-flex; align-items: center; gap: 6px; min-height: 48px; color: inherit; font-size: .95rem;
     mat-icon { width: 18px; height: 18px; font-size: 18px; }
     &:hover { color: #fff; }
+  }
+  .sms-link {
+    color: #17332f;
+    background: #ffd54f;
+    font-weight: 500;
+    padding: 0 14px;
+    border-radius: 999px;
+    text-decoration: none;
+    &:hover { color: #0f221f; background: #ffe082; }
   }
 }
 

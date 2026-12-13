@@ -1,6 +1,6 @@
 # Registro para avisos al celular
 
-En la primera visita a Inicio aparece una ventana con Nombre, Provincia, Distrito y Celular.
+En la primera visita aparece una ventana con Nombre, Provincia, Distrito y Celular. También se abre desde el pie de página, justo después de kawsay.: enlace **Enviar aviso por celular**.
 
 - Provincia y distrito se cargan de `data/v1/distritos.json` (los mismos de la base).
 - La **X** cierra y no vuelve a mostrar la ventana (`localStorage` `kausay.registro`).
