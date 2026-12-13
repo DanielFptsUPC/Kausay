@@ -8,7 +8,6 @@ import { MatSelectModule } from '@angular/material/select';
 import { EditionService } from '../core/edition.service';
 import { RegistroService } from '../core/registro.service';
 
-const KEY = 'kausay.registro';
 const TITLE = 'Si necesitas que te enviemos información en tiempo real a tu celular registra los siguientes datos.';
 
 // Ventana de registro para avisos al celular. Se abre sola la primera visita o desde el pie de página.
@@ -44,7 +43,7 @@ export class AlertSignup {
 
   constructor() {
     effect(() => {
-      if (!this.data.districts().length || this.open() || this.seen()) return;
+      if (!this.data.districts().length || this.open() || this.registro.seen()) return;
       this.registro.show();
     });
   }
@@ -55,7 +54,7 @@ export class AlertSignup {
   }
 
   protected close(): void {
-    this.remember();
+    this.registro.remember();
     this.registro.hide();
   }
 
@@ -68,39 +67,24 @@ export class AlertSignup {
     if (!nombre || !place || !celular) {
       return this.data.notify('Completa todos los datos.');
     }
+    if (!/^9\d{8}$/.test(celular) && !/^51\d{9}$/.test(celular)) {
+      return this.data.notify('Escribe un celular peruano de 9 dígitos.');
+    }
     this.busy.set(true);
     try {
-      const response = await fetch('api/registro', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          nombre,
-          provincia: place.province,
-          distrito: place.name,
-          ubigeo: place.id,
-          celular
-        }),
-        signal: AbortSignal.timeout(15000)
+      const where = await this.registro.save({
+        nombre,
+        provincia: place.province,
+        distrito: place.name,
+        ubigeo: place.id,
+        celular
       });
-      const json = await response.json().catch(() => null);
-      if (!response.ok) {
-        this.data.notify(typeof json?.error === 'string' ? json.error : 'No se pudo enviar.');
-        return;
-      }
-      this.data.notify('Datos registrados.');
-      this.close();
+      this.data.notify(where === 'servidor' ? 'Datos registrados.' : 'Datos guardados en este dispositivo.');
+      this.registro.hide();
     } catch {
-      this.data.notify('Sin conexión. Intenta de nuevo.');
+      this.data.notify('No se pudieron guardar los datos en este dispositivo.');
     } finally {
       this.busy.set(false);
     }
-  }
-
-  private seen(): boolean {
-    try { return localStorage.getItem(KEY) === '1'; } catch { return false; }
-  }
-
-  private remember(): void {
-    try { localStorage.setItem(KEY, '1'); } catch { /* sin almacenamiento */ }
   }
 }
