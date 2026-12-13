@@ -1,22 +1,40 @@
-# SMS del clima de hoy (TextBelt)
+# SMS del clima de hoy (Perú)
 
-Cuando **SENAMHI actualiza con éxito**, el backend envía **un SMS al día** (hora de Perú) a cada celular registrado, con el clima de hoy de su distrito. Usa [TextBelt](https://textbelt.com) (sin librerías extra).
+Cuando **SENAMHI actualiza con éxito**, el backend envía **un SMS al día** (hora de Perú) a cada celular registrado. El proveedor recomendado para Perú es **Twilio**.
 
-## Cómo funciona
-1. La persona se registra en la ventana de primera visita (Nombre, Provincia, Distrito, Celular) → `backend/data/registros.jsonl`.
-2. Cada 15 minutos el servidor consulta SENAMHI. Si `lastSuccessAt` cambia, dispara el lote SMS.
-3. Por cada celular que **aún no recibió SMS hoy** arma el texto con `weatherSmsText` y llama a `POST https://textbelt.com/text`.
-4. Guarda el día enviado en `backend/data/sms-diario.json` para no repetir el mismo día.
+## Por qué Twilio
+TextBelt con la clave gratuita responde `free SMS are disabled for this country due to abuse` en números +51. Twilio sí entrega a Perú (prueba gratis ~100 SMS, 30 días).
 
-## Configuración (`backend/.env`)
-| Variable | Valor |
+## Alta rápida (Twilio)
+1. Regístrate en [twilio.com/try-twilio](https://www.twilio.com/try-twilio) con tu celular peruano.
+2. En la consola copia **Account SID**, **Auth Token** y el número **From** del trial.
+3. Verifica el destino (p. ej. `+51934415164`) en Verified Caller IDs.
+4. En Messaging → Geo Permissions marca **Peru**.
+5. En `backend/.env`:
+
+```
+KAUSAY_SMS_PROVIDER=twilio
+TWILIO_ACCOUNT_SID=ACxxxxxxxx
+TWILIO_AUTH_TOKEN=xxxxxxxx
+TWILIO_FROM=+1xxxxxxxxxx
+```
+
+6. Reinicia el backend. En la prueba gratis solo puedes escribir a números verificados.
+
+## Cómo funciona en Kawsay
+1. Registro en la página → `backend/data/registros.jsonl`.
+2. Cada 15 min se consulta SENAMHI. Si `lastSuccessAt` cambia, se dispara el lote SMS.
+3. Solo se envía a celulares que **aún no recibieron SMS hoy** (`backend/data/sms-diario.json`).
+
+## Variables
+| Variable | Uso |
 |---|---|
-| `KAUSAY_SMS_KEY` | `textbelt` (gratis, 1 SMS/día por IP) o tu clave con créditos |
+| `KAUSAY_SMS_PROVIDER` | `twilio` (Perú) o `textbelt` |
+| `TWILIO_ACCOUNT_SID` / `TWILIO_AUTH_TOKEN` / `TWILIO_FROM` | credenciales Twilio |
 | `KAUSAY_SMS=off` | apaga los SMS |
-
-La clave gratuita alcanza para probar un envío. Para varios registrados compra créditos en TextBelt. Para probar sin gastar cupo, usa `tu_clave_test`.
+| `KAUSAY_SMS_KEY` | solo si usas TextBelt con créditos de pago |
 
 ## Archivos
-- `backend/sms.mjs` — envío y texto del clima
-- `backend/sms-batch.mjs` — lote al actualizar SENAMHI, tope de un SMS/día
+- `backend/sms.mjs` — Twilio + TextBelt, texto del clima
+- `backend/sms-batch.mjs` — lote al actualizar SENAMHI, un SMS/día
 - `backend/test/sms.test.mjs`

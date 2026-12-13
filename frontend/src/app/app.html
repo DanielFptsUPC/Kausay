@@ -32,6 +32,7 @@
 <footer class="footer">
   <div class="footer-inner">
     <span class="brand small">kawsay.</span>
+    <a class="sms-link" href="#" (click)="openRegistro($event)"><mat-icon aria-hidden="true">sms</mat-icon>Enviar aviso por celular</a>
     <nav aria-label="Pie de página">
       <a routerLink="/fuentes"><mat-icon aria-hidden="true">source</mat-icon>Fuentes</a>
       <a href="https://www.senamhi.gob.pe/" target="_blank" rel="noopener noreferrer">Datos: SENAMHI<mat-icon aria-hidden="true">open_in_new</mat-icon></a>
@@ -39,4 +40,5 @@
   </div>
 </footer>
 
+<kausay-alert-signup />
 <kausay-chat />
