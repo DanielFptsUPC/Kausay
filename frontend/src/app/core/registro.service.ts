@@ -44,19 +44,29 @@ export class RegistroService {
     }
   }
 
-  // Guarda siempre en el navegador. Intenta el API local; si no existe (sitio estático), igual queda registrado.
+  // Guarda siempre en el navegador. Solo intenta /api/registro en local (proxy → backend);
+  // en Firebase estático no hay API: no se hace el POST (evita el 404 en consola).
   async save(entry: Omit<RegistroLocal, 'registradoEn'>): Promise<'local' | 'servidor'> {
     const row: RegistroLocal = { ...entry, registradoEn: new Date().toISOString() };
     this.writeLocal(row);
     this.remember();
-    if (await this.postServer(row)) return 'servidor';
+    if (this.canUseApi() && await this.postServer(row)) return 'servidor';
     return 'local';
+  }
+
+  private canUseApi(): boolean {
+    const host = globalThis.location?.hostname ?? '';
+    return host === 'localhost' || host === '127.0.0.1';
   }
 
   private writeLocal(row: RegistroLocal): void {
     const next = this.list().filter(r => r.celular.replace(/\D+/g, '') !== row.celular.replace(/\D+/g, ''));
     next.push(row);
-    localStorage.setItem(LIST_KEY, JSON.stringify(next.slice(-50)));
+    try {
+      localStorage.setItem(LIST_KEY, JSON.stringify(next.slice(-50)));
+    } catch {
+      throw new Error('localStorage');
+    }
   }
 
   private async postServer(row: RegistroLocal): Promise<boolean> {
